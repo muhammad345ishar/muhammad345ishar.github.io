@@ -69,14 +69,17 @@
         <article class="project-card" data-category="systems">
           <button type="button" class="project-visual visual-chess" data-project="aether" aria-label="Read about Aether Chess"><span class="visual-topline">AETHER / C++17 <span>01</span></span><img src="assets/project-aether.svg" alt="Illustration of a sculptural chess knight on a lilac chessboard" width="640" height="420" loading="lazy"><span class="visual-bottomline">THINK A FEW MOVES AHEAD.</span><span class="project-open"><svg class="icon"><use href="#icon-arrow"/></svg></span></button>
           <div class="project-meta"><div><p class="project-category">SYSTEMS ENGINEERING · C++17</p><h3><button data-project="aether" type="button">Aether Chess</button></h3></div><span class="project-number">01</span></div><p class="project-description">A UCI chess engine, built from the search tree up. Handcrafted evaluation, tested move generation, and cross-platform CI.</p><div class="tags"><span>C++17</span><span>UCI</span><span>CTest</span><span>GitHub Actions</span></div>
+          <a class="text-link repository-link project-repository" data-repository="aether" href="https://github.com/muhammad345ishar/aether-chess" target="_blank" rel="noopener noreferrer" aria-label="View Aether Chess on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
         </article>
         <article class="project-card" data-category="web">
           <button type="button" class="project-visual visual-queue" data-project="oweek" aria-label="Read about O-Week Registration Token Board"><span class="visual-topline">PIEAS / O-WEEK 2026 <span>02</span></span><img src="assets/project-queue.svg" alt="Illustrated registration tickets and a live queue board" width="640" height="420" loading="lazy"><span class="visual-bottomline">A LITTLE ORDER IN THE EXCITEMENT.</span><span class="project-open"><svg class="icon"><use href="#icon-arrow"/></svg></span></button>
           <div class="project-meta"><div><p class="project-category">WEB APPLICATION · CAMPUS DEPLOYMENT</p><h3><button data-project="oweek" type="button">O-Week Token Board</button></h3></div><span class="project-number">02</span></div><p class="project-description">A live registration queue for a real campus event. Built for the local network and deployed during PIEAS O-Week 2026.</p><div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>LAN</span></div>
+          <a class="text-link repository-link project-repository" data-repository="oweek" href="https://github.com/muhammad345ishar/oweek-2026-token-board" target="_blank" rel="noopener noreferrer" aria-label="View O-Week Token Board on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
         </article>
         <article class="project-card" data-category="web">
           <button type="button" class="project-visual visual-spice" data-project="ltspice" aria-label="Read about LTspice Automation Tool"><span class="visual-topline">THE CIRCUIT WORKBENCH <span>03</span></span><img src="assets/project-spice.svg" alt="A circuit waveform and a Python automation terminal illustration" width="640" height="420" loading="lazy"><span class="visual-bottomline">READ. EDIT. SIMULATE.</span><span class="project-open"><svg class="icon"><use href="#icon-arrow"/></svg></span></button>
           <div class="project-meta"><div><p class="project-category">DEVELOPER TOOL · CIRCUIT AUTOMATION</p><h3><button data-project="ltspice" type="button">LTspice Automation</button></h3></div><span class="project-number">03</span></div><p class="project-description">Connecting code to circuits. An open-source Python tool for reading, editing, and simulating LTspice files.</p><div class="tags"><span>Python</span><span>LTspice</span><span>Agent skill</span></div>
+          <a class="text-link repository-link project-repository" data-repository="ltspice" href="https://github.com/muhammad345ishar/ltspice-agent-skill" target="_blank" rel="noopener noreferrer" aria-label="View LTspice Automation on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
         </article>
         <article class="project-card" data-category="web">
           <button type="button" class="project-visual visual-arena" data-project="arena" aria-label="Read about Chess Engine Arena"><span class="visual-topline">ENGINE VS. ENGINE <span>04</span></span><img src="assets/project-arena.svg" alt="Two opposing chess knights with a live evaluation graph illustration" width="640" height="420" loading="lazy"><span class="visual-bottomline">LET THE ENGINES DO THE TALKING.</span><span class="project-open"><svg class="icon"><use href="#icon-arrow"/></svg></span></button>
@@ -119,6 +122,17 @@
   </main>
   <footer class="site-footer container"><a class="wordmark" href="#home">ishar<span class="wordmark-dot">.</span></a><p>© <span id="year">2026</span> Muhammad Ishar <span class="footer-dot">·</span> Made with a little curiosity.</p><a class="back-top" href="#home">BACK TO TOP <svg class="icon"><use href="#icon-arrow"/></svg></a></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <dialog id="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Close project details"><svg class="icon"><use href="#icon-close"/></svg></button><div class="dialog-art"><img id="dialog-image" src="assets/project-aether.svg" alt="" width="640" height="420"></div><div class="dialog-content"><p id="dialog-category" class="eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-description" class="dialog-description"></p><h3>The details</h3><ul id="dialog-details"></ul><div id="dialog-tags" class="tags"></div><a class="dialog-cta" href="mailto:m_ishar@icloud.com">Talk to me about this project <svg class="icon"><use href="#icon-arrow"/></svg></a></div></dialog>
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close project details"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <div class="dialog-art"><img id="dialog-image" src="assets/project-aether.svg" alt="" width="640" height="420"></div>
+    <div class="dialog-content">
+      <p id="dialog-category" class="eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-description" class="dialog-description"></p>
+      <h3>The details</h3><ul id="dialog-details"></ul><div id="dialog-tags" class="tags"></div>
+      <div class="dialog-actions">
+        <a id="dialog-repository" class="text-link repository-link" target="_blank" rel="noopener noreferrer" hidden>View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        <a class="dialog-cta" href="mailto:m_ishar@icloud.com">Talk to me about this project <svg class="icon"><use href="#icon-arrow"/></svg></a>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

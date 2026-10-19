@@ -843,6 +843,21 @@ h1 .curiosity {
   color:var(--muted)
 }
 
+.repository-link {
+  color:var(--blue);
+  border-color:currentColor;
+  min-height:44px;
+  font-weight:500
+}
+
+.repository-link:hover {
+  color:var(--ink)
+}
+
+.project-repository {
+  margin-top:12px
+}
+
 .work-endnote {
   display:flex;
   justify-content:space-between;
@@ -1535,13 +1550,20 @@ dialog::backdrop {
   margin-top:9px
 }
 
+.dialog-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px 24px;
+  margin-top:28px
+}
+
 .dialog-cta {
   display:inline-flex;
   align-items:center;
   gap:13px;
   color:var(--blue);
   font-size:12px;
-  margin-top:28px;
   min-height:44px;
   border-bottom:1px solid
 }
@@ -1578,6 +1600,30 @@ dialog::backdrop {
   z-index:80;
   pointer-events:none;
   border-radius:2px
+}
+
+/* The native SVG keeps the lightning tip exactly on the click hotspot. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html,body {
+    cursor:url('assets/cursor-lightning.svg') 19 3,auto
+  }
+  html body :is(a,button,summary,[role="button"]),
+  html body :is(a,button,summary,[role="button"]) * {
+    cursor:url('assets/cursor-lightning-active.svg') 19 3,pointer
+  }
+  html body :is(input,textarea,[contenteditable="true"]) {
+    cursor:text
+  }
+}
+
+.lightning-cursor-trail {
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:300;
+  pointer-events:none;
+  user-select:none
 }
 
 .project-card.filter-enter {
@@ -2404,7 +2450,7 @@ dialog::backdrop {
 }
 
 @media print {
-  .site-header,.ticker,.project-filters,.project-open,.hero-actions,.spark-button,.copy-email,.back-top,dialog,.toast {
+  .site-header,.ticker,.project-filters,.project-open,.hero-actions,.spark-button,.copy-email,.back-top,dialog,.toast,.lightning-cursor-trail {
     display:none
   }
   body {

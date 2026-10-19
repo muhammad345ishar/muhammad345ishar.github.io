@@ -1,5 +1,5 @@
-// Project facts come from the supplied CV. Add verified repository URLs here
-// later; missing links are intentionally not replaced with guessed profiles.
+// Project facts come from the supplied CV. User-supplied repository URLs live
+// on the HTML project cards and are reused by each detail dialog.
 const projects = {
   aether: {
     title: 'Aether Chess', category: 'Systems engineering · C++17', image: 'aether', color: '#e7e3f3',
@@ -130,6 +130,18 @@ document.querySelectorAll('[data-project]').forEach(button => {
       return span;
     }));
     document.querySelector('.dialog-cta').href = `mailto:m_ishar@icloud.com?subject=${encodeURIComponent(`Let's talk about ${project.title}`)}`;
+    // Keep each repository URL in one place; the card link also works without JS.
+    const repository = document.querySelector(`[data-repository="${button.dataset.project}"]`);
+    const dialogRepository = document.querySelector('#dialog-repository');
+    dialogRepository.hidden = !repository;
+    if (repository) {
+      dialogRepository.href = repository.href;
+      dialogRepository.setAttribute('aria-label', repository.getAttribute('aria-label'));
+    } else {
+      // Clear the previous project so an unlinked project never inherits its URL.
+      dialogRepository.removeAttribute('href');
+      dialogRepository.removeAttribute('aria-label');
+    }
     dialog.showModal();
     dialog.scrollTop = 0;
   });
@@ -191,3 +203,165 @@ document.querySelector('.spark-button').addEventListener('click', event => {
   }
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// CSS supplies the actual cursor; one decorative canvas paints its brief wake.
+// Start/stop with device preferences so touch and reduced-motion users do no work.
+const lightningMedia = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+let stopLightning;
+function syncLightningCursor() {
+  stopLightning?.();
+  stopLightning = lightningMedia.matches ? createLightningTrail() : undefined;
+}
+lightningMedia.addEventListener('change', syncLightningCursor);
+syncLightningCursor();
+
+function createLightningTrail() {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  canvas.className = 'lightning-cursor-trail';
+  canvas.setAttribute('aria-hidden', 'true');
+  const controller = new AbortController();
+  const options = { passive: true, signal: controller.signal };
+  const palette = getComputedStyle(document.documentElement);
+  const blue = palette.getPropertyValue('--blue').trim();
+  const paper = palette.getPropertyValue('--paper').trim();
+  const lime = palette.getPropertyValue('--lime').trim();
+  let arcs = [];
+  let previous = null;
+  let pointer = null;
+  let frame = 0;
+  let lastBurst = -Infinity;
+
+  function clear() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    arcs = [];
+    previous = pointer = null;
+    context.clearRect(0, 0, innerWidth, innerHeight);
+  }
+
+  function resize() {
+    // Limit the drawing buffer on Retina displays without blurring the trail.
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * ratio);
+    canvas.height = Math.round(innerHeight * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    clear();
+  }
+
+  function placeCanvas() {
+    clear();
+    // A modal lives above ordinary z-index layers. Its fixed canvas must live
+    // inside the dialog too, while pointer-events:none preserves every control.
+    (dialog.open ? dialog : document.body).append(canvas);
+  }
+
+  function addArc(from, to, time, burst = false) {
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const length = Math.hypot(dx, dy) || 1;
+    const jaggedness = Math.min(length * 0.22, 9);
+    const points = [from];
+    for (let step = 1; step < 6; step++) {
+      const offset = (Math.random() - 0.5) * jaggedness * 2;
+      points.push({
+        x: from.x + dx * step / 6 - dy / length * offset,
+        y: from.y + dy * step / 6 + dx / length * offset
+      });
+    }
+    points.push(to);
+    arcs.push({ points, born: time, life: burst ? 290 : 180, burst });
+    // Bound work even when the mouse generates hundreds of events per second.
+    if (arcs.length > 28) arcs.shift();
+  }
+
+  function draw(time) {
+    frame = 0;
+    context.clearRect(0, 0, innerWidth, innerHeight);
+    if (pointer && previous) {
+      const dx = pointer.x - previous.x;
+      const dy = pointer.y - previous.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance > 3) {
+        // Fast jumps leave a short wake instead of a line across the whole page.
+        const reach = Math.min(distance, 64);
+        const start = { x: pointer.x - dx / distance * reach, y: pointer.y - dy / distance * reach };
+        addArc(start, { ...pointer }, time);
+        if (distance > 14) {
+          const side = Math.random() > 0.5 ? 1 : -1;
+          addArc(start, {
+            x: start.x - dx / distance * 9 - dy / distance * 12 * side,
+            y: start.y - dy / distance * 9 + dx / distance * 12 * side
+          }, time);
+        }
+        previous = { ...pointer };
+      }
+    }
+    arcs = arcs.filter(arc => time - arc.born < arc.life);
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+    for (const arc of arcs) {
+      const fade = 1 - (time - arc.born) / arc.life;
+      context.beginPath();
+      arc.points.forEach((point, index) => {
+        if (index === 0) context.moveTo(point.x, point.y);
+        else context.lineTo(point.x, point.y);
+      });
+      context.globalAlpha = fade * fade * 0.8;
+      context.strokeStyle = blue;
+      context.lineWidth = 3;
+      context.shadowColor = blue;
+      context.shadowBlur = 6;
+      context.stroke();
+      context.globalAlpha = fade * fade;
+      context.strokeStyle = arc.burst ? lime : paper;
+      context.lineWidth = 1;
+      context.shadowBlur = 0;
+      context.stroke();
+    }
+    context.globalAlpha = 1;
+    // No idle animation loop: the next pointer event wakes the canvas again.
+    if (arcs.length) frame = requestAnimationFrame(draw);
+  }
+
+  function wake() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+
+  document.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    pointer = { x: event.clientX, y: event.clientY };
+    if (!previous) previous = { ...pointer };
+    wake();
+  }, options);
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    const time = performance.now();
+    if (time - lastBurst < 180) return;
+    lastBurst = time;
+    const origin = { x: event.clientX, y: event.clientY };
+    for (let i = 0; i < 7; i++) {
+      const angle = Math.PI * 2 * i / 7 + Math.random() * 0.4;
+      const radius = 18 + Math.random() * 20;
+      addArc(origin, { x: origin.x + Math.cos(angle) * radius, y: origin.y + Math.sin(angle) * radius }, time, true);
+    }
+    wake();
+  }, options);
+  document.addEventListener('pointerout', event => { if (!event.relatedTarget) clear(); }, options);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clear(); }, options);
+  document.addEventListener('scroll', clear, { ...options, capture: true });
+  window.addEventListener('blur', clear, options);
+  window.addEventListener('resize', resize, options);
+  const modalObserver = new MutationObserver(placeCanvas);
+  modalObserver.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  placeCanvas();
+  resize();
+
+  return () => {
+    clear();
+    controller.abort();
+    modalObserver.disconnect();
+    canvas.remove();
+  };
+}
