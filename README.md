@@ -1,6 +1,6 @@
 # Muhammad Ishar — personal portfolio
 
-A custom portfolio with cream paper tones, electric blue, lime accents, editorial typography, a portrait collage, and six original SVG project illustrations.
+A portfolio designed as an engineering datasheet: title strips on every section, specification tables, a portrait drawn like a component package, seven inline SVG figures, a logic-analyzer trace that spells ISHAR, and a contact section laid out as an IC pinout. It has a light “sheet” theme and a dark “board” theme.
 
 ## Run it
 
@@ -18,34 +18,36 @@ npm run build   # Create the standalone website in dist/
 npm run preview # Serve the built dist/ directory locally
 ```
 
-Upload the contents of `dist/` to a static host such as GitHub Pages, Cloudflare Pages, or Netlify. The site uses relative asset paths, so it can live in a subdirectory. No server runtime or API keys are needed on the host. The included Node server is for local preview.
+The site is plain static files at the repository root (`index.html`, `styles.css`, `app.js`, `assets/`), so GitHub Pages can serve the root as it is, with no build step. `npm run build` copies the same files into `dist/` for hosts that want a separate output folder, such as Cloudflare Pages or Netlify. The site uses relative asset paths, so it can live in a subdirectory. No server runtime or API keys are needed on the host. The included Node server is for local preview.
 
 ## How the code works
 
-- `index.html` contains the complete page: introduction, project summaries, about, coursework, education, leadership, and contact. The main content exists in HTML, so it stays available if JavaScript is disabled. The downloadable CV and email/phone links are ordinary links.
-- `styles.css` controls the design. The `:root` variables define the colors, fonts, page width, and gutters. The file is organized by section; media queries adapt the page to tablets and phones. The reduced-motion query switches off movement while keeping feedback and content.
-- `app.js` adds the mobile navigation, category filters, project detail dialogs, email copy action, the contact spark animation, and the lightning cursor trail. The `projects` object at the top contains each detail panel's text and tags. Project text is inserted with `textContent`. The native HTML `dialog` manages keyboard focus containment and Escape.
-- `assets/` holds two optimized WebP versions of the supplied portrait, the unchanged CV, original project illustrations, the favicon, and locally served fonts. The website makes no third-party requests at runtime. Font licenses are included in `assets/fonts/`.
+- `index.html` contains the complete page: introduction, projects, about, coursework, education, leadership, and contact. Every figure is an inline SVG next to the text it illustrates. All content is in the HTML, so it stays available if JavaScript is disabled. The CV and the email, phone, GitHub, and LinkedIn links are ordinary links. A small inline script in the `<head>` picks the theme before the first paint.
+- `styles.css` controls the design. The `:root` variables define the “sheet” palette, fonts, page width, and gutters; a second block defines the “board” palette. The contact section and footer always use the board palette. The file is organized by section, and media queries adapt the page to tablets and phones. The reduced-motion query switches off movement while keeping content. A print stylesheet prints the page on white.
+- `app.js` adds the theme switch, the mobile navigation, the current-section marker in the navigation, the scroll reveals, the copy-email buttons, and the UART transmitter in the contact section. Text is inserted with `textContent`.
+- `assets/` holds two optimized WebP versions of the supplied portrait, the unchanged CV, the favicon, and locally served fonts. The website makes no third-party requests at runtime. Font licenses are included in `assets/fonts/`.
 - `server.mjs` uses Node's built-in HTTP server to serve only the website's public files on loopback. `scripts/build.mjs` copies the public website into `dist/`.
 
 ## Content and future edits
 
-All education, projects, roles, skills, certifications, and contact details are based on `Muhammad_Ishar_CV_Editorial.pdf`, supplied for this project. Descriptions are lightly edited for the web. The project artwork is illustrative, not a screenshot or a claim about measured results.
+All education, projects, roles, skills, certifications, and contact details are based on `Muhammad_Ishar_CV_Editorial.pdf`, supplied for this project. Descriptions are lightly edited for the web. The figures are illustrative diagrams, not screenshots or claims about measured results; the token numbers, plots, and evaluation curve in them are examples.
 
-The owner supplied GitHub repository links for Aether Chess, O-Week Token Board, and LTspice Automation. Each has a “View on GitHub” link on its project card and in its detail dialog, opening in a new tab. Other repository links, LinkedIn, and live-demo URLs remain omitted until supplied. No testimonials, employment history, performance metrics, client counts, or availability claims have been invented.
+The owner supplied GitHub repository links for Aether Chess, O-Week Token Board, and LTspice Automation. Each has a “View on GitHub” link in its project entry, opening in a new tab. The GitHub and LinkedIn profile links in the contact pinout are the ones used on the owner's other portfolio. Other repository links and live-demo URLs remain omitted until supplied. No testimonials, employment history, performance metrics, client counts, or availability claims have been invented.
 
-To update a project, edit its visible summary in `index.html` and its corresponding record in `app.js`. Repository URLs are defined once in the card's `data-repository` link in `index.html`; `app.js` copies that link into the dialog and hides it for projects without a repository. To change the design, start with the custom properties at the top of `styles.css`. To replace the portrait or CV, update the files in `assets/` and retain their filenames, or update their links in `index.html`.
+To update a project, edit its `<article class="project">` block in `index.html`: the description, the specification rows, and the repository link. To change the design, start with the custom properties at the top of `styles.css`. To replace the portrait or CV, update the files in `assets/` and retain their filenames, or update their links in `index.html`.
 
-Email opens the visitor's email application. The copy button provides a second way to contact you. There is no contact form or submission backend.
+Email opens the visitor's email application. The copy buttons provide a second way to contact you. The transmitter builds a `mailto:` link in the browser and opens the visitor's email application with their message. There is no submission backend, and nothing is sent from the page.
 
-## Lightning cursor
+## Themes
 
-On a mouse or trackpad, CSS uses `assets/cursor-lightning.svg` as a blue bolt with its tip as the click hotspot. Links and buttons use the lime `cursor-lightning-active.svg` for hover feedback. The `createLightningTrail()` function in `app.js` draws short, jagged blue arcs on a single transparent canvas and adds a small radial spark on click. Its overlay ignores pointer events, so links, text selection, and dialogs keep working.
+The switch in the header changes between “sheet” (light) and “board” (dark). A visitor's choice is saved in `localStorage`. Until they choose, the page follows the system's light or dark preference, including without JavaScript. The palettes are the two variable blocks at the top of `styles.css`.
 
-The canvas moves into the project dialog while it is open so the trail remains visible in the browser's modal layer. Animation runs only while arcs are fading, limits itself to 28 arcs and a 2× pixel ratio, and clears on scrolling, resizing, leaving the page, or losing focus. Touch devices, reduced-motion preferences, and forced-color mode use the regular cursor without the canvas; changing those preferences takes effect immediately. To tune the effect, edit the arc lifetimes, `reach`, and click `radius` in `createLightningTrail()`.
+## The UART trace
 
-## Local QA artifacts
+The trace under the introduction is a real serial frame. Each byte is one start bit (low), eight data bits with the least significant bit first, and one stop bit (high), and the line rests high between bytes. The five bytes are 0x49, 0x53, 0x48, 0x41, and 0x52, the ASCII codes for “ISHAR”. That path is written into `index.html`, so it shows without JavaScript.
 
-`tmp/qa/` contains desktop, tablet, mobile, and dialog screenshots plus the browser verification report. `tmp/preview.mjs` is the local Playwright verification script; its browser and library paths point to this machine's installed tooling. These development artifacts are excluded from the build.
+The transmitter in the contact section draws the same kind of frame for whatever the visitor types. `frameLevels()` and `tracePath()` in `app.js` turn the UTF-8 bytes into one SVG path, and the row beneath shows each byte in hex. It shows as many of the latest bytes as fit the width. The timing line is the frame length at 9600 baud.
 
-The browser check covers seven viewport widths, filters, all six dialogs, focus containment and restoration, coursework accordions, clipboard copy, CV download, reduced-motion behavior, particle cleanup, mobile navigation, landscape layout, content without JavaScript, browser errors, and automated axe accessibility checks. Automated checks supplement visual inspection; they do not establish complete accessibility conformance.
+## Checks
+
+The redesign was checked in Chrome at 320, 390, 1033, and 1440 pixels wide, in both themes: layout, horizontal overflow, the theme switch, the mobile navigation, the transmitter, in-page anchors, fonts, and images. `tmp/` is ignored by git; the screenshots and the verification script in it were made for the previous design and no longer match the page.

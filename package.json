@@ -2,7 +2,7 @@
   "name": "muhammad-ishar-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "A playful, editorial portfolio for Muhammad Ishar.",
+  "description": "Muhammad Ishar's portfolio, designed as an engineering datasheet.",
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
