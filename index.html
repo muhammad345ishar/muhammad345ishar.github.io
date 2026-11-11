@@ -3,30 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f1f2ee">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090e">
   <meta name="description" content="Muhammad Ishar — Electrical Engineering student at PIEAS. Explore my projects in C++, Python, web development, circuit design, and automation.">
   <meta property="og:title" content="Muhammad Ishar — Code, circuits & curiosity">
   <meta property="og:description" content="An Electrical Engineering student at PIEAS, building across software, circuits, and the spaces in between.">
   <meta property="og:type" content="website">
   <title>Muhammad Ishar — Code, circuits & curiosity</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <!-- Pick the theme before first paint: a saved choice wins, then the system preference. -->
-  <script>
-    (function () {
-      var root = document.documentElement;
-      root.classList.add('js');
-      var theme;
-      try { theme = localStorage.getItem('theme'); } catch (error) { /* storage can be blocked */ }
-      if (theme !== 'sheet' && theme !== 'board') {
-        theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'board' : 'sheet';
-      }
-      root.dataset.theme = theme;
-    })();
-  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" href="assets/fonts/dm-sans-800.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-400.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/dm-sans-700.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/fonts/dm-mono.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -36,368 +24,389 @@
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
     <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
-    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M15 8V4H4v11h4"/></symbol>
-    <symbol id="icon-chip" viewBox="0 0 28 28"><rect x="7" y="5" width="14" height="18" rx="1.5"/><path d="M12 5a2 2 0 0 0 4 0M7 10H3m4 4H3m4 4H3m18-8h4m-4 4h4m-4 4h4"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V4H4v11h4"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 48 48"><path d="M24 2v44M2 24h44M8.5 8.5l31 31M8.5 39.5l31-31"/></symbol>
   </svg>
 
+  <div class="progress" aria-hidden="true"><span></span></div>
+
   <header class="site-header">
-    <div class="wrap header-row">
-      <a class="wordmark" href="#top" aria-label="Ishar, back to top"><svg class="wordmark-chip" aria-hidden="true"><use href="#icon-chip"/></svg><span>ishar<span class="wordmark-dot">.</span></span></a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#work"><span aria-hidden="true">01</span>The work</a>
-        <a href="#about"><span aria-hidden="true">02</span>A bit about me</a>
-        <a href="#journey"><span aria-hidden="true">03</span>The journey</a>
-        <a href="#contact"><span aria-hidden="true">04</span>Let’s talk</a>
-      </nav>
-      <div class="header-tools">
-        <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Board theme (dark)">
-          <span class="theme-label" data-theme-label="sheet" aria-hidden="true">Sheet</span>
-          <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
-          <span class="theme-label" data-theme-label="board" aria-hidden="true">Board</span>
-        </button>
-        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
-      </div>
+    <a class="wordmark" href="#top" aria-label="Ishar, back to top">ishar<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#work">The work</a>
+      <a href="#about">A bit about me</a>
+      <a href="#journey">The journey</a>
+    </nav>
+    <div class="header-tools">
+      <a class="button button-lime nav-cta magnetic" href="#contact">Let’s talk <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
     </div>
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
-      <a href="#work"><span aria-hidden="true">01</span>The work</a>
-      <a href="#about"><span aria-hidden="true">02</span>A bit about me</a>
-      <a href="#journey"><span aria-hidden="true">03</span>The journey</a>
-      <a href="#contact"><span aria-hidden="true">04</span>Let’s talk</a>
+      <a href="#work">The work</a>
+      <a href="#about">A bit about me</a>
+      <a href="#journey">The journey</a>
+      <a href="#contact">Let’s talk</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- SHEET 1 · GENERAL DESCRIPTION -->
+    <!-- HERO: a circuit board that is switched on. Pulses run along the traces and follow the pointer. -->
     <section id="top" class="hero">
-      <div class="wrap">
-        <div class="sheetbar"><span class="sheet-no">00</span><span class="sheet-name">General description</span><span class="sheet-extra">Pakistan</span><span class="sheet-count">Sheet 1 of 5</span></div>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="label hero-label"><span class="led" aria-hidden="true"></span>Engineering student. Always building.</p>
-            <h1>Muhammad<br>Ishar</h1>
-            <p class="hero-tagline">A little code. A lot of <span class="squarewave">curiosity<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8H10V2H25V8H40V2H55V8H70V2H85V8H100V2H115V8H120"/></svg></span>.</p>
-            <p class="hero-intro">I’m <strong>Muhammad Ishar</strong>, an Electrical Engineering student at PIEAS. I build things with software, circuits, and a healthy amount of curiosity.</p>
-            <div class="hero-actions">
-              <a class="button" href="#work">Explore my work <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
-              <a class="link" href="assets/Muhammad-Ishar-CV.pdf" download>Grab my CV <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-            </div>
+      <canvas class="circuit circuit-base" aria-hidden="true"></canvas>
+      <canvas class="circuit circuit-live" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="led" aria-hidden="true"></span>Engineering student. Always building.</p>
+          <h1 class="hero-title">
+            <span class="line" style="--l:0">A little code.</span>
+            <span class="line" style="--l:1">A lot of</span>
+            <span class="line" style="--l:2"><em class="curiosity">curiosity<svg class="wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q10 1 20 10T40 10T60 10T80 10T100 10T120 10T140 10T160 10T180 10T200 10T220 10T240 10T260 10T280 10T300 10T320 10T340 10T360 10T380 10T400 10T420 10T440 10T460 10T480 10T500 10T520 10T540 10T560 10T580 10T600 10T620 10T640 10T660 10T680 10T700 10T720 10T740 10T760 10T780 10T800 10"/></svg></em><i class="title-dot">.</i></span>
+          </h1>
+          <p class="hero-intro">I’m <strong>Muhammad Ishar</strong>, an Electrical Engineering student at PIEAS. I build things with software, circuits, and a healthy amount of curiosity.</p>
+          <div class="hero-actions">
+            <a class="button button-lime magnetic" href="#work">Explore my work <svg class="icon" aria-hidden="true"><use href="#icon-down"/></svg></a>
+            <a class="button button-ghost magnetic" href="assets/Muhammad-Ishar-CV.pdf" download>Grab my CV <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
-          <figure class="package">
-            <div class="dim dim-top" aria-hidden="true"><i></i><span>Fig. 0 · Top view</span><i></i></div>
-            <div class="package-frame corners">
-              <img src="assets/ishar-900.webp" srcset="assets/ishar-450.webp 450w, assets/ishar-900.webp 900w" sizes="(max-width: 760px) 70vw, 360px" width="900" height="1140" alt="Muhammad Ishar wearing glasses and a suit against a blue background" fetchpriority="high">
-              <span class="pin-one" aria-hidden="true"></span>
-            </div>
-            <div class="dim dim-side" aria-hidden="true"><i></i><span>Engineer in the making</span><i></i></div>
-            <figcaption><strong>Muhammad Ishar</strong><span>the human behind the code</span></figcaption>
-          </figure>
+          <p class="hero-footnote"><span aria-hidden="true">+</span> Code, circuits &amp; everything in between</p>
         </div>
 
-        <!-- The trace is a real UART frame: start bit, 8 data bits (LSB first), stop bit. -->
-        <div class="analyzer" role="img" aria-label="Logic analyzer capture of a serial signal. Its five bytes decode to the letters I, S, H, A, R.">
-          <div class="analyzer-head" aria-hidden="true"><span class="cell cell-ch">CH1</span><span class="cell">UART TX</span><span class="cell cell-wide">9600 baud · 8N1</span><span class="cell cell-out">Decoded <b>“ISHAR”</b></span></div>
-          <div class="trace hero-trace" style="--bits:54" aria-hidden="true">
-            <svg viewBox="0 0 54 10" preserveAspectRatio="none"><path d="M0 1.5H2V8.5H3V1.5H4V8.5H6V1.5H7V8.5H9V1.5H10V8.5H11V1.5H12V8.5H13V1.5H15V8.5H17V1.5H18V8.5H19V1.5H20V8.5H21V1.5H22V8.5H26V1.5H27V8.5H29V1.5H30V8.5H31V1.5H32V8.5H33V1.5H34V8.5H39V1.5H40V8.5H41V1.5H42V8.5H44V1.5H45V8.5H47V1.5H48V8.5H49V1.5H50V8.5H51V1.5H54"/></svg>
+        <div class="hero-portrait">
+          <span class="hand-note">the human behind the code<svg viewBox="0 0 100 65" aria-hidden="true"><path d="M3 4c65-10 83 14 49 49m-5-17 4 19 20-5"/></svg></span>
+          <div class="portrait-tilt" data-tilt>
+            <span class="portrait-glow" aria-hidden="true"></span>
+            <figure class="portrait-card">
+              <div class="portrait-inner">
+                <img src="assets/ishar-900.webp" srcset="assets/ishar-450.webp 450w, assets/ishar-900.webp 900w" sizes="(max-width: 860px) 76vw, 380px" width="900" height="1140" alt="Muhammad Ishar wearing glasses and a suit against a blue background" fetchpriority="high">
+                <figcaption><strong>Muhammad Ishar</strong><span>Engineer in the making</span></figcaption>
+              </div>
+            </figure>
+            <span class="badge badge-a" aria-hidden="true">PIEAS</span>
+            <span class="badge badge-b" aria-hidden="true">PEEF Scholar</span>
           </div>
-          <ol class="decode hero-decode" aria-hidden="true">
-            <li class="idle" style="--w:2"></li>
-            <li style="--w:10;--i:0"><span>0x49</span><b>I</b></li>
-            <li style="--w:10;--i:1"><span>0x53</span><b>S</b></li>
-            <li style="--w:10;--i:2"><span>0x48</span><b>H</b></li>
-            <li style="--w:10;--i:3"><span>0x41</span><b>A</b></li>
-            <li style="--w:10;--i:4"><span>0x52</span><b>R</b></li>
-            <li class="idle" style="--w:2"></li>
-          </ol>
+          <button class="sticker" type="button" data-spark aria-label="Make a little spark">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sticker-circle" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><text class="sticker-text"><textPath href="#sticker-circle" textLength="265">LEARNING BY BUILDING · PIEAS · </textPath></text><path class="sticker-bolt" d="m66 33-24 30h17l-5 24 25-33H62z"/></svg>
+          </button>
+          <p class="portrait-location"><span aria-hidden="true">⌖</span> Pakistan <i aria-hidden="true"></i> Est. in curiosity</p>
         </div>
-
-        <dl class="facts">
-          <div><dt>Studying</dt><dd>B.S. Electrical Engineering<small>PIEAS · 2025–2029 · Second year</small></dd></div>
-          <div><dt>Scholarship</dt><dd>PEEF Scholar<small>Awarded on Intermediate 2025 result</small></dd></div>
-          <div><dt>IEEE PIEAS SB</dt><dd>Co-Head, CS Chapter<small>Technical programming and activities</small></dd></div>
-          <div><dt>PIEAS O-Week 2026</dt><dd>Head of Production<small>Production and logistics</small></dd></div>
-        </dl>
       </div>
+      <a class="scroll-hint" href="#work" aria-label="Scroll to selected work"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>
 
-    <!-- SHEET 2 · TYPICAL APPLICATIONS -->
-    <section id="work" class="section">
-      <div class="wrap">
-        <div class="sheetbar"><span class="sheet-no">01</span><span class="sheet-name">Selected work</span><span class="sheet-extra">Ideas, meet the real world.</span><span class="sheet-count">Sheet 2 of 5</span></div>
-        <div class="section-heading reveal">
-          <h2>Made of code.<br>Built with <em>curiosity.</em></h2>
-          <p>From a chess engine’s next move to a campus’s next registration. A few things I’ve brought to life.</p>
+    <!-- Two crossing bands: the skills ticker, and a live serial signal that spells ISHAR. -->
+    <div class="bands">
+      <div class="ticker" role="img" aria-label="C++, Python, JavaScript, circuits, and curiosity">
+        <div class="ticker-track" aria-hidden="true">
+          <div class="ticker-group"><span>C++</span><svg><use href="#icon-star"/></svg><span>Python</span><svg><use href="#icon-star"/></svg><span>JavaScript</span><svg><use href="#icon-star"/></svg><span>Circuits</span><svg><use href="#icon-star"/></svg><span>Curiosity</span><svg><use href="#icon-star"/></svg></div>
+          <div class="ticker-group"><span>C++</span><svg><use href="#icon-star"/></svg><span>Python</span><svg><use href="#icon-star"/></svg><span>JavaScript</span><svg><use href="#icon-star"/></svg><span>Circuits</span><svg><use href="#icon-star"/></svg><span>Curiosity</span><svg><use href="#icon-star"/></svg></div>
+          <div class="ticker-group"><span>C++</span><svg><use href="#icon-star"/></svg><span>Python</span><svg><use href="#icon-star"/></svg><span>JavaScript</span><svg><use href="#icon-star"/></svg><span>Circuits</span><svg><use href="#icon-star"/></svg><span>Curiosity</span><svg><use href="#icon-star"/></svg></div>
+          <div class="ticker-group"><span>C++</span><svg><use href="#icon-star"/></svg><span>Python</span><svg><use href="#icon-star"/></svg><span>JavaScript</span><svg><use href="#icon-star"/></svg><span>Circuits</span><svg><use href="#icon-star"/></svg><span>Curiosity</span><svg><use href="#icon-star"/></svg></div>
         </div>
+      </div>
+      <!-- The trace is a real UART frame: start bit, 8 data bits (LSB first), stop bit. 0x49 0x53 0x48 0x41 0x52. -->
+      <div class="signal" role="img" aria-label="A serial signal scrolling past. Its five bytes decode to the letters I, S, H, A, R.">
+        <p class="signal-tag" aria-hidden="true"><b>CH1</b>UART · 8N1</p>
+        <div class="signal-track" aria-hidden="true">
+          <div class="signal-frame"><svg viewBox="0 0 54 10" preserveAspectRatio="none"><path d="M0 1.5H2V8.5H3V1.5H4V8.5H6V1.5H7V8.5H9V1.5H10V8.5H11V1.5H12V8.5H13V1.5H15V8.5H17V1.5H18V8.5H19V1.5H20V8.5H21V1.5H22V8.5H26V1.5H27V8.5H29V1.5H30V8.5H31V1.5H32V8.5H33V1.5H34V8.5H39V1.5H40V8.5H41V1.5H42V8.5H44V1.5H45V8.5H47V1.5H48V8.5H49V1.5H50V8.5H51V1.5H54"/></svg><ol><li>0x49<b>I</b></li><li>0x53<b>S</b></li><li>0x48<b>H</b></li><li>0x41<b>A</b></li><li>0x52<b>R</b></li></ol></div>
+          <div class="signal-frame"><svg viewBox="0 0 54 10" preserveAspectRatio="none"><path d="M0 1.5H2V8.5H3V1.5H4V8.5H6V1.5H7V8.5H9V1.5H10V8.5H11V1.5H12V8.5H13V1.5H15V8.5H17V1.5H18V8.5H19V1.5H20V8.5H21V1.5H22V8.5H26V1.5H27V8.5H29V1.5H30V8.5H31V1.5H32V8.5H33V1.5H34V8.5H39V1.5H40V8.5H41V1.5H42V8.5H44V1.5H45V8.5H47V1.5H48V8.5H49V1.5H50V8.5H51V1.5H54"/></svg><ol><li>0x49<b>I</b></li><li>0x53<b>S</b></li><li>0x48<b>H</b></li><li>0x41<b>A</b></li><li>0x52<b>R</b></li></ol></div>
+          <div class="signal-frame"><svg viewBox="0 0 54 10" preserveAspectRatio="none"><path d="M0 1.5H2V8.5H3V1.5H4V8.5H6V1.5H7V8.5H9V1.5H10V8.5H11V1.5H12V8.5H13V1.5H15V8.5H17V1.5H18V8.5H19V1.5H20V8.5H21V1.5H22V8.5H26V1.5H27V8.5H29V1.5H30V8.5H31V1.5H32V8.5H33V1.5H34V8.5H39V1.5H40V8.5H41V1.5H42V8.5H44V1.5H45V8.5H47V1.5H48V8.5H49V1.5H50V8.5H51V1.5H54"/></svg><ol><li>0x49<b>I</b></li><li>0x53<b>S</b></li><li>0x48<b>H</b></li><li>0x41<b>A</b></li><li>0x52<b>R</b></li></ol></div>
+          <div class="signal-frame"><svg viewBox="0 0 54 10" preserveAspectRatio="none"><path d="M0 1.5H2V8.5H3V1.5H4V8.5H6V1.5H7V8.5H9V1.5H10V8.5H11V1.5H12V8.5H13V1.5H15V8.5H17V1.5H18V8.5H19V1.5H20V8.5H21V1.5H22V8.5H26V1.5H27V8.5H29V1.5H30V8.5H31V1.5H32V8.5H33V1.5H34V8.5H39V1.5H40V8.5H41V1.5H42V8.5H44V1.5H45V8.5H47V1.5H48V8.5H49V1.5H50V8.5H51V1.5H54"/></svg><ol><li>0x49<b>I</b></li><li>0x53<b>S</b></li><li>0x48<b>H</b></li><li>0x41<b>A</b></li><li>0x52<b>R</b></li></ol></div>
+        </div>
+      </div>
+    </div>
 
-        <div class="projects">
-          <article class="project reveal">
-            <div class="plate corners">
-              <div class="plate-head"><span>Fig. 1</span><span>Principal variation search</span></div>
-              <svg class="fig" viewBox="0 0 400 260" role="img" aria-label="Diagram of a game search tree. One highlighted path marks the principal variation, and dashed branches are cut off.">
+    <!-- WORK: six cards that stack over each other as the page scrolls. -->
+    <section id="work" class="section work">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow"><b>01</b> Selected work <span class="eyebrow-note">Ideas, meet the real world.</span></p>
+          <h2>Made of code.<br>Built with <em>curiosity.</em></h2>
+          <p class="section-lede">From a chess engine’s next move to a campus’s next registration. A few things I’ve brought to life.</p>
+        </header>
+
+        <div class="stack">
+          <article class="card" style="--c:var(--violet);--i:0">
+            <div class="card-copy">
+              <p class="card-kicker"><span class="card-no">01</span>Systems engineering · C++17</p>
+              <h3>Aether Chess</h3>
+              <p class="card-desc">A UCI chess engine, built from the search tree up. Handcrafted evaluation, tested move generation, and cross-platform CI.</p>
+              <ul class="card-points">
+                <li>A handcrafted evaluator with a negamax / Principal Variation Search (PVS) search.</li>
+                <li>Validated using CTest, AddressSanitizer, and UndefinedBehaviorSanitizer.</li>
+                <li>Move generation checked through differential perft against python-chess.</li>
+                <li>Continuous integration on GitHub Actions for both Linux and macOS.</li>
+              </ul>
+              <ul class="tags"><li>C++17</li><li>UCI</li><li>Negamax / PVS</li><li>CTest</li><li>ASan / UBSan</li><li>GitHub Actions</li></ul>
+              <a class="card-link magnetic" href="https://github.com/muhammad345ishar/aether-chess" target="_blank" rel="noopener noreferrer" aria-label="View Aether Chess on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+            <div class="screen">
+              <p class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Aether / C++17</span></p>
+              <svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Animated diagram of a game search tree. One highlighted path marks the principal variation, and dashed branches are cut off.">
                 <text x="14" y="44">ROOT</text><text x="14" y="114">PLY 1</text><text x="14" y="184">PLY 2</text>
                 <path d="M214 40V110M214 40 324 110M104 110V180M104 110 136 180M214 110 182 180M324 110 292 180M324 110V180"/>
                 <path class="m d" d="M214 110V180M214 110 246 180M324 110 356 180"/>
-                <path class="a draw thick" pathLength="1" d="M214 40 104 110 72 180"/>
-                <g class="fp"><circle cx="214" cy="110" r="7"/><circle cx="324" cy="110" r="7"/><circle cx="104" cy="180" r="6"/><circle cx="136" cy="180" r="6"/><circle cx="182" cy="180" r="6"/><circle cx="292" cy="180" r="6"/><circle cx="324" cy="180" r="6"/></g>
+                <path class="a thick" d="M214 40 104 110 72 180"/>
+                <path class="flow bright" d="M214 40 104 110 72 180"/>
+                <g class="fp"><circle cx="214" cy="110" r="7"/><circle cx="324" cy="110" r="7"/></g>
+                <g class="fp scan"><circle style="--d:1" cx="104" cy="180" r="6"/><circle style="--d:2" cx="136" cy="180" r="6"/><circle style="--d:3" cx="182" cy="180" r="6"/><circle style="--d:4" cx="292" cy="180" r="6"/><circle style="--d:5" cx="324" cy="180" r="6"/></g>
                 <g class="fp m d"><circle cx="214" cy="180" r="6"/><circle cx="246" cy="180" r="6"/><circle cx="356" cy="180" r="6"/></g>
                 <path class="m" d="m211 177 6 6m0-6-6 6m29-6 6 6m0-6-6 6m104-6 6 6m0-6-6 6"/>
-                <g class="fa"><circle cx="214" cy="40" r="9"/><circle cx="104" cy="110" r="7"/><circle cx="72" cy="180" r="6"/></g>
-                <path class="a thick" d="M72 232h26"/><text x="106" y="236">PRINCIPAL VARIATION</text>
-                <path class="m d" d="M268 232h26"/><text x="302" y="236">CUT-OFF</text>
+                <g class="fa"><circle class="ping" cx="214" cy="40" r="9"/><circle class="ping" style="--d:1" cx="104" cy="110" r="7"/><circle class="ping" style="--d:2" cx="72" cy="180" r="6"/></g>
+                <path class="a thick" d="M72 228h26"/><text x="106" y="232">PRINCIPAL VARIATION</text>
+                <path class="m d" d="M268 228h26"/><text x="302" y="232">CUT-OFF</text>
               </svg>
-            </div>
-            <div class="project-body">
-              <p class="label"><span class="num">01</span>Systems engineering · C++17</p>
-              <h3>Aether Chess</h3>
-              <p class="project-desc">A UCI chess engine, built from the search tree up. Handcrafted evaluation, tested move generation, and cross-platform CI.</p>
-              <dl class="spec">
-                <div><dt>Language</dt><dd>C++17</dd></div>
-                <div><dt>Protocol</dt><dd>Universal Chess Interface (UCI)</dd></div>
-                <div><dt>Search</dt><dd>Negamax / Principal Variation Search, with a handcrafted evaluator</dd></div>
-                <div><dt>Validation</dt><dd>CTest, AddressSanitizer and UndefinedBehaviorSanitizer. Move generation checked through differential perft against python-chess.</dd></div>
-                <div><dt>CI</dt><dd>GitHub Actions on Linux and macOS</dd></div>
-              </dl>
-              <a class="link" href="https://github.com/muhammad345ishar/aether-chess" target="_blank" rel="noopener noreferrer" aria-label="View Aether Chess on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+              <p class="screen-foot" aria-hidden="true">Think a few moves ahead.</p>
             </div>
           </article>
 
-          <article class="project reveal">
-            <div class="plate corners">
-              <div class="plate-head"><span>Fig. 2</span><span>Live queue over the LAN</span></div>
-              <svg class="fig" viewBox="0 0 400 260" role="img" aria-label="Diagram of a now-serving token board, a server connected to clients over a local network, and a queue of tickets.">
-                <rect class="fp" x="20" y="28" width="176" height="132" rx="2"/>
+          <article class="card" style="--c:var(--lime);--i:1">
+            <div class="card-copy">
+              <p class="card-kicker"><span class="card-no">02</span>Web application · Campus deployment</p>
+              <h3>O-Week Token Board</h3>
+              <p class="card-desc">A live registration queue for a real campus event. Built for the local network and deployed during PIEAS O-Week 2026.</p>
+              <ul class="card-points">
+                <li>Built with a Node.js / Express backend and a React interface.</li>
+                <li>Designed to operate over the local area network for registration queue management.</li>
+                <li>Used during campus-wide orientation in 2026.</li>
+              </ul>
+              <ul class="tags"><li>Node.js</li><li>Express</li><li>React</li><li>LAN</li><li>O-Week 2026</li></ul>
+              <a class="card-link magnetic" href="https://github.com/muhammad345ishar/oweek-2026-token-board" target="_blank" rel="noopener noreferrer" aria-label="View O-Week Token Board on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+            <div class="screen">
+              <p class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>PIEAS / O-Week 2026</span></p>
+              <svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Animated diagram of a now-serving token board counting up, a server connected to clients over a local network, and a queue of tickets.">
+                <rect class="fp" x="20" y="28" width="176" height="132" rx="6"/>
                 <path d="M20 54h176M20 130h176"/>
                 <text x="32" y="45">NOW SERVING</text>
-                <text class="big ta" x="108" y="110" text-anchor="middle">024</text>
-                <text x="32" y="149">NEXT</text><text x="184" y="149" text-anchor="end">025 · 026 · 027</text>
-                <rect class="fp" x="250" y="28" width="110" height="36" rx="2"/><text x="305" y="50" text-anchor="middle">SERVER</text>
-                <path d="M305 64v28M238 92h134M250 92v24M305 92v24M360 92v24"/>
+                <text class="big ta" id="token-now" x="108" y="110" text-anchor="middle">024</text>
+                <text x="30" y="149">NEXT</text><text id="token-next" x="188" y="149" text-anchor="end">025 · 026 · 027</text>
+                <rect class="fp" x="250" y="28" width="110" height="36" rx="6"/><text x="305" y="50" text-anchor="middle">SERVER</text>
+                <path d="M305 64v28M250 92v24M305 92v24M360 92v24"/>
+                <path d="M238 92h134"/><path class="flow a" d="M238 92h134"/>
                 <text x="238" y="84">LAN</text>
-                <g class="fp"><rect x="228" y="116" width="44" height="30" rx="2"/><rect x="283" y="116" width="44" height="30" rx="2"/><rect x="338" y="116" width="44" height="30" rx="2"/></g>
-                <path class="m" d="M240 152h20M295 152h20M350 152h20"/>
-                <text x="305" y="172" text-anchor="middle">CLIENTS</text>
+                <g class="fp"><rect x="228" y="116" width="44" height="30" rx="4"/><rect x="283" y="116" width="44" height="30" rx="4"/><rect x="338" y="116" width="44" height="30" rx="4"/></g>
+                <g class="fa blink"><circle cx="250" cy="131" r="3"/><circle style="--d:2" cx="305" cy="131" r="3"/><circle style="--d:4" cx="360" cy="131" r="3"/></g>
+                <text x="305" y="170" text-anchor="middle">CLIENTS</text>
                 <text x="20" y="218">QUEUE</text>
-                <rect class="fa" x="84" y="200" width="40" height="28" rx="2"/>
-                <g class="fp"><rect x="134" y="200" width="40" height="28" rx="2"/><rect x="184" y="200" width="40" height="28" rx="2"/><rect x="234" y="200" width="40" height="28" rx="2"/></g>
-                <g class="fp m"><rect x="284" y="200" width="40" height="28" rx="2"/><rect x="334" y="200" width="40" height="28" rx="2"/></g>
+                <rect class="fa ping" x="84" y="200" width="40" height="28" rx="4"/>
+                <g class="fp"><rect x="134" y="200" width="40" height="28" rx="4"/><rect x="184" y="200" width="40" height="28" rx="4"/><rect x="234" y="200" width="40" height="28" rx="4"/></g>
+                <g class="fp m"><rect x="284" y="200" width="40" height="28" rx="4"/><rect x="334" y="200" width="40" height="28" rx="4"/></g>
                 <path class="m d" d="M146 200v28M196 200v28M246 200v28M296 200v28M346 200v28"/>
-                <path class="a draw" pathLength="1" d="M104 200v-40"/><path class="a" d="m100 166 4-6 4 6"/>
+                <path class="flow a" d="M104 200v-40"/><path class="a" d="m100 166 4-6 4 6"/>
               </svg>
-            </div>
-            <div class="project-body">
-              <p class="label"><span class="num">02</span>Web application · Campus deployment</p>
-              <h3>O-Week Token Board</h3>
-              <p class="project-desc">A live registration queue for a real campus event. Built for the local network and deployed during PIEAS O-Week 2026.</p>
-              <dl class="spec">
-                <div><dt>Backend</dt><dd>Node.js / Express</dd></div>
-                <div><dt>Interface</dt><dd>React</dd></div>
-                <div><dt>Network</dt><dd>Designed to operate over the local area network</dd></div>
-                <div><dt>Deployed</dt><dd>Campus-wide, for live registration queue management during orientation in 2026</dd></div>
-              </dl>
-              <a class="link" href="https://github.com/muhammad345ishar/oweek-2026-token-board" target="_blank" rel="noopener noreferrer" aria-label="View O-Week Token Board on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+              <p class="screen-foot" aria-hidden="true">A little order in the excitement.</p>
             </div>
           </article>
 
-          <article class="project reveal">
-            <div class="plate corners">
-              <div class="plate-head"><span>Fig. 3</span><span>Read. Edit. Simulate.</span></div>
-              <svg class="fig" viewBox="0 0 400 232" role="img" aria-label="Schematic of a voltage source, resistor and capacitor, next to a plot of the output voltage rising toward the input step.">
-                <text x="20" y="26">READ</text><path class="m" d="M58 22h26m-5-4 5 4-5 4"/><text x="94" y="26">EDIT</text><path class="m" d="M132 22h26m-5-4 5 4-5 4"/><text class="ta" x="168" y="26">SIMULATE</text>
+          <article class="card" style="--c:var(--coral);--i:2">
+            <div class="card-copy">
+              <p class="card-kicker"><span class="card-no">03</span>Developer tool · Circuit automation</p>
+              <h3>LTspice Automation</h3>
+              <p class="card-desc">Connecting code to circuits. An open-source Python tool for reading, editing, and simulating LTspice files.</p>
+              <ul class="card-points">
+                <li>Uses the Python standard library only.</li>
+                <li>Brings circuit file reading, editing, and simulation into a programmable workflow.</li>
+                <li>Open-sourced with an extensive validation corpus.</li>
+              </ul>
+              <ul class="tags"><li>Python</li><li>Standard library</li><li>LTspice</li><li>Agent skill</li><li>Open source</li></ul>
+              <a class="card-link magnetic" href="https://github.com/muhammad345ishar/ltspice-agent-skill" target="_blank" rel="noopener noreferrer" aria-label="View LTspice Automation on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            </div>
+            <div class="screen">
+              <p class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>The circuit workbench</span></p>
+              <svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Animated schematic of a voltage source, resistor and capacitor, next to a plot of the output voltage rising toward the input step.">
+                <g class="seq"><text style="--d:0" x="20" y="26">READ</text><text style="--d:2" x="94" y="26">EDIT</text><text class="ta" style="--d:4" x="168" y="26">SIMULATE</text></g>
+                <path class="m" d="M58 22h26m-5-4 5 4-5 4M132 22h26m-5-4 5 4-5 4"/>
                 <circle class="fp" cx="52" cy="140" r="18"/><path d="M52 129v8m-4-4h8M48 149h8"/>
                 <path d="M52 122V80h40l4-8 8 16 8-16 8 16 8-16 8 16 4-8h44M184 80v44M168 124h32M168 134h32M184 134v56H52v-32"/>
+                <path class="flow a" d="M52 122V80h40l4-8 8 16 8-16 8 16 8-16 8 16 4-8h44v44"/>
                 <path d="M118 190v10M106 200h24M111 205h14M115 210h6"/>
-                <circle class="fi" cx="184" cy="80" r="2.6"/>
+                <circle class="fa ping" cx="184" cy="80" r="3.4"/>
                 <text x="18" y="112">V1</text><text x="108" y="60">R1</text><text x="208" y="133">C1</text>
                 <path class="a d" d="M184 80h36"/><text class="ta" x="192" y="70">OUT</text>
                 <path d="M240 56v134h144"/>
                 <path class="m d" d="M240 190h12V84h128"/>
-                <path class="a draw thick" pathLength="1" d="M252 190C266 124 300 94 380 88"/>
+                <path class="a thick draw-loop" pathLength="1" d="M252 190C266 124 300 94 380 88"/>
                 <text x="380" y="76" text-anchor="end">V(IN)</text><text class="ta" x="304" y="130">V(OUT)</text><text x="374" y="206">T</text>
               </svg>
-            </div>
-            <div class="project-body">
-              <p class="label"><span class="num">03</span>Developer tool · Circuit automation</p>
-              <h3>LTspice Automation</h3>
-              <p class="project-desc">Connecting code to circuits. An open-source Python tool for reading, editing, and simulating LTspice files.</p>
-              <dl class="spec">
-                <div><dt>Language</dt><dd>Python, standard library only</dd></div>
-                <div><dt>Does</dt><dd>Brings circuit file reading, editing, and simulation into a programmable workflow</dd></div>
-                <div><dt>Format</dt><dd>A Python tool and agent skill</dd></div>
-                <div><dt>Release</dt><dd>Open-sourced with an extensive validation corpus</dd></div>
-              </dl>
-              <a class="link" href="https://github.com/muhammad345ishar/ltspice-agent-skill" target="_blank" rel="noopener noreferrer" aria-label="View LTspice Automation on GitHub (opens in a new tab)">View on GitHub <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+              <p class="screen-foot" aria-hidden="true">Read. Edit. Simulate.</p>
             </div>
           </article>
-        </div>
 
-        <div class="projects-compact">
-          <article class="project project-small reveal">
-            <div class="plate corners">
-              <div class="plate-head"><span>Fig. 4</span><span>Engine vs. engine</span></div>
-              <svg class="fig" viewBox="0 0 400 260" role="img" aria-label="Diagram of two chess engines exchanging UCI messages across a board, above a line graph of the evaluation over the game.">
-                <defs><pattern id="checker" width="18" height="18" patternUnits="userSpaceOnUse"><path class="checker-fill" d="M0 0h9v9H0zM9 9h9v9H9z"/></pattern></defs>
-                <rect class="fp" x="20" y="40" width="104" height="56" rx="2"/><text x="72" y="72" text-anchor="middle">ENGINE A</text>
-                <rect class="fp" x="276" y="40" width="104" height="56" rx="2"/><text x="328" y="72" text-anchor="middle">ENGINE B</text>
-                <rect class="fp" x="164" y="32" width="72" height="72"/><rect fill="url(#checker)" x="164" y="32" width="72" height="72"/>
-                <path d="M126 60h34m-5-4 5 4-5 4M160 78h-34m5-4-5 4 5 4M274 60h-34m5-4-5 4 5 4M240 78h34m-5-4 5 4-5 4"/>
-                <text x="143" y="50" text-anchor="middle">UCI</text><text x="257" y="50" text-anchor="middle">UCI</text>
-                <path d="M20 132v100h360"/><path class="m d" d="M20 182h360"/>
-                <path class="a draw thick" pathLength="1" d="M20 182 44 178 68 186 92 170 116 174 140 158 164 166 188 150 212 168 236 176 260 196 284 188 308 206 332 198 356 212 376 204"/>
-                <circle class="fa" cx="376" cy="204" r="3.5"/>
-                <text x="30" y="148">EVALUATION</text><text x="380" y="250" text-anchor="end">MOVE</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <p class="label"><span class="num">04</span>Web interface · Chess tooling</p>
+          <article class="card" style="--c:var(--blue);--i:3">
+            <div class="card-copy">
+              <p class="card-kicker"><span class="card-no">04</span>Web interface · Chess tooling</p>
               <h3>Chess Engine Arena</h3>
-              <p class="project-desc">A companion interface to put UCI engines head to head, follow their games, and watch the evaluation unfold.</p>
-              <dl class="spec">
-                <div><dt>Runtime</dt><dd>Node.js graphical interface</dd></div>
-                <div><dt>Protocol</dt><dd>UCI-compatible engines, head to head</dd></div>
-                <div><dt>View</dt><dd>Live evaluation while games are in progress</dd></div>
-                <div><dt>Pairs with</dt><dd>Aether Chess</dd></div>
-              </dl>
+              <p class="card-desc">A companion interface to put UCI engines head to head, follow their games, and watch the evaluation unfold.</p>
+              <ul class="card-points">
+                <li>Runs UCI-compatible chess engines head to head.</li>
+                <li>Provides live evaluation while games are in progress.</li>
+                <li>Complements the Aether Chess engine project.</li>
+              </ul>
+              <ul class="tags"><li>Node.js</li><li>UCI</li><li>Chess</li><li>Live evaluation</li></ul>
+            </div>
+            <div class="screen">
+              <p class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Engine vs. engine</span></p>
+              <svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Animated diagram of two chess engines exchanging UCI messages across a board, above a line graph of the evaluation over the game.">
+                <defs><pattern id="checker" width="18" height="18" patternUnits="userSpaceOnUse"><path class="checker-fill" d="M0 0h9v9H0zM9 9h9v9H9z"/></pattern></defs>
+                <rect class="fp" x="20" y="40" width="104" height="56" rx="6"/><text x="72" y="72" text-anchor="middle">ENGINE A</text>
+                <rect class="fp" x="276" y="40" width="104" height="56" rx="6"/><text x="328" y="72" text-anchor="middle">ENGINE B</text>
+                <rect class="fp" x="164" y="32" width="72" height="72"/><rect fill="url(#checker)" x="164" y="32" width="72" height="72"/>
+                <g class="seq a"><path style="--d:0" d="M126 60h34m-5-4 5 4-5 4"/><path style="--d:1.5" d="M274 60h-34m5-4-5 4 5 4"/><path style="--d:3" d="M160 78h-34m5-4-5 4 5 4"/><path style="--d:4.5" d="M240 78h34m-5-4 5 4-5 4"/></g>
+                <text x="143" y="50" text-anchor="middle">UCI</text><text x="257" y="50" text-anchor="middle">UCI</text>
+                <path d="M20 128v100h360"/><path class="m d" d="M20 178h360"/>
+                <path class="a thick draw-loop slow" pathLength="1" d="M20 178 44 174 68 182 92 166 116 170 140 154 164 162 188 146 212 164 236 172 260 192 284 184 308 202 332 194 356 208 376 200"/>
+                <text x="30" y="144">EVALUATION</text><text x="380" y="244" text-anchor="end">MOVE</text>
+              </svg>
+              <p class="screen-foot" aria-hidden="true">Let the engines do the talking.</p>
             </div>
           </article>
 
-          <article class="project project-small reveal">
-            <div class="plate corners">
-              <div class="plate-head"><span>Fig. 5</span><span>A message, a little context, a reply</span></div>
-              <svg class="fig" viewBox="0 0 400 260" role="img" aria-label="Flowchart: an incoming message gains context, then either raises an alert if urgent or goes to the Groq API for a reply.">
-                <path class="fp" d="M28 108h68a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H44l-14 10 4-10h-6a12 12 0 0 1-12-12v-16a12 12 0 0 1 12-12Z"/><text x="62" y="132" text-anchor="middle">MESSAGE</text>
-                <path d="M110 128h26m-5-4 5 4-5 4"/>
-                <rect class="fp" x="140" y="108" width="84" height="40" rx="2"/><text x="182" y="132" text-anchor="middle">CONTEXT</text>
-                <path d="M226 128h24m-5-4 5 4-5 4"/>
-                <path class="fp" d="M254 128 300 96l46 32-46 32Z"/><text x="300" y="132" text-anchor="middle">URGENT?</text>
-                <path class="a" d="M300 94V68m-4 5 4-5 4 5"/><text class="ta" x="310" y="85">YES</text>
-                <rect class="fp a" x="254" y="28" width="92" height="38" rx="2"/><text class="ta" x="300" y="51" text-anchor="middle">ALERT</text>
-                <path d="M300 162v26m-4-5 4 5 4-5"/><text x="310" y="179">NO</text>
-                <rect class="fp" x="254" y="192" width="92" height="38" rx="2"/><text x="300" y="215" text-anchor="middle">GROQ API</text>
-                <path d="M252 211h-22m5-4-5 4 5 4"/>
-                <path class="fp" d="M148 192h68a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12h-6l4 10-14-10h-52a12 12 0 0 1-12-12v-14a12 12 0 0 1 12-12Z"/><text x="182" y="215" text-anchor="middle">REPLY</text>
-                <path class="a draw" pathLength="1" d="M134 211H96"/><circle class="fa" cx="92" cy="211" r="4"/><text x="80" y="215" text-anchor="end">SENT</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <p class="label"><span class="num">05</span>Automation · Python</p>
+          <article class="card" style="--c:var(--mint);--i:4">
+            <div class="card-copy">
+              <p class="card-kicker"><span class="card-no">05</span>Automation · Python</p>
               <h3>WhatsApp Auto-Reply</h3>
-              <p class="project-desc">Contextual auto-replies with the Groq API, plus alerts for urgent messages. A practical experiment in everyday automation.</p>
-              <dl class="spec">
-                <div><dt>Language</dt><dd>Python</dd></div>
-                <div><dt>Replies</dt><dd>Uses message context to generate automated replies with the Groq API</dd></div>
-                <div><dt>Alerts</dt><dd>Includes alerts for urgent messages</dd></div>
-              </dl>
+              <p class="card-desc">Contextual auto-replies with the Groq API, plus alerts for urgent messages. A practical experiment in everyday automation.</p>
+              <ul class="card-points">
+                <li>Uses message context to generate automated replies with the Groq API.</li>
+                <li>Includes alerts for urgent messages.</li>
+                <li>Explores practical communication automation with Python.</li>
+              </ul>
+              <ul class="tags"><li>Python</li><li>Groq API</li><li>WhatsApp</li><li>Automation</li></ul>
+            </div>
+            <div class="screen">
+              <p class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>A helpful little automation</span></p>
+              <svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Animated flowchart: an incoming message gains context, then either raises an alert if urgent or goes to the Groq API for a reply.">
+                <g class="seq">
+                  <g style="--d:0"><path class="fp" d="M28 108h68a12 12 0 0 1 12 12v16a12 12 0 0 1-12 12H44l-14 10 4-10h-6a12 12 0 0 1-12-12v-16a12 12 0 0 1 12-12Z"/><text x="62" y="132" text-anchor="middle">MESSAGE</text></g>
+                  <g style="--d:1"><path d="M110 128h26m-5-4 5 4-5 4"/><rect class="fp" x="140" y="108" width="84" height="40" rx="6"/><text x="182" y="132" text-anchor="middle">CONTEXT</text></g>
+                  <g style="--d:2"><path d="M226 128h24m-5-4 5 4-5 4"/><path class="fp" d="M254 128 300 96l46 32-46 32Z"/><text x="300" y="132" text-anchor="middle">URGENT?</text></g>
+                  <g style="--d:3"><path class="a" d="M300 94V68m-4 5 4-5 4 5"/><text class="ta" x="310" y="85">YES</text><rect class="fp a" x="254" y="28" width="92" height="38" rx="6"/><text class="ta" x="300" y="51" text-anchor="middle">ALERT</text></g>
+                  <g style="--d:3"><path d="M300 162v26m-4-5 4 5 4-5"/><text x="310" y="179">NO</text><rect class="fp" x="254" y="192" width="92" height="38" rx="6"/><text x="300" y="215" text-anchor="middle">GROQ API</text></g>
+                  <g style="--d:4"><path d="M252 211h-22m5-4-5 4 5 4"/><path class="fp" d="M148 192h68a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12h-6l4 10-14-10h-52a12 12 0 0 1-12-12v-14a12 12 0 0 1 12-12Z"/><text x="182" y="215" text-anchor="middle">REPLY</text></g>
+                  <g style="--d:5"><path class="a" d="M134 211H96"/><circle class="fa" cx="92" cy="211" r="4"/><text x="80" y="215" text-anchor="end">SENT</text></g>
+                </g>
+              </svg>
+              <p class="screen-foot" aria-hidden="true">A message. A little context. A reply.</p>
             </div>
           </article>
 
-          <article class="project project-small reveal">
-            <div class="plate corners">
-              <div class="plate-head"><span>Fig. 6</span><span>Same adventure, new platform</span></div>
-              <svg class="fig" viewBox="0 0 400 260" role="img" aria-label="Layer diagram: a C++ game sits on its platform dependencies, where the Windows API is replaced with POSIX for macOS.">
-                <rect class="fp" x="70" y="28" width="260" height="48" rx="2"/><text x="200" y="56" text-anchor="middle">GAME · C++</text>
-                <path d="M200 76v20"/>
-                <rect class="soft" x="70" y="96" width="260" height="28" rx="2"/><text x="200" y="114" text-anchor="middle">PLATFORM DEPENDENCIES</text>
-                <path class="m d" d="M132 124v26"/><path class="a" d="M268 124v26"/>
-                <rect class="fp m d" x="70" y="150" width="124" height="50" rx="2"/><text class="tm" x="132" y="172" text-anchor="middle">WINDOWS API</text><text class="tm small" x="132" y="188" text-anchor="middle">BEFORE</text>
-                <path class="m" d="M84 192 180 158"/>
-                <rect class="fp a" x="206" y="150" width="124" height="50" rx="2"/><text class="ta" x="268" y="172" text-anchor="middle">POSIX</text><text class="ta small" x="268" y="188" text-anchor="middle">NOW ON MACOS</text>
-                <path class="a draw" pathLength="1" d="M132 204C132 240 268 240 268 208"/><path class="a" d="m263 214 5-7 5 7"/>
-                <text x="200" y="250" text-anchor="middle">REPLACED WITH</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <p class="label"><span class="num">06</span>Cross-platform development · C++</p>
+          <article class="card" style="--c:var(--sun);--i:5">
+            <div class="card-copy">
+              <p class="card-kicker"><span class="card-no">06</span>Cross-platform development · C++</p>
               <h3>An RPG, now on macOS</h3>
-              <p class="project-desc">Porting a Windows-only C++ game to macOS by replacing platform-specific dependencies with POSIX equivalents.</p>
-              <dl class="spec">
-                <div><dt>Language</dt><dd>C++</dd></div>
-                <div><dt>From</dt><dd>A Windows-only role-playing game</dd></div>
-                <div><dt>To</dt><dd>macOS, with POSIX equivalents in place of the Windows-specific dependencies</dd></div>
-              </dl>
+              <p class="card-desc">Porting a Windows-only C++ game to macOS by replacing platform-specific dependencies with POSIX equivalents.</p>
+              <ul class="card-points">
+                <li>Replaced Windows-specific platform dependencies with POSIX equivalents.</li>
+                <li>Adapted the existing C++ game for the macOS environment.</li>
+              </ul>
+              <ul class="tags"><li>C++</li><li>macOS</li><li>POSIX</li><li>Porting</li></ul>
+            </div>
+            <div class="screen">
+              <p class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Same adventure. New platform.</span></p>
+              <svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Animated layer diagram: a C++ game sits on its platform dependencies, where the Windows API is replaced with POSIX for macOS.">
+                <rect class="fp" x="70" y="24" width="260" height="48" rx="6"/><text x="200" y="52" text-anchor="middle">GAME · C++</text>
+                <path d="M200 72v20"/>
+                <rect class="soft" x="70" y="92" width="260" height="28" rx="6"/><text x="200" y="110" text-anchor="middle">PLATFORM DEPENDENCIES</text>
+                <path class="m d" d="M132 120v26"/><path class="flow a" d="M268 120v26"/>
+                <rect class="fp m d" x="70" y="146" width="124" height="50" rx="6"/><text class="tm" x="132" y="168" text-anchor="middle">WINDOWS API</text><text class="tm small" x="132" y="184" text-anchor="middle">BEFORE</text>
+                <path class="m" d="M84 188 180 154"/>
+                <rect class="fp a ping" x="206" y="146" width="124" height="50" rx="6"/><text class="ta" x="268" y="168" text-anchor="middle">POSIX</text><text class="ta small" x="268" y="184" text-anchor="middle">NOW ON MACOS</text>
+                <path class="flow a" d="M132 200C132 236 268 236 268 204"/><path class="a" d="m263 210 5-7 5 7"/>
+                <text x="200" y="244" text-anchor="middle">REPLACED WITH</text>
+              </svg>
+              <p class="screen-foot" aria-hidden="true">A second home for a C++ game.</p>
             </div>
           </article>
         </div>
-        <p class="endnote"><span>Small details. Real learning. Every project.</span><span>Figures are illustrative diagrams, not screenshots.</span></p>
+        <p class="endnote"><svg aria-hidden="true"><use href="#icon-star"/></svg><span>Small details. Real learning. Every project.</span><small>Diagrams are illustrative, not screenshots.</small></p>
       </div>
     </section>
 
-    <!-- SHEET 3 · THE PERSON -->
-    <section id="about" class="section section-tint">
+    <!-- ABOUT -->
+    <section id="about" class="section about">
       <div class="wrap">
-        <div class="sheetbar"><span class="sheet-no">02</span><span class="sheet-name">The person behind the projects</span><span class="sheet-extra">( hi, again. )</span><span class="sheet-count">Sheet 3 of 5</span></div>
+        <header class="section-head reveal">
+          <p class="eyebrow"><b>02</b> The person behind the projects <span class="eyebrow-note">( hi, again. )</span></p>
+          <h2>Part circuits.<br>Part code.<br><em>All curiosity.</em></h2>
+        </header>
+
+        <!-- Each word lights up as the line scrolls into view. -->
+        <p class="statement" data-words><span class="w">I</span> <span class="w">like</span> <span class="w">the</span> <span class="w">point</span> <span class="w">where</span> <span class="w">understanding</span> <span class="w">something</span> <span class="w">turns</span> <span class="w">into</span> <span class="w hl">building</span> <span class="w hl">something.</span></p>
+
         <div class="about-grid">
           <div class="about-copy reveal">
-            <h2>Part circuits.<br>Part code.<br><em>All curiosity.</em></h2>
-            <p class="about-lead">I like the point where understanding something turns into <span>building something.</span></p>
             <p>I’m a second-year Electrical Engineering student at PIEAS and a PEEF Scholar. My work moves between C++, Python, full-stack JavaScript, and hands-on circuit design.</p>
             <p>Beyond the screen, I co-head the IEEE PIEAS Student Branch’s CS Chapter and served as Head of Production for O-Week 2026. Some days, building means writing code. Other days, it means bringing a team together.</p>
+            <ul class="facts"><li>PIEAS · BS Electrical Engineering</li><li>PEEF Scholar</li></ul>
           </div>
-          <div class="about-figure reveal">
-            <div class="plate corners">
-              <div class="plate-head"><span>Fig. 7</span><span>Functional block diagram</span></div>
-              <svg class="fig" viewBox="0 0 400 260" role="img" aria-label="Block diagram: curiosity feeds understanding, which feeds building. The outputs are software, circuits and teams, with a feedback loop back to curiosity.">
-                <circle class="fp" cx="36" cy="118" r="20"/><path d="M24 118c4-10 8-10 12 0s8 10 12 0"/>
-                <text x="36" y="84" text-anchor="middle">CURIOSITY</text>
-                <path d="M56 118h24m-5-4 5 4-5 4"/>
-                <rect class="fp" x="84" y="96" width="108" height="44" rx="2"/><text x="138" y="122" text-anchor="middle">UNDERSTAND</text>
-                <path d="M192 118h24m-5-4 5 4-5 4"/>
-                <rect class="fp a" x="220" y="96" width="68" height="44" rx="2"/><text class="ta" x="254" y="122" text-anchor="middle">BUILD</text>
-                <path d="M288 118h18M306 58v120M306 58h14m-5-4 5 4-5 4M306 118h14m-5-4 5 4-5 4M306 178h14m-5-4 5 4-5 4"/>
-                <text x="328" y="62">SOFTWARE</text><text x="328" y="122">CIRCUITS</text><text x="328" y="182">TEAMS</text>
-                <circle class="fi" cx="306" cy="118" r="2.6"/><circle class="fi" cx="306" cy="178" r="2.6"/>
-                <path class="a draw" pathLength="1" d="M306 178v48H36v-84"/><path class="a" d="m31 149 5-7 5 7"/>
-                <text class="ta" x="171" y="218" text-anchor="middle">FEEDBACK</text>
-              </svg>
-            </div>
+          <div class="screen about-fig reveal" style="--c:var(--lime)">
+            <p class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Connecting the dots</span></p>
+            <svg class="fig" viewBox="0 0 400 250" role="img" aria-label="Animated block diagram: curiosity feeds understanding, which feeds building. The outputs are software, circuits and teams, with a feedback loop back to curiosity.">
+              <circle class="fp" cx="36" cy="112" r="20"/><path class="a" d="M24 112c4-10 8-10 12 0s8 10 12 0"/>
+              <text x="36" y="78" text-anchor="middle">CURIOSITY</text>
+              <path d="M56 112h24m-5-4 5 4-5 4"/>
+              <rect class="fp" x="84" y="90" width="108" height="44" rx="6"/><text x="138" y="116" text-anchor="middle">UNDERSTAND</text>
+              <path d="M192 112h24m-5-4 5 4-5 4"/>
+              <rect class="fp a ping" x="220" y="90" width="68" height="44" rx="6"/><text class="ta" x="254" y="116" text-anchor="middle">BUILD</text>
+              <path d="M288 112h18M306 52v120M306 52h14m-5-4 5 4-5 4M306 112h14m-5-4 5 4-5 4M306 172h14m-5-4 5 4-5 4"/>
+              <text x="328" y="56">SOFTWARE</text><text x="328" y="116">CIRCUITS</text><text x="328" y="176">TEAMS</text>
+              <circle class="fi" cx="306" cy="112" r="2.6"/><circle class="fi" cx="306" cy="172" r="2.6"/>
+              <path class="m" d="M306 172v48H36v-84"/><path class="flow a" d="M306 172v48H36v-84"/><path class="a" d="m31 143 5-7 5 7"/>
+              <text class="ta" x="171" y="212" text-anchor="middle">FEEDBACK</text>
+            </svg>
           </div>
         </div>
 
-        <div class="toolbox reveal">
-          <div class="toolbox-head"><p class="label">My everyday toolbox</p><p>A few familiar instruments.</p></div>
-          <dl class="spec spec-tools">
-            <div><dt>Languages</dt><dd><span class="tag">C++</span><span class="tag">Python</span><span class="tag">JavaScript</span></dd></div>
-            <div><dt>Web</dt><dd><span class="tag">Node.js</span><span class="tag">React</span></dd></div>
-            <div><dt>Workflow</dt><dd><span class="tag">Git &amp; GitHub</span><span class="tag">GitHub Actions</span></dd></div>
-            <div><dt>Writing</dt><dd><span class="tag">LaTeX</span></dd></div>
-            <div><dt>AI tooling</dt><dd><span class="tag">Claude Code</span></dd></div>
-          </dl>
+        <div class="toolbox">
+          <div class="toolbox-head reveal"><p class="eyebrow">My everyday toolbox</p><p class="toolbox-note">A few familiar instruments.</p></div>
+          <ul class="tools" aria-label="Tools I use">
+            <li style="--n:0;--tc:var(--violet)"><span>C++</span></li>
+            <li style="--n:1;--tc:var(--lime)"><span>Python</span></li>
+            <li style="--n:2;--tc:var(--sun)"><span>JavaScript</span></li>
+            <li style="--n:3;--tc:var(--mint)"><span>Node.js</span></li>
+            <li style="--n:4;--tc:var(--blue)"><span>React</span></li>
+            <li style="--n:5;--tc:var(--coral)"><span>Git &amp; GitHub</span></li>
+            <li style="--n:6;--tc:var(--violet)"><span>GitHub Actions</span></li>
+            <li style="--n:7;--tc:var(--lime)"><span>LaTeX</span></li>
+            <li style="--n:8;--tc:var(--coral)"><span>Claude Code</span></li>
+          </ul>
         </div>
 
-        <div class="coursework reveal">
-          <div class="coursework-head"><h3>Also, on the <em>workbench.</em></h3><p class="label">Coursework &amp; engineering projects</p></div>
+        <div class="coursework">
+          <div class="coursework-head reveal"><h3>Also, on the <em>workbench.</em></h3><p class="eyebrow">Coursework &amp; engineering projects</p></div>
           <div class="bench">
-            <article><p class="label"><span class="num">01</span>MATLAB · Multisim</p><h4>Residential electrical &amp; UPS design</h4><p>A complete home wiring design for six rooms plus a garage/laundry, with UPS backup. MATLAB load, current, and power calculations supported the NI Multisim simulation, with a 21.5 kW main supply and 1.6 kW UPS.</p></article>
-            <article><p class="label"><span class="num">02</span>Circuits · Lab work</p><h4>DC power supply design</h4><p>A regulated approximately 2.70 V circuit using a full-wave rectifier and four 1N4007 diodes as a shunt regulator. I analyzed line/load regulation and ripple, verified behavior with an oscilloscope, and documented the work in LaTeX.</p></article>
-            <article><p class="label"><span class="num">03</span>C++ · Modular design</p><h4>Inventory management system</h4><p>A C++ console application for adding, updating, and searching products, recording sales, and calculating total inventory value. Built using structs and modular design.</p></article>
+            <article class="reveal" style="--c:var(--sun);--r:0"><p class="bench-kicker"><span>01</span>MATLAB · Multisim</p><h4>Residential electrical &amp; UPS design</h4><p>A complete home wiring design for six rooms plus a garage/laundry, with UPS backup. MATLAB load, current, and power calculations supported the NI Multisim simulation, with a 21.5 kW main supply and 1.6 kW UPS.</p></article>
+            <article class="reveal" style="--c:var(--coral);--r:1"><p class="bench-kicker"><span>02</span>Circuits · Lab work</p><h4>DC power supply design</h4><p>A regulated approximately 2.70 V circuit using a full-wave rectifier and four 1N4007 diodes as a shunt regulator. I analyzed line/load regulation and ripple, verified behavior with an oscilloscope, and documented the work in LaTeX.</p></article>
+            <article class="reveal" style="--c:var(--violet);--r:2"><p class="bench-kicker"><span>03</span>C++ · Modular design</p><h4>Inventory management system</h4><p>A C++ console application for adding, updating, and searching products, recording sales, and calculating total inventory value. Built using structs and modular design.</p></article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SHEET 4 · REVISION HISTORY -->
-    <section id="journey" class="section">
+    <!-- JOURNEY: the timeline charges up as it is scrolled. -->
+    <section id="journey" class="section journey">
       <div class="wrap">
-        <div class="sheetbar"><span class="sheet-no">03</span><span class="sheet-name">Learning &amp; showing up</span><span class="sheet-extra">A work in progress. In the best way.</span><span class="sheet-count">Sheet 4 of 5</span></div>
-        <div class="section-heading reveal"><h2>The path <em>so far.</em></h2></div>
+        <header class="section-head reveal">
+          <p class="eyebrow"><b>03</b> Learning &amp; showing up <span class="eyebrow-note">A work in progress. In the best way.</span></p>
+          <h2>The path <em>so far.</em></h2>
+        </header>
         <div class="journey-grid">
-          <div class="reveal">
-            <p class="label column-label">The classroom</p>
-            <table class="revisions">
-              <thead><tr><th scope="col">Rev</th><th scope="col">When</th><th scope="col">Where</th></tr></thead>
-              <tbody>
-                <tr class="current"><td><span class="rev">C</span></td><td>2025 — 2029</td><td><strong>PIEAS</strong>B.S. Electrical Engineering · Second year<span class="badge">PEEF Scholar</span></td></tr>
-                <tr><td><span class="rev">B</span></td><td>Intermediate · ICS (Physics)</td><td><strong>Punjab College, Wazirabad</strong>982 / 1200<small>PEEF scholarship awarded on Intermediate 2025 result.</small></td></tr>
-                <tr><td><span class="rev">A</span></td><td>Matriculation</td><td><strong>Punjab College, Wazirabad</strong>932 / 1100</td></tr>
-              </tbody>
-            </table>
+          <div>
+            <p class="eyebrow column-label">The classroom</p>
+            <ol class="timeline">
+              <li class="t-item"><p class="t-when">2025 — 2029</p><h3>PIEAS</h3><p>B.S. Electrical Engineering · Second year</p><span class="scholar"><svg aria-hidden="true"><use href="#icon-star"/></svg>PEEF Scholar</span></li>
+              <li class="t-item"><p class="t-when">Intermediate · ICS (Physics)</p><h3>Punjab College, Wazirabad</h3><p>982 / 1200</p><small>PEEF scholarship awarded on Intermediate 2025 result.</small></li>
+              <li class="t-item"><p class="t-when">Matriculation</p><h3>Punjab College, Wazirabad</h3><p>932 / 1100</p></li>
+            </ol>
           </div>
-          <div class="reveal">
-            <p class="label column-label">Beyond the classroom</p>
+          <div>
+            <p class="eyebrow column-label">Beyond the classroom</p>
             <div class="roles">
-              <article><p class="label">IEEE PIEAS SB · CS Chapter</p><h3>Co-Head</h3><p>Leading the chapter’s technical programming and activities.</p></article>
-              <article><p class="label">PIEAS O-Week 2026</p><h3>Head of Production</h3><p>Directing production and logistics for campus-wide orientation.</p></article>
+              <article class="role reveal" style="--c:var(--blue)" data-tilt><span class="role-icon" aria-hidden="true">&lt;/&gt;</span><div><p class="t-when">IEEE PIEAS SB · CS Chapter</p><h3>Co-Head</h3><p>Leading the chapter’s technical programming and activities.</p></div></article>
+              <article class="role reveal" style="--c:var(--coral)" data-tilt><span class="role-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="m7 12 20-6v24L7 24Zm0 0v12H3V12m8 13 2 8h6l-3-7M31 10l3-3m-3 11h5m-5 8 3 3"/></svg></span><div><p class="t-when">PIEAS O-Week 2026</p><h3>Head of Production</h3><p>Directing production and logistics for campus-wide orientation.</p></div></article>
             </div>
-            <p class="label column-label certs-label">Always adding to the toolbox</p>
-            <dl class="spec certs">
+            <p class="eyebrow column-label certs-label">Always adding to the toolbox</p>
+            <dl class="certs reveal">
               <div><dt>AI For Everyone</dt><dd>DeepLearning.AI · Coursera</dd></div>
               <div><dt>HEC DLSEI</dt><dd>Cohort 3 · Coursera</dd></div>
             </dl>
@@ -406,24 +415,26 @@
       </div>
     </section>
 
-    <!-- SHEET 5 · PIN CONFIGURATION -->
-    <section id="contact" class="section contact">
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
       <div class="wrap">
-        <div class="sheetbar"><span class="sheet-no">04</span><span class="sheet-name">The next good thing starts with a hello</span><span class="sheet-count">Sheet 5 of 5</span></div>
+        <p class="eyebrow"><b>04</b> The next good thing starts with a hello</p>
+        <div class="contact-top">
+          <h2>Got something<br><em>in mind?</em></h2>
+          <button class="spark-button" type="button" data-spark aria-label="Make a little spark"><svg aria-hidden="true"><use href="#icon-star"/></svg></button>
+        </div>
         <div class="contact-grid">
-          <div class="contact-copy reveal">
-            <h2>Got something<br><em>in mind?</em></h2>
+          <div class="contact-copy">
             <p class="contact-lead">A project, a question, or a good conversation. I’d love to hear from you.</p>
             <div class="email-row">
               <a class="email-link" href="mailto:m_ishar@icloud.com">m_ishar@icloud.com</a>
               <button class="icon-button" type="button" data-copy-email aria-label="Copy email address"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg></button>
             </div>
-            <a class="button button-accent" href="mailto:m_ishar@icloud.com">Let’s connect <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="button button-dark magnetic" href="mailto:m_ishar@icloud.com">Let’s connect <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
 
           <!-- Every contact route is a pin on the package. Pin 6 is honestly not connected. -->
-          <div class="pinout reveal">
-            <p class="label pinout-label">Pin configuration · Top view</p>
+          <div class="pinout">
             <div class="chip">
               <ul class="pins pins-left">
                 <li><a href="mailto:m_ishar@icloud.com"><span class="pin-name">Email</span><span class="pin-no" aria-hidden="true">1</span></a></li>
@@ -431,7 +442,7 @@
                 <li><a href="https://www.linkedin.com/in/muhammad-ishar-5649323a4/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><span class="pin-name">LinkedIn</span><span class="pin-no" aria-hidden="true">3</span></a></li>
                 <li><a href="tel:+923239375361" aria-label="Phone: +92 323 9375361"><span class="pin-name">Phone</span><span class="pin-no" aria-hidden="true">4</span></a></li>
               </ul>
-              <div class="chip-body" aria-hidden="true"><span class="chip-notch"></span><span class="chip-dot"></span><strong>ISHAR</strong><small>PIEAS · EE</small><small>PAKISTAN</small></div>
+              <div class="chip-body" aria-hidden="true"><span class="chip-notch"></span><span class="chip-led"></span><strong>ISHAR</strong><small>PIEAS · EE</small><small>PAKISTAN</small></div>
               <ul class="pins pins-right">
                 <li><a href="assets/Muhammad-Ishar-CV.pdf" download aria-label="Download CV (PDF)"><span class="pin-no" aria-hidden="true">8</span><span class="pin-name">CV</span></a></li>
                 <li><button type="button" data-copy-email aria-label="Copy email address"><span class="pin-no" aria-hidden="true">7</span><span class="pin-name">Copy</span></button></li>
@@ -439,20 +450,16 @@
                 <li><a href="#top" aria-label="Back to top"><span class="pin-no" aria-hidden="true">5</span><span class="pin-name">GND ↑</span></a></li>
               </ul>
             </div>
-            <dl class="pin-table">
-              <div><dt>4</dt><dd><a href="tel:+923239375361">+92 323 9375361</a></dd></div>
-              <div><dt>6</dt><dd>NC. No connection, like every honest datasheet.</dd></div>
-              <div><dt>5</dt><dd>GND. The return path, back to the top.</dd></div>
-            </dl>
+            <p class="pin-note"><a href="tel:+923239375361">+92 323 9375361</a><span>Pin 6 is NC: no connection, like every honest datasheet.</span></p>
           </div>
         </div>
 
-        <form class="tx reveal" id="tx" novalidate>
-          <div class="analyzer-head"><span class="cell cell-ch">TX</span><span class="cell">Send me a signal</span><span class="cell cell-wide">9600 baud · 8N1</span><span class="cell cell-out" id="tx-state">Line idle</span></div>
+        <form class="tx" id="tx" novalidate>
+          <p class="tx-head"><b>TX</b><span>Send me a signal</span><span class="tx-baud">9600 baud · 8N1</span><span id="tx-state">Line idle</span></p>
           <div class="tx-row">
             <label class="tx-prompt" for="tx-input"><span aria-hidden="true">&gt;</span><span class="sr-only">Your message</span></label>
             <input id="tx-input" type="text" maxlength="240" autocomplete="off" spellcheck="false" placeholder="Type a hello here">
-            <button class="button button-accent" type="submit">Transmit <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+            <button class="button button-lime magnetic" type="submit">Transmit <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
           </div>
           <div class="trace tx-trace" aria-hidden="true"><svg viewBox="0 0 84 10" preserveAspectRatio="none"><path d="M0 1.5H84"/></svg></div>
           <ol class="decode tx-decode" aria-hidden="true"></ol>
@@ -463,10 +470,12 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-row">
-      <a class="wordmark" href="#top"><svg class="wordmark-chip" aria-hidden="true"><use href="#icon-chip"/></svg><span>ishar<span class="wordmark-dot">.</span></span></a>
-      <p>© <span id="year">2026</span> Muhammad Ishar <span aria-hidden="true">·</span> Made with a little curiosity.</p>
-      <a class="link" href="#top">Back to top <svg class="icon icon-up" aria-hidden="true"><use href="#icon-down"/></svg></a>
+    <div class="wrap">
+      <p class="footer-big" aria-hidden="true">ishar<span>.</span></p>
+      <div class="footer-row">
+        <p>© <span id="year">2026</span> Muhammad Ishar <span aria-hidden="true">·</span> Made with a little curiosity.</p>
+        <a class="back-top magnetic" href="#top">Back to top <svg class="icon icon-up" aria-hidden="true"><use href="#icon-down"/></svg></a>
+      </div>
     </div>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
