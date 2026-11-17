@@ -88,11 +88,11 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.reveal').forEach(element => reveal.observe(element));
 
-  // Diagrams only animate while they are on screen.
+  // The pictures only float and glow while they are on screen.
   const stage = new IntersectionObserver(entries => {
     entries.forEach(entry => entry.target.classList.toggle('is-paused', !entry.isIntersecting));
   }, { rootMargin: '80px 0px' });
-  document.querySelectorAll('.card, .about-fig').forEach(element => {
+  document.querySelectorAll('.has-shot').forEach(element => {
     element.classList.add('is-paused');
     stage.observe(element);
   });
@@ -121,6 +121,38 @@ function checkStack() {
   stack.classList.toggle('no-stack', tooTall);
 }
 
+// The picture's three movements, and the property each one moves.
+const motions = { 'shot-float': ['float', 'translate'], 'shot-glow': ['glow', 'opacity'], 'shot-dust': ['dust', 'translate'] };
+
+// Stops a card's picture where it is (styles.css keeps it there with the
+// --hold-* values), and notes how far through each movement it was, so it
+// carries on from the same spot (--resume-*) when the card is uncovered.
+function holdStill(card, still) {
+  if (card.classList.contains('is-covered') === still) return;
+  if (still) {
+    // Read everything first: writing a --resume-* value restyles the movements
+    // that are still running, which would move them before they are read.
+    const held = {};
+    card.getAnimations({ subtree: true }).forEach(animation => {
+      const motion = motions[animation.animationName];
+      if (!motion) return;
+      const [name, property] = motion;
+      const { target, pseudoElement } = animation.effect;
+      const progress = animation.effect.getComputedTiming().progress || 0;
+      held[name] = [getComputedStyle(target, pseudoElement)[property], Math.round(progress * animation.effect.getTiming().duration)];
+    });
+    // A movement that is not running (the glow, while the pointer is on it)
+    // rests at its start and starts from there again.
+    Object.values(motions).forEach(([name]) => {
+      const [value, elapsed = 0] = held[name] || [];
+      if (value === undefined) card.style.removeProperty(`--hold-${name}`);
+      else card.style.setProperty(`--hold-${name}`, value);
+      card.style.setProperty(`--resume-${name}`, `${-elapsed}ms`);
+    });
+  }
+  card.classList.toggle('is-covered', still);
+}
+
 function updateScroll() {
   const scrollable = root.scrollHeight - window.innerHeight;
   progressBar.style.setProperty('--progress', scrollable > 0 ? clamp(window.scrollY / scrollable, 0, 1) : 0);
@@ -133,9 +165,16 @@ function updateScroll() {
     cards.forEach((card, index) => {
       const depth = cover.slice(index + 1).reduce((sum, value) => sum + value, 0);
       card.style.setProperty('--p', depth.toFixed(3));
+      // A card holds its picture still once the next card starts to slide over
+      // it. When GPU memory runs short, browsers drop moving pictures that sit
+      // under a sticky card, and the picture shows up blank.
+      holdStill(card, (cover[index + 1] || 0) > 0);
     });
   } else {
-    cards.forEach(card => card.style.removeProperty('--p'));
+    cards.forEach(card => {
+      card.style.removeProperty('--p');
+      holdStill(card, false);
+    });
   }
 
   // The statement lights up word by word on its way up the screen.
@@ -612,6 +651,19 @@ if (finePointer.matches && !reducedMotion.matches) {
     });
   });
 
+  // Each picture leans away from the pointer, and its light follows it.
+  document.querySelectorAll('.has-shot').forEach(screen => {
+    screen.addEventListener('pointermove', event => {
+      const box = screen.getBoundingClientRect();
+      screen.style.setProperty('--mx', clamp((event.clientX - box.left) / box.width, 0, 1).toFixed(3));
+      screen.style.setProperty('--my', clamp((event.clientY - box.top) / box.height, 0, 1).toFixed(3));
+    });
+    screen.addEventListener('pointerleave', () => {
+      screen.style.removeProperty('--mx');
+      screen.style.removeProperty('--my');
+    });
+  });
+
   // Toolbox pills step out of the pointer's way, except the one being pointed at.
   const tools = document.querySelector('.tools');
   const pills = [...tools.children].map(element => ({ element, x: 0, y: 0 }));
@@ -636,23 +688,6 @@ if (finePointer.matches && !reducedMotion.matches) {
     });
   });
 }
-
-// ---------- The token board in the O-Week diagram keeps serving ----------
-const tokenNow = document.querySelector('#token-now');
-const tokenNext = document.querySelector('#token-next');
-const tokenCard = tokenNow.closest('.card');
-const pad = number => String(number).padStart(3, '0');
-let token = 24;
-setInterval(() => {
-  if (reducedMotion.matches || document.hidden || tokenCard.classList.contains('is-paused')) return;
-  token = token >= 990 ? 1 : token + 1;
-  tokenNow.textContent = pad(token);
-  tokenNext.textContent = `${pad(token + 1)} · ${pad(token + 2)} · ${pad(token + 3)}`;
-  // Restart the little "tick" animation on the new number.
-  tokenNow.classList.remove('tick');
-  tokenNow.getBoundingClientRect();
-  tokenNow.classList.add('tick');
-}, 2200);
 
 // ---------- Copy the email address ----------
 document.querySelectorAll('[data-copy-email]').forEach(button => {

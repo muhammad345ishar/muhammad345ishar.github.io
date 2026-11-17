@@ -3,12 +3,11 @@
 
   Dark base, electric colour, and constant small movement: a live circuit in
   the hero, crossing ticker bands, project cards that stack while scrolling,
-  and diagrams that animate. Everything still reads with JavaScript off, and
-  all movement stops for visitors who ask for reduced motion.
+  and project pictures that float and glow. Everything still reads with
+  JavaScript off, and all movement stops for visitors who ask for reduced motion.
 
   Contents: tokens · base · header · hero · bands · sections · work cards ·
-  figures · about · journey · contact · footer · pointer effects · motion ·
-  responsive
+  about · journey · contact · footer · pointer effects · motion · responsive
 */
 
 /* ---------- Tokens ---------- */
@@ -759,7 +758,7 @@ h2 em,h3 em {
 .card-link .icon { transition:transform .35s var(--spring) }
 .card-link:hover .icon { transform:translate(3px,-3px) rotate(8deg) }
 
-/* The dark "screen" each diagram plays on. */
+/* The dark "screen" each picture sits in. */
 .screen {
   --screen:#0b0c12;
   position:relative;
@@ -799,8 +798,83 @@ h2 em,h3 em {
 .screen-bar i { width:8px; height:8px; border-radius:50%; background:rgba(233,236,245,.2) }
 .screen-bar i:first-child { background:var(--c); box-shadow:0 0 10px var(--c) }
 .screen-bar span { margin-left:auto }
-.screen .fig { position:relative; flex:1; margin-block:10px 8px }
 .screen-foot { position:relative; color:rgba(233,236,245,.72); font:italic 400 1.1rem/1.2 var(--serif) }
+
+/* A screen that shows a picture. The picture floats, a light in the card's
+   colour breathes over it, and a little dust drifts past (see Motion). */
+.has-shot { min-height:340px; isolation:isolate }
+/* The glow moves on top of the picture and follows the pointer (app.js sets --mx / --my). */
+.has-shot::before {
+  inset:auto;
+  top:50%;
+  left:50%;
+  z-index:1;
+  width:70%;
+  height:auto;
+  aspect-ratio:1;
+  margin:-35% 0 0 -35%;
+  opacity:.14;
+  mix-blend-mode:screen;
+  translate:calc((var(--mx,.5) - .5) * 143%) calc((var(--my,.66) - .5) * 143%);
+  transition:translate .7s var(--ease),opacity .5s
+}
+.has-shot:hover::before { opacity:.3 }
+/* The picture is a square, centred, as big as fits in the screen. Its edges
+   fade out, so its dark background runs into the screen's with no visible seam. */
+.shot {
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template:100% / 100%;
+  place-items:center;
+  overflow:hidden;
+  border-radius:inherit;
+  container-type:size
+}
+.shot img {
+  width:auto;
+  max-width:none;
+  height:100%;
+  aspect-ratio:1;
+  scale:1.12;
+  /* Leans away from the pointer. */
+  transform:translate(calc((.5 - var(--mx,.5)) * 3%),calc((.5 - var(--my,.5)) * 3%));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);
+  mask-composite:intersect;
+  transition:transform .7s var(--ease),scale 1.2s var(--ease)
+}
+/* Where container units work, the square also fits a screen that is taller than it is wide. */
+@supports (width:1cqw) {
+  .shot img { width:min(100cqw,100cqh); height:auto }
+}
+.card:hover .shot img,
+.about-fig:hover .shot img { scale:1.18 }
+/* Dust: three sizes of dot on tiles of the same height, so the drift loops cleanly. */
+.shot::before {
+  content:"";
+  position:absolute;
+  inset:0 0 -240px;
+  background-image:
+    radial-gradient(circle,var(--c) 0 1.3px,transparent 2px),
+    radial-gradient(circle,var(--c) 0 .9px,transparent 1.6px),
+    radial-gradient(circle,#fff 0 .8px,transparent 1.4px);
+  background-position:24px 36px,96px 150px,170px 88px;
+  background-size:190px 240px,130px 240px,250px 240px;
+  opacity:.5;
+  pointer-events:none
+}
+/* Darkens the top and bottom so the bar and the caption stay readable. */
+.shot::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(11,12,18,.86),rgba(11,12,18,0) 24%,rgba(11,12,18,0) 62%,rgba(11,12,18,.94));
+  pointer-events:none
+}
+.has-shot .screen-bar { position:relative; z-index:2 }
+.has-shot .screen-foot { z-index:2; margin-top:auto }
 
 .endnote {
   display:flex;
@@ -818,40 +892,6 @@ h2 em,h3 em {
   letter-spacing:.12em;
   text-transform:uppercase
 }
-
-/* ---------- Figures (inline SVG, animated) ---------- */
-.fig {
-  width:100%;
-  height:auto;
-  overflow:visible;
-  fill:none;
-  stroke:rgba(233,236,245,.64);
-  stroke-width:1.4;
-  stroke-linecap:round;
-  stroke-linejoin:round
-}
-.fig text {
-  fill:rgba(233,236,245,.68);
-  stroke:none;
-  font:400 12px/1 var(--mono);
-  letter-spacing:.06em
-}
-.fig .big { font:800 46px/1 var(--sans); letter-spacing:-.04em }
-.fig .small { font-size:10.5px }
-.fig .ta { fill:var(--c) }
-.fig .tm { fill:rgba(233,236,245,.42) }
-.fig .a { stroke:var(--c) }
-.fig .m { stroke:rgba(233,236,245,.3) }
-.fig .d { stroke-dasharray:3 4 }
-.fig .thick { stroke-width:2.4 }
-.fig .fp { fill:var(--screen) }
-.fig .fi { fill:#e9ecf5; stroke:none }
-.fig .fa { fill:var(--c); stroke:none }
-.fig .soft { fill:rgba(233,236,245,.1); stroke:none }
-.fig .checker-fill { fill:#e9ecf5; stroke:none; opacity:.22 }
-/* Moving dashes: current flowing along a path. */
-.fig .flow { stroke-dasharray:4 9 }
-.fig .flow.bright { stroke:#fff; stroke-width:2.4 }
 
 /* ---------- About ---------- */
 .about { --accent:var(--violet); overflow-x:clip }
@@ -887,7 +927,7 @@ h2 em,h3 em {
   letter-spacing:.12em;
   text-transform:uppercase
 }
-.about-fig { box-shadow:0 40px 80px -40px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.1) }
+.about-fig { aspect-ratio:5 / 4; min-height:0; box-shadow:0 40px 80px -40px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.1) }
 .about-fig:hover { transform:translateY(-6px) rotate(.8deg) }
 
 .toolbox {
@@ -1199,33 +1239,35 @@ h2 em,h3 em {
   color:rgba(11,12,18,.7)
 }
 
+/* The package is a picture (assets/work/08-chip.webp, 360 x 578) used as a
+   border image in three bands. The top band (notch and pin-1 dimple) and the
+   bottom band keep their shape; only the plain middle stretches to the height
+   of the pins. Each band's border width is its share of the image width, so
+   nothing is squashed sideways. */
 .chip-body {
+  --cw:clamp(116px,15vw,172px);
   position:relative;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   gap:7px;
-  width:clamp(116px,15vw,172px);
+  width:var(--cw);
+  /* The bottom padding evens out the taller top band, so the name stays centred. */
+  padding-bottom:calc(var(--cw) * .125);
+  border:solid transparent;
+  border-width:calc(var(--cw) * .25) 0 calc(var(--cw) * .125);
+  border-image:url(assets/work/08-chip.webp) 90 0 45 fill;
   border-radius:10px;
-  background:linear-gradient(160deg,#1c1f2b,#0b0c12);
-  box-shadow:0 34px 50px -28px rgba(11,12,18,.9),inset 0 1px 0 rgba(255,255,255,.1);
+  box-shadow:0 34px 50px -28px rgba(11,12,18,.9);
   color:var(--text)
 }
-.chip-notch {
-  position:absolute;
-  top:0;
-  left:50%;
-  width:28px;
-  height:14px;
-  border-radius:0 0 14px 14px;
-  background:var(--lime);
-  translate:-50% 0
-}
+/* Sits in the pin-1 dimple: 13.5% across and 15.2% down the picture, measured
+   from the padding edge, which starts below the top band. */
 .chip-led {
   position:absolute;
-  top:16px;
-  left:14px;
+  top:calc(var(--cw) * (.152 - .25) - 4px);
+  left:calc(var(--cw) * .135 - 4px);
   width:8px;
   height:8px;
   border-radius:50%;
@@ -1477,28 +1519,13 @@ html:not(.js) .tx { display:none }
 }
 @keyframes fade-up { from { opacity:0; transform:translateY(22px) } }
 @keyframes draw-in { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
-@keyframes flow { to { stroke-dashoffset:-13 } }
-@keyframes draw-loop {
-  0% { opacity:1; stroke-dashoffset:1 }
-  62%,88% { opacity:1; stroke-dashoffset:0 }
-  100% { opacity:0; stroke-dashoffset:0 }
-}
-@keyframes ping {
-  0%,36%,100% { transform:scale(1) }
-  18% { transform:scale(1.3) }
-}
-@keyframes throb { 50% { fill-opacity:.5; stroke-width:3.4 } }
-@keyframes scan {
-  0%,14% { fill:var(--c) }
-  22%,100% { fill:var(--screen) }
-}
-@keyframes seq {
-  0% { opacity:.25 }
-  6%,55% { opacity:1 }
-  70%,100% { opacity:.25 }
-}
 @keyframes blink { 50% { opacity:.2 } }
-@keyframes tick { from { opacity:0; transform:translateY(8px) } }
+@keyframes shot-float {
+  0%,100% { translate:0 -1.3% }
+  50% { translate:0 1.3% }
+}
+@keyframes shot-glow { 50% { opacity:.3 } }
+@keyframes shot-dust { to { translate:0 -240px } }
 
 @media (prefers-reduced-motion:no-preference) {
   .led { animation:pulse 1.8s ease-in-out infinite }
@@ -1529,17 +1556,22 @@ html:not(.js) .tx { display:none }
   /* The pills float; their neighbours are out of phase. */
   .tools span { animation:bob 4.6s ease-in-out infinite; animation-delay:calc(var(--n) * -.62s) }
 
-  /* Diagram animations. They pause while their card is off screen. */
-  .fig .flow { animation:flow .9s linear infinite }
-  .fig .draw-loop { stroke-dasharray:1; animation:draw-loop 4.2s cubic-bezier(.4,0,.2,1) infinite }
-  .fig .draw-loop.slow { animation-duration:6.8s }
-  .fig .ping { transform-box:fill-box; transform-origin:center; animation:ping 2.4s ease-in-out infinite; animation-delay:calc(var(--d,0) * .35s) }
-  .fig rect.ping { animation-name:throb; animation-duration:2s }
-  .fig .scan circle { animation:scan 3.6s linear infinite; animation-delay:calc(var(--d,0) * .42s) }
-  .fig .seq > * { animation:seq 6s ease-in-out infinite backwards; animation-delay:calc(var(--d,0) * .55s) }
-  .fig .blink circle { animation:blink 1.6s steps(1) infinite; animation-delay:calc(var(--d,0) * .25s) }
-  .fig .tick { animation:tick .45s var(--spring) }
-  .is-paused .fig * { animation-play-state:paused }
+  /* Pictures: a slow float, a breathing light and drifting dust. Each card is
+     out of phase with the next, and everything rests while it is off screen. */
+  .shot img { animation:shot-float 7s ease-in-out infinite; animation-delay:var(--resume-float,calc(var(--i,0) * -1.3s)) }
+  .has-shot::before { animation:shot-glow 4.6s ease-in-out infinite; animation-delay:var(--resume-glow,calc(var(--i,0) * -.9s)) }
+  .has-shot:hover::before { animation:none }
+  .shot::before { animation:shot-dust 18s linear infinite; animation-delay:var(--resume-dust,calc(var(--i,0) * -2.7s)) }
+  .is-paused .shot img,
+  .is-paused.has-shot::before,
+  .is-paused .shot::before { animation-play-state:paused }
+  /* A card that the next card is sliding over holds its picture still (app.js
+     adds .is-covered). Pausing is not enough: a paused animation keeps its own
+     GPU layer, and that layer is what goes blank under the sticky card. The
+     --hold-* values keep each movement where it stopped, so nothing jumps. */
+  .is-covered .shot img { animation:none; translate:var(--hold-float,none) }
+  .is-covered .has-shot:not(:hover)::before { animation:none; opacity:var(--hold-glow,.14) }
+  .is-covered .shot::before { animation:none; translate:var(--hold-dust,none) }
 
   /* Sections arrive once. app.js adds .reveal-ready, so a failed script never hides content. */
   .reveal-ready .reveal {
@@ -1604,6 +1636,7 @@ html:not(.js) .tx { display:none }
   .card { position:relative; top:auto; grid-template-columns:1fr; transform:none }
   .card::after { display:none }
   .screen { min-height:0 }
+  .has-shot { aspect-ratio:5 / 4 }
 
   .about-grid,.journey-grid,.contact-grid,.toolbox { grid-template-columns:1fr }
   .bench { grid-template-columns:1fr }
