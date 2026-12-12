@@ -18,13 +18,35 @@
   <link rel="preload" as="font" href="assets/fonts/ishar-cut-regular.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/aether.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="mi" viewBox="0 0 1500 800">
-      <g transform="translate(0 740) scale(1 -1)"><path d="M14 0V20C81 29 99 66 102 178L114 571C116 636 98 659 26 673V693H292C347 526 419 375 480 217L686 693H862V674Q799 663 802 585L819 111Q822 32 880 20V0H587V20Q674 28 671 104L658 537L425 -5H400L155 575L144 169C141 63 153 29 235 20V0H14Z" fill="currentColor"/><path transform="translate(883 0)" d="M-26 478C-12 619 195 748 454 717C521 709 552 697 609 714C560 661 516 645 438 650C389 563 330 341 238 169C204 105 163 63 90 44C198 9 292 43 372 117C355 11 198 -48 71 -8C-18 10 -60 -6 -105 -47C-96 17 -44 67 24 59Q98 63 146 201L273 538Q306 614 393 656C213 660 97 555 113 467C127 387 -35 359 -26 478Z" fill="var(--red)"/></g>
+    <symbol id="piece-k" viewBox="0 0 48 48">
+      <path d="M24 3v10M19 7h10" stroke-width="3"/>
+      <path d="M13 34C11 25 3 22 6 16C8 11 15 11 20 17Q18 12 24 11Q30 12 28 17C33 11 40 11 42 16C45 22 37 25 35 34Z"/>
+      <path d="M15 30Q24 27 33 30M24 25V16" stroke="var(--detail)"/>
+      <path d="M13 33H35L39 40Q39 42 37 42H11Q9 42 9 40Z"/>
+    </symbol>
+    <symbol id="piece-q" viewBox="0 0 48 48">
+      <path d="M12 32L5 14L16 22L15 10L21 21L24 7L27 21L33 10L32 22L43 14L36 32Z"/>
+      <path d="M14 28H34" stroke="var(--detail)"/>
+      <path d="M13 32H35Q35 36 39 40V42H9V40Q13 36 13 32Z"/>
+      <circle cx="5" cy="12" r="2.3"/><circle cx="15" cy="9" r="2.3"/><circle cx="24" cy="6" r="2.3"/>
+      <circle cx="33" cy="9" r="2.3"/><circle cx="43" cy="12" r="2.3"/>
+    </symbol>
+    <symbol id="piece-r" viewBox="0 0 48 48">
+      <path d="M8 6H15V12H20V6H28V12H33V6H40V17L34 21V34L39 38V42H9V38L14 34V21L8 17Z"/>
+      <path d="M14 21H34M14 33H34" stroke="var(--detail)"/>
+    </symbol>
+    <symbol id="piece-n" viewBox="0 0 48 48">
+      <path d="M10 41L12 36C14 31 26 26 24 19L16 23L11 29L5 24L13 12L19 9L18 4L25 8L31 5L30 10C39 15 42 27 38 38L39 42H10Z"/>
+      <path d="M16 16L18 15M12 37H38M29 15Q37 22 34 31" stroke="var(--detail)"/>
+    </symbol>
+    <symbol id="piece-p" viewBox="0 0 48 48">
+      <path d="M16 16a8 8 0 1 1 16 0q0 4-5 7C28 33 36 33 37 41H11C12 33 20 33 21 23Q16 20 16 16Z"/>
     </symbol>
     <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4.5 13.5l7.5 7.5 7.5-7.5"/></symbol>
@@ -44,10 +66,26 @@
   </svg>
   <header class="masthead">
     <div class="wrap topbar">
-      <a class="logo" href="#top" aria-label="Muhammad Ishar, home"><svg aria-hidden="true"><use href="#mi"/></svg></a>
+      <a class="logo" href="#top" aria-label="Muhammad Ishar, home">
+        <svg id="mi" viewBox="0 0 118 66" aria-hidden="true">
+          <defs>
+            <mask id="pen-0" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="13" pathLength="1" d="M111 23C80 32 45 38 11 27" style="--delay:0.000s"/></mask>
+            <mask id="pen-1" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="13" pathLength="1" d="M116 32Q28 60 3 38" style="--delay:0.245s"/></mask>
+            <mask id="pen-2" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="23" pathLength="1" d="M36 0C53 34 32 55 5 56" style="--delay:0.490s"/></mask>
+            <mask id="pen-3" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="23" pathLength="1" d="M60 -2C77 32 56 53 29 54" style="--delay:0.735s"/></mask>
+            <mask id="pen-4" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="23" pathLength="1" d="M86 -3C97 36 82 59 53 63" style="--delay:0.980s"/></mask>
+          </defs>
+          <path mask="url(#pen-0)" fill="currentColor" d="M15 27C43 35 82 29 104 22L103 26C86 33 33 40 15 27Z"/>
+          <path mask="url(#pen-1)" fill="currentColor" d="M5 38C15 53 73 43 112 31L113 35C75 48 13 57 5 38Z"/>
+          <path mask="url(#pen-2)" fill="currentColor" d="M9 55C28 54 41 35 31 10L45 4C55 29 36 57 9 55Z"/>
+          <path mask="url(#pen-3)" fill="currentColor" d="M33 53C52 52 65 33 55 8L69 2C79 27 60 55 33 53Z"/>
+          <path mask="url(#pen-4)" fill="var(--red)" d="M58 62C86 54 89 36 80 7L94 1C102 39 88 60 58 62Z"/>
+        </svg>
+      </a>
       <nav id="navigation" aria-label="Main">
         <a href="#top" aria-current="location">Home</a>
         <a href="#work">Work</a>
+        <a href="#bench">Bench</a>
         <a href="#about">About</a>
         <a href="#journey">Journey</a>
       </nav>
@@ -105,7 +143,7 @@
             <div class="meta"><span>01</span> C++17 &nbsp;/&nbsp; UCI</div>
             <h3>Aether Chess</h3>
             <p>A chess engine I wrote from scratch, from checking legal moves to choosing the next one.</p>
-            <button class="open-project js-only" aria-haspopup="dialog" aria-label="Explore Aether Chess"><svg class="ico"><use href="#up-right"/></svg></button>
+            <button class="open-project js-only" aria-haspopup="dialog" aria-label="Play a position in Aether Chess"><span>Play a position</span><svg class="ico"><use href="#up-right"/></svg></button>
           </div>
           <div class="notes">
             <p>There are 20 legal moves at the start of a chess game. Three half-moves in, there are already 8,902 possible sequences. Before I could trust a single evaluation, I had to get every one of them right.</p>
@@ -119,7 +157,7 @@
             <div class="meta"><span>02</span> Python &nbsp;/&nbsp; Electronics</div>
             <h3>LTspice Automation</h3>
             <p>Python tools that turn a set of pin connections into an editable schematic and a simulation netlist.</p>
-            <button class="open-project js-only" aria-haspopup="dialog" aria-label="Explore LTspice Automation"><svg class="ico"><use href="#up-right"/></svg></button>
+            <button class="open-project js-only" aria-haspopup="dialog" aria-label="Try a filter in LTspice Automation"><span>Try a filter</span><svg class="ico"><use href="#up-right"/></svg></button>
           </div>
           <div class="notes">
             <p>Lose the µ in a capacitor value and a schematic can still open with a component a million times too large. That’s a particularly nasty way for a text editor to fail.</p>
@@ -133,7 +171,7 @@
             <div class="meta"><span>03</span> React &nbsp;/&nbsp; Node.js</div>
             <h3>O-Week Token Board</h3>
             <p>A registration queue for six departments, running on one laptop and campus Wi-Fi at PIEAS O-Week 2026.</p>
-            <button class="open-project js-only" aria-haspopup="dialog" aria-label="Explore O-Week Token Board"><svg class="ico"><use href="#up-right"/></svg></button>
+            <button class="open-project js-only" aria-haspopup="dialog" aria-label="Run a desk in O-Week Token Board"><span>Run a desk</span><svg class="ico"><use href="#up-right"/></svg></button>
           </div>
           <div class="notes">
             <p>When a desk called a token, the student needed to see it on their phone at the same time as it appeared on the projector. The whole system had to run on the local network.</p>
@@ -160,6 +198,84 @@
           <summary><span class="index">07</span><span>RPG port for macOS</span><small>C++ / POSIX</small><svg class="ico"><use href="#plus"/></svg></summary>
           <div><p>I ported a Windows-only C++ role-playing game to macOS, replacing its Windows-specific dependencies with POSIX equivalents.</p></div>
         </details>
+      </div>
+    </section>
+    <section class="chapter wrap worktop" id="bench" aria-labelledby="bench-title">
+      <div class="bench-notes">
+        <div class="eyebrow">On my bench</div>
+        <h2 id="bench-title">Stepper motor</h2>
+        <p>My digital logic project at PIEAS has a catch. I get five switches and four LEDs to model a stepper motor, and I can’t use a program counter.</p>
+        <p class="js-only">The first two switches set the drive mode. The other three select a step. Each LED stands for a coil.</p>
+      </div>
+      <figure class="motor" aria-label="Simplified four-coil motor">
+        <svg viewBox="0 0 444 414" aria-hidden="true">
+          <defs>
+            <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+              <path d="M1 0V5" stroke="currentColor" stroke-width="1" opacity=".32"/>
+            </pattern>
+            <g id="bolt" stroke="currentColor" fill="var(--paper)">
+              <circle r="10" stroke-width="1.75"/><circle r="6" stroke-dasharray="1 1.5"/><path d="M-5 5L5 -5" stroke-width="2.5"/>
+            </g>
+            <g id="winding" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M204 67H240V119H204Z" fill="var(--paper)"/>
+              <path d="M199 77H245Q252 77 252 83V112Q252 118 245 118H199Q192 118 192 112V83Q192 77 199 77Z" fill="var(--paper)"/>
+              <path d="M197 79L247 82M194 84L250 87M194 89L250 92M194 94L250 97M194 99L250 102M194 104L250 107M194 109L250 112M197 114L247 117"/>
+              <path d="M190 118H254V132Q222 119 190 132Z" fill="var(--paper)"/>
+              <path d="M196 123L248 123" stroke-dasharray="1 3"/>
+              <path d="M222 36V68" stroke-dasharray="2 4"/>
+              <circle class="lamp" cx="222" cy="38" r="8" fill="currentColor" stroke="none"/>
+              <circle cx="222" cy="38" r="12" stroke-width="1.3"/>
+            </g>
+          </defs>
+          <g stroke="currentColor" fill="none" stroke-width="1">
+            <path d="M4 207H440M222 5V409M79 64L365 350M79 350L365 64" opacity=".25" stroke-dasharray="4 5"/>
+            <rect x="69" y="54" width="306" height="306" rx="38" fill="url(#hatch)" stroke-width="2.6"/>
+            <rect x="75" y="60" width="294" height="294" rx="33"/>
+            <circle cx="222" cy="207" r="146" stroke-width="2" fill="var(--paper)"/>
+            <circle cx="222" cy="207" r="138" stroke-width="5" stroke-dasharray="1 3.014"/>
+            <circle cx="222" cy="207" r="130"/>
+            <circle cx="222" cy="207" r="110" stroke-dasharray="11 4 2 4"/>
+            <path d="M121 106L323 308M121 308L323 106" stroke-dasharray="4 4" opacity=".35"/>
+            <use href="#bolt" x="96" y="81"/><use href="#bolt" x="348" y="81"/>
+            <use href="#bolt" x="96" y="333"/><use href="#bolt" x="348" y="333"/>
+            <use class="coil on" href="#winding" data-coil="A"/>
+            <use class="coil on" href="#winding" data-coil="B" transform="rotate(90 222 207)"/>
+            <use class="coil" href="#winding" data-coil="C" transform="rotate(180 222 207)"/>
+            <use class="coil" href="#winding" data-coil="D" transform="rotate(270 222 207)"/>
+            <circle cx="222" cy="207" r="73" stroke-width="2" fill="url(#hatch)"/>
+            <circle cx="222" cy="207" r="64" stroke-width="1.5" fill="var(--paper)"/>
+            <g id="rotor" style="transform:rotate(45deg)">
+              <path d="M222 150L243 207L222 264L201 207Z" fill="currentColor"/>
+              <path d="M222 150L243 207H201Z" stroke="var(--red)" fill="var(--red)"/>
+              <circle cx="222" cy="207" r="11" fill="var(--paper)" stroke-width="2.2"/>
+              <circle cx="222" cy="207" r="5" fill="currentColor"/>
+            </g>
+          </g>
+          <g fill="currentColor" text-anchor="middle" font-size="18" font-weight="650">
+            <text x="222" y="16">A</text><text x="415" y="213">B</text><text x="222" y="410">C</text><text x="29" y="213">D</text>
+          </g>
+        </svg>
+        <figcaption class="meta">Active coils <span id="active-coils">A + B</span></figcaption>
+      </figure>
+      <div class="driver js-only">
+        <div class="switches">
+          <div class="bank" role="group" aria-label="Drive mode">
+            <span class="meta">Mode <strong id="drive-mode">Half step</strong></span>
+            <button type="button" aria-label="Mode bit 1" data-bit="4" aria-pressed="true">1</button>
+            <button type="button" aria-label="Mode bit 0" data-bit="3" aria-pressed="false">0</button>
+          </div>
+          <div class="bank" role="group" aria-label="Step index">
+            <span class="meta">Step <strong id="step-index">01</strong></span>
+            <button type="button" aria-label="Step bit 2" data-bit="2" aria-pressed="false">0</button>
+            <button type="button" aria-label="Step bit 1" data-bit="1" aria-pressed="false">0</button>
+            <button type="button" aria-label="Step bit 0" data-bit="0" aria-pressed="true">1</button>
+          </div>
+        </div>
+        <div class="drive-actions">
+          <button type="button" class="btn primary" id="step-run">Run</button>
+          <button type="button" class="btn outline" id="step-once">Next step <svg class="ico"><use href="#up-right"/></svg></button>
+        </div>
+        <span class="visually-hidden" id="motor-status" role="status"></span>
       </div>
     </section>
     <section class="chapter wrap" id="about" aria-labelledby="about-title">
@@ -252,12 +368,29 @@
         <button type="button" class="icon-button dismiss" aria-label="Close project"><svg class="ico"><use href="#close"/></svg></button>
       </div>
       <h2 id="project-title"></h2>
-      <div id="description"></div>
       <div id="experiment"></div>
+      <div id="description"></div>
       <div class="sheet-bottom"><button class="source" type="button" id="next-project">Next project <svg class="ico"><use href="#up-right"/></svg></button></div>
     </div>
   </dialog>
   <template id="aether-demo">
+    <section class="study" aria-label="Aether tactics">
+      <div class="study-board" role="group" aria-label="White to move. Select a piece and its destination. Use the arrow keys to navigate."></div>
+      <div class="study-info">
+        <div class="study-tabs" role="group" aria-label="Chess position">
+          <button type="button" aria-label="Position 1">01</button>
+          <button type="button" aria-label="Position 2">02</button>
+          <button type="button" aria-label="Position 3">03</button>
+        </div>
+        <h3 id="study-prompt"></h3>
+        <p id="study-status" role="status"></p>
+        <div class="study-controls">
+          <button id="study-hint" type="button">Hint</button>
+          <button id="study-reset" type="button">Restart</button>
+        </div>
+      </div>
+    </section>
+    <small class="study-caption">Three positions from my C++ test suite. Aether calculated Black’s replies ahead of time at depth 6.</small>
     <div class="demo">
       <div class="demo-title"><h3>Count the moves</h3><span class="meta">Perft</span></div>
       <p>How many legal sequences start from the opening position?</p>
@@ -269,7 +402,7 @@
   <template id="spice-demo">
     <div class="demo">
       <div class="demo-title"><h3>Try an RC filter</h3><svg class="ico"><use href="#wave"/></svg></div>
-      <p>Turn the frequency up and watch a capacitor smooth out a square wave.</p>
+      <p>Swap the resistor and capacitor. Watch the same square wave turn into a series of sharp pulses.</p>
       <button class="source" data-lab type="button" aria-haspopup="dialog">Open signal lab <svg class="ico"><use href="#up-right"/></svg></button>
     </div>
   </template>
@@ -287,7 +420,32 @@
         <button type="button" class="icon-button dismiss" aria-label="Close signal lab"><svg class="ico"><use href="#close"/></svg></button>
       </div>
       <h2 id="lab-title">RC low-pass filter</h2>
-      <p>Change the input frequency or the components to see the voltage across the capacitor.</p>
+      <div class="filter-kind instrument">
+        <div role="group" aria-label="Filter type">
+          <button type="button" data-filter="low" aria-pressed="true">Low-pass</button>
+          <button type="button" data-filter="high" aria-pressed="false">High-pass</button>
+        </div>
+      </div>
+      <svg class="circuit" viewBox="0 0 412 97" role="img" aria-label="RC filter schematic">
+        <defs>
+          <path id="r-part" d="M-32 0H-24L-20 -9L-12 9L-4 -9L4 9L12 -9L20 9L24 0H32"/>
+          <path id="c-part" d="M-32 0H-4M-4 -13V13M4 -13V13M4 0H32"/>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round">
+          <path d="M43 32H115M179 32H259M259 32V35M259 79V85M246 85H272M251 90H267M256 95H262"/>
+          <circle cx="39" cy="32" r="4"/>
+          <use id="series" href="#r-part" transform="translate(147 32)"/>
+          <use id="shunt" href="#c-part" transform="translate(259 56) rotate(90) scale(.8)"/>
+          <g stroke="var(--ember)"><path d="M259 32H365"/><circle cx="369" cy="32" r="4"/></g>
+        </g>
+        <circle cx="259" cy="32" r="3.6" fill="var(--ember)"/>
+        <g fill="currentColor" text-anchor="middle">
+          <text x="39" y="17">In</text>
+          <text x="369" y="17" fill="var(--ember)">Out</text>
+          <text id="series-value" x="147" y="16"></text>
+          <text id="shunt-value" x="287" y="64" text-anchor="start"></text>
+        </g>
+      </svg>
       <div class="scope">
         <div class="scope-top"><span>Input</span><span>Output</span><span id="scale"></span></div>
         <svg viewBox="0 0 600 220" role="img" aria-label="Input and output voltage over three cycles" preserveAspectRatio="none"><path id="input-trace"/><path id="output-trace"/></svg>

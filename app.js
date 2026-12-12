@@ -158,7 +158,10 @@ function initProjects() {
     $('#project-category').replaceChildren(...$('.meta', card).cloneNode(true).childNodes);
     $('#description').replaceChildren(...$('.notes', card).cloneNode(true).childNodes);
     $('#experiment').replaceChildren($('#' + card.id + '-demo').content.cloneNode(true));
-    if (card.id === 'aether') countMoves();
+    if (card.id === 'aether') {
+      countMoves();
+      initStudy();
+    }
     if (card.id === 'oweek') queueDemo();
     if (!sheet.open) sheet.showModal();
     $('.dismiss', sheet).focus({preventScroll: true});
@@ -175,6 +178,161 @@ function initProjects() {
     el.addEventListener('click', event => { if (event.target === el) el.close(); });
   }
   root.classList.add('enhanced');
+}
+
+// Display only legal moves enumerated by Aether. A study ends after the tactic.
+function initStudy() {
+  const board = $('.study-board');
+  const tabs = $$('.study-tabs button');
+  const status = $('#study-status');
+  const hint = $('#study-hint');
+  const reset = $('#study-reset');
+  const names = {p: 'pawn', r: 'rook', k: 'king', n: 'knight', q: 'queen'};
+  const titles = ['Escape check', 'Win the queen', 'Mate in one'];
+  const tips = [
+    'Can the rook take the piece giving check?',
+    'Find a knight check that attacks the queen too.',
+    'Your king guards g7. Put the queen there.'
+  ];
+  const wins = ['Check escaped, queen won.', 'A queen for a knight. Good trade.', 'Checkmate on the hundredth half-move.'];
+  const files = 'abcdefgh';
+  const squares = new Map();
+  let index, pieces, moves, goal, selected, last, pending, ended, solved;
+
+  function activate(key, focus = false) {
+    for (const [pos, button] of squares) button.tabIndex = pos === key ? 0 : -1;
+    if (focus) squares.get(key).focus({preventScroll: true});
+  }
+  for (let rank = 8; rank >= 1; rank--) {
+    for (const file of files) {
+      const key = file + rank;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.square = key;
+      if ((files.indexOf(file) + rank) % 2) button.classList.add('dark');
+      if (rank === 1) button.dataset.file = file;
+      if (file === 'a') button.dataset.rank = rank;
+      button.addEventListener('click', () => choose(key));
+      button.addEventListener('keydown', event => {
+        const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, -1], ArrowUp: [0, 1]}[event.key];
+        if (!d) return;
+        event.preventDefault();
+        const next = files[files.indexOf(file) + d[0]] + (rank + d[1]);
+        if (squares.has(next)) activate(next, true);
+      });
+      board.append(button);
+      squares.set(key, button);
+    }
+  }
+
+  function draw() {
+    for (const [key, square] of squares) {
+      const piece = pieces[key];
+      const white = piece && piece === piece.toUpperCase();
+      const legal = Boolean(selected && moves[selected + key]);
+      const name = piece ? (white ? 'White ' : 'Black ') + names[piece.toLowerCase()] : 'empty';
+      square.classList.toggle('last', last.includes(key));
+      square.classList.toggle('target', legal);
+      square.setAttribute('aria-pressed', selected === key);
+      square.setAttribute('aria-label', key + ', ' + name + (legal ? ', legal destination' : ''));
+      if (square.dataset.piece === (piece || '')) continue;
+      square.dataset.piece = piece || '';
+      square.innerHTML = piece
+        ? '<svg aria-hidden="true" class="' + (white ? 'white' : 'black') + '"><use href="#piece-' + piece.toLowerCase() + '"/></svg>' : '';
+    }
+  }
+  function start(number) {
+    clearTimeout(pending);
+    index = number;
+    const study = aetherStudies[index];
+    pieces = {};
+    let offset = 0;
+    for (const ch of study.fen.split(' ')[0]) {
+      if (ch === '/') continue;
+      if (Number(ch)) offset += Number(ch);
+      else {
+        pieces[files[offset % 8] + (8 - Math.floor(offset / 8))] = ch;
+        offset++;
+      }
+    }
+    moves = study.moves;
+    goal = study.solution;
+    selected = null;
+    pending = null;
+    ended = solved = false;
+    last = '';
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', index === i));
+    $('#study-prompt').textContent = titles[index];
+    status.textContent = ['White to move. Your king is in check.', 'White to move. You have two moves.', 'White to move. One more quiet move allows a draw.'][index];
+    hint.textContent = 'Hint';
+    hint.disabled = false;
+    reset.textContent = 'Restart';
+    activate(Object.keys(moves)[0].slice(0, 2));
+    draw();
+  }
+  function play(uci) {
+    const from = uci.slice(0, 2), to = uci.slice(2, 4);
+    pieces[to] = pieces[from];
+    delete pieces[from];
+    last = uci;
+    selected = null;
+    draw();
+    const piece = $('svg', squares.get(to));
+    if (motion.matches || !piece?.animate) return;
+    const dx = (files.indexOf(from[0]) - files.indexOf(to[0])) * 100;
+    const dy = (Number(to[1]) - Number(from[1])) * 100;
+    piece.animate([{transform: 'translate(' + dx + '%, ' + dy + '%)'}, {transform: 'none'}], {duration: 200, easing: 'ease-out'});
+  }
+  function choose(key) {
+    activate(key);
+    if (pending || ended) return;
+    const uci = selected ? selected + key : null;
+    if (!selected || !moves[uci]) {
+      if (selected === key) selected = null;
+      else if (Object.keys(moves).some(move => move.startsWith(key))) selected = key;
+      else status.textContent = 'Select a white piece, then a highlighted square.';
+      draw();
+      return;
+    }
+    const [san, reply, response, follow] = moves[uci];
+    play(uci);
+    hint.disabled = true;
+    const finish = () => {
+      pending = null;
+      if (!board.isConnected || !$('#project-sheet').open) return;
+      if (response) play(reply);
+      const line = san + (response ? ' ' + response : '') + ' — ';
+      if (follow) {
+        goal = 'f6h7';
+        moves = follow;
+        status.textContent = line + 'Black moved out of check. Finish the fork.';
+        hint.disabled = false;
+        return;
+      }
+      ended = true;
+      solved = uci === goal;
+      const retry = ['The queen survives. Can you take it?', 'Try to attack both pieces.', 'Draw. Can you find mate?'];
+      status.textContent = line + (solved ? wins[index] : retry[index]);
+      if (solved) {
+        hint.disabled = false;
+        hint.textContent = index === 2 ? 'First puzzle' : 'Next puzzle';
+      } else reset.textContent = 'Try again';
+    };
+    if (response && !motion.matches) {
+      status.textContent = san + ' — Aether replies…';
+      pending = setTimeout(finish, 450);
+    } else finish();
+  }
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => start(i)));
+  reset.addEventListener('click', () => start(index));
+  hint.addEventListener('click', () => {
+    if (solved) return start((index + 1) % tabs.length);
+    selected = goal.slice(0, 2);
+    status.textContent = goal === 'f6h7' ? 'The knight can take the queen on h7.' : tips[index];
+    draw();
+    activate(selected, true);
+  });
+  start(0);
 }
 
 function countMoves() {
@@ -209,17 +367,19 @@ function queueDemo() {
 }
 
 // Exact periodic steady-state solution for an ideal RC low-pass circuit.
-function filterResponse(f, r, c, square) {
+function filterResponse(f, r, c, square, high = false) {
   const rc = r * c;
-  const omegaRC = tau * f * rc;
-  const peak = square ? Math.tanh(1 / (4 * f * rc)) : 1 / Math.hypot(1, omegaRC);
-  const phase = Math.atan(omegaRC);
+  const k = tau * f * rc;
+  const capPeak = Math.tanh(1 / (4 * f * rc));
+  const peak = square ? (high ? 1 + capPeak : capPeak) : (high ? k : 1) / Math.hypot(1, k);
+  const phase = high ? Math.atan2(1, k) : -Math.atan(k);
   const sample = cycle => {
-    if (!square) return [Math.sin(cycle * tau), peak * Math.sin(cycle * tau - phase)];
+    if (!square) return [Math.sin(cycle * tau), peak * Math.sin(cycle * tau + phase)];
     const half = Math.floor(cycle * 2);
     const sign = half % 2 ? -1 : 1;
     const elapsed = (cycle - half / 2) / f;
-    return [sign, sign * (1 - (1 + peak) * Math.exp(-elapsed / rc))];
+    const resistor = (1 + capPeak) * Math.exp(-elapsed / rc);
+    return [sign, sign * (high ? resistor : 1 - resistor)];
   };
   return {fc: 1 / (tau * rc), peak, sample};
 }
@@ -230,33 +390,124 @@ function withUnit(value, unit) {
   return Number((value / factor).toPrecision(3)) + ' ' + prefix + unit;
 }
 
+// M1 M0 select the pattern. S2 S1 S0 address a row in its truth table.
+// Run advances the three virtual switches, not a counter in the circuit.
+function initMotor() {
+  const panel = $('#bench');
+  const switches = $$('[data-bit]', panel);
+  const leds = $$('.coil', panel);
+  const rotor = $('#rotor');
+  const run = $('#step-run');
+  const once = $('#step-once');
+  const modes = ['One coil', 'Two coils', 'Half step', 'Off'];
+  const patterns = [
+    ['A', 'B', 'C', 'D'],
+    ['AB', 'BC', 'CD', 'DA'],
+    ['A', 'AB', 'B', 'BC', 'C', 'CD', 'D', 'DA'],
+    ['']
+  ];
+  let inputs = 0b10001;
+  let bearing = 45;
+  let interval = null;
+  function paint() {
+    const mode = inputs >> 3;
+    const step = inputs & 7;
+    const row = patterns[mode];
+    const active = row[step % row.length];
+    if (active) {
+      const target = 45 * patterns[2].indexOf(active);
+      // Preserve the short rotation through the wrap from DA to A.
+      bearing += (((target - bearing) % 360 + 900) % 360) - 180;
+      rotor.style.transform = 'rotate(' + bearing + 'deg)';
+    }
+    rotor.style.opacity = active ? '1' : '.25';
+    leds.forEach(led => led.classList.toggle('on', active.includes(led.dataset.coil)));
+    switches.forEach(button => {
+      const bit = (inputs >> Number(button.dataset.bit)) & 1;
+      button.setAttribute('aria-pressed', Boolean(bit));
+      button.textContent = bit;
+    });
+    $('#active-coils').textContent = active.split('').join(' + ') || 'None';
+    $('#drive-mode').textContent = modes[mode];
+    $('#step-index').textContent = '0' + step;
+    run.disabled = once.disabled = !active;
+    if (!interval) $('#motor-status').textContent = active
+      ? modes[mode] + ', step ' + step + ', active ' + active.split('').join(' and ')
+      : 'Outputs off. Flip a mode switch to start.';
+  }
+  function stop() {
+    clearInterval(interval);
+    interval = null;
+    run.textContent = 'Run';
+  }
+  function advance() {
+    inputs = (inputs & 24) | ((inputs + 1) & 7);
+    paint();
+  }
+  switches.forEach(button => button.addEventListener('click', () => {
+    stop();
+    inputs ^= 1 << Number(button.dataset.bit);
+    paint();
+  }));
+  once.addEventListener('click', () => { stop(); advance(); });
+  run.addEventListener('click', () => {
+    if (interval) { stop(); paint(); return; }
+    run.textContent = 'Pause';
+    interval = setInterval(advance, 700);
+    advance();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) stop();
+    }).observe(panel);
+  }
+  paint();
+}
+
 function initLab() {
   const lab = $('#lab');
   const sliders = $$('input', lab);
   const buttons = $$('[data-wave]', lab);
+  const filters = $$('[data-filter]', lab);
+  let high = false;
   let square = true;
   function trace() {
     const [f, r, c] = sliders.map(slider => 10 ** Number(slider.value));
-    const {fc, peak, sample} = filterResponse(f, r, c, square);
+    const {fc, peak, sample} = filterResponse(f, r, c, square, high);
     const signals = ['', ''];
-    let prev;
+    const scale = square && high ? 44 : 88;
     for (let x = 0; x <= 600; x++) {
       const voltages = sample(x / 200);
-      if (square && x && x % 100 === 0) signals[0] += 'L' + x + ',' + prev;
+      // A square-wave edge is vertical. The high-pass output jumps by
+      // the same voltage, while the voltage across C stays continuous.
+      if (square && x && x % 100 === 0) {
+        const before = sample(x / 200 - 1e-12);
+        signals[0] += 'L' + x + ',' + (110 - before[0] * scale).toFixed(3);
+        if (high) signals[1] += 'L' + x + ',' + (110 - before[1] * scale).toFixed(3);
+      }
       voltages.forEach((voltage, index) => {
-        const y = (110 - voltage * 88).toFixed(3);
+        const y = (110 - voltage * scale).toFixed(3);
         signals[index] += (x ? 'L' : 'M') + x + ',' + y;
-        if (!index) prev = y;
       });
     }
     $('#input-trace').setAttribute('d', signals[0]);
     $('#output-trace').setAttribute('d', signals[1]);
-    $('#scale').textContent = withUnit(1 / (4 * f), 's') + '/div';
+    $('#scale').textContent = (scale === 44 ? '1.25' : '0.625') + ' V/div · ' + withUnit(1 / (4 * f), 's') + '/div';
     const labels = [withUnit(f, 'Hz'), withUnit(r, 'Ω'), withUnit(c, 'F')];
     ['#freq', '#res', '#cap'].forEach((selector, i) => {
       $(selector).value = labels[i];
       sliders[i].setAttribute('aria-valuetext', labels[i]);
     });
+    $('#lab-title').textContent = high ? 'RC high-pass filter' : 'RC low-pass filter';
+    $('#series').setAttribute('href', high ? '#c-part' : '#r-part');
+    $('#shunt').setAttribute('href', high ? '#r-part' : '#c-part');
+    const serial = high ? labels[2] : labels[1];
+    const shunt = high ? labels[1] : labels[2];
+    $('#series-value').textContent = serial;
+    $('#shunt-value').textContent = shunt;
+    $('.circuit').setAttribute('aria-label', serial + ' in series, ' + shunt + ' from output to ground');
+    filters.forEach(btn => btn.setAttribute('aria-pressed', (btn.dataset.filter === 'high') === high));
     $('#cutoff').textContent = withUnit(fc, 'Hz');
     $('#vpp').textContent = withUnit(2 * peak, 'V');
     buttons.forEach(btn => btn.setAttribute('aria-pressed', (btn.dataset.wave === 'square') === square));
@@ -266,7 +517,12 @@ function initLab() {
     square = btn.dataset.wave === 'square';
     trace();
   }));
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    high = btn.dataset.filter === 'high';
+    trace();
+  }));
   $('#reset').addEventListener('click', () => {
+    high = false;
     sliders.forEach(slider => { slider.value = slider.defaultValue; });
     square = true;
     trace();
@@ -346,6 +602,7 @@ initNav();
 initClock();
 initProjects();
 initLab();
+initMotor();
 initMessage();
 root.classList.add('ready');
 initTrace();

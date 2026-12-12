@@ -83,7 +83,11 @@ img { max-width: 100%; height: auto }
 .topbar, .margin { display: grid; align-items: center; grid-template-columns: 1fr auto 1fr }
 .topbar { height: var(--bar); border-bottom: 1px solid var(--rule) }
 .logo { width: fit-content; display: block; padding-block: 8px }
-.logo svg { width: clamp(54px,4.24vw,69px); height: auto; aspect-ratio: 15/8 }
+.logo svg { width: clamp(54px,4.24vw,69px); height: auto; aspect-ratio: 118/66 }
+@media (prefers-reduced-motion: no-preference) {
+  #mi mask path { stroke-dasharray: 1 1; animation: pen-stroke .47s var(--delay) ease-in-out backwards }
+  @keyframes pen-stroke { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+}
 nav, .quick, .social, .actions, .local, .lab-key, .eyebrow { display: flex; align-items: center }
 nav { gap: clamp(28px,3.1vw,54px) }
 nav a { padding-block: 10px; position: relative; font-size: 15.5px; font-weight: 500; line-height: 1.35 }
@@ -171,7 +175,7 @@ h1 > span { display: block; width: fit-content; white-space: nowrap }
 h2 { font-size: clamp(52px, 5.65vw, 88px); margin-left: -.025em; line-height: 1 }
 .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(32px,3.2vw,58px) }
 .layout, .instrument [role=group] { gap: 3px; border: 1px solid var(--rule); padding: 4px; border-radius: 36px }
-.layout button, .instrument [data-wave] { display: flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 30px; height: 35px; font-size: 14px; font-weight: 500 }
+.layout button, .instrument [data-wave], .instrument [data-filter] { display: flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 30px; height: 35px; font-size: 14px; font-weight: 500 }
 .layout button[aria-pressed=true], .instrument button[aria-pressed=true] { background: var(--ink); color: var(--paper) }
 .features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2vw }
 .project { position: relative; min-width: 0 }
@@ -259,6 +263,18 @@ footer { padding: 28px 0 36px; border-top: 1px solid var(--rule); font-size: 14p
 footer div { gap: 28px }
 footer a { gap: 9px; padding: 8px 0 }
 footer a .ico { transform: rotate(180deg); width: 16px }
+/* Let the illustrations and their captions open the same experiment. */
+.enhanced #work:not(.list) .project, .enhanced #work:not(.list) .project-text { display: flex; flex-direction: column }
+.enhanced #work:not(.list) .project-text { flex: 1; align-items: flex-start }
+.enhanced #work:not(.list) .project h3 { padding-right: 0 }
+.enhanced #work:not(.list) .project p { margin-bottom: 12px }
+#work:not(.list) .open-project {
+  position: static; align-items: center; gap: 10px; margin-top: auto; padding: 7px 0; min-height: 40px;
+  font-size: 15px; color: var(--ember); font-weight: 650;
+}
+#work:not(.list) .open-project .ico { width: 17px; height: 17px }
+.list .open-project span { display: none }
+
 /* Project sheets and signal lab */
 html:has(dialog[open]) { overflow: hidden }
 dialog {
@@ -271,7 +287,7 @@ dialog[open] { animation: enter .32s var(--out) both }
 @keyframes enter { from { opacity: 0; transform: translateY(14px) scale(.985) } to { opacity: 1; transform: none } }
 .sheet { padding: 25px clamp(20px,3.2vw,44px) 32px }
 .sheet-head, .demo-title, .sheet-bottom, .count-line, .queue, .demo-actions, .scope-top, .instrument, .instrument [role=group], .tuning label, .readings { display: flex; align-items: center; justify-content: space-between }
-.sheet-head { margin-bottom: 22px }
+.sheet-head { position: sticky; top: 0; z-index: 4; background: var(--paper); padding-block: 4px; margin-bottom: 18px }
 .sheet-head > .meta .ico { color: var(--red); width: 28px; height: 24px }
 .dismiss { border: 1px solid var(--rule) }
 .sheet h2 { font-size: clamp(35px,4.2vw,52px) }
@@ -296,17 +312,61 @@ button:disabled { opacity: .45; pointer-events: none }
 .scope { background: #1a1b17; padding: 15px; border-radius: 8px; color: #fff6e5 }
 .scope-top { gap: 15px; justify-content: flex-start; font: 500 12px var(--type); margin-bottom: 10px }
 .scope-top span:nth-child(2) { color: #ff603a }
-#scale { margin-left: auto }
+#scale { margin-left: auto; text-align: right; text-wrap: balance }
 .scope svg { width: 100%; height: clamp(125px,21vh,210px); fill: none; background: linear-gradient(#eee2 1px,transparent 1px) 0 0/100% 25%, linear-gradient(90deg,#eee2 1px, transparent 1px) 0 0/8.333% 100%; border-bottom: 1px solid #eee2 }
 .scope path { stroke-width: 2; vector-effect: non-scaling-stroke }
 #input-trace { stroke: #fff6e5; stroke-width: 1.45 }
 #output-trace { stroke: #ff603a }
 .instrument { margin: 16px 0; font-size: 14px }
-.instrument [data-wave] { height: 30px }
+.instrument [data-wave], .instrument [data-filter] { height: 30px }
+.filter-kind.instrument { justify-content: flex-start; margin: 14px 0 4px }
+.circuit { width: min(100%, 412px); margin: 0 auto 15px; font: 500 16px var(--type) }
 #reset { padding: 8px 0 8px 16px; text-decoration: underline; text-underline-offset: 3px }
 .tuning { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-items: center }
 .tuning output { font: 13px var(--type); color: var(--ink) }
 .readings { border-top: 1px solid var(--rule); padding-top: 14px; margin: 18px 0 10px }
+/* Engine studies */
+#project-sheet:has(.study) { width: min(748px,94vw) }
+.study { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(160px,1fr); align-items: center; gap: clamp(18px,3vw,34px) }
+.study-board {
+  display: grid; grid-template-columns: repeat(8,1fr); grid-template-rows: repeat(8,1fr);
+  width: 100%; aspect-ratio: 1; background: #eae2cd; border-radius: 6px; overflow: hidden;
+  border: 1px solid #44372533; isolation: isolate; color: #44392b;
+}
+.study-board button { position: relative; display: grid; place-items: center; font-size: 10px; line-height: 1 }
+.study-board button.dark { background: #af9f85; color: #20180d }
+.study-board button.last { background: #e8ad79 }
+.study-board button.last.dark { background: #cb8560 }
+.study-board button[aria-pressed=true] { background: #ff7148 }
+.study-board button:has(.white):hover { box-shadow: inset 0 0 0 2px #b72a0c }
+.study-board button:focus-visible { outline: 3px solid #b72a0c; outline-offset: -3px; z-index: 3 }
+.study-board button[data-rank]::before { content: attr(data-rank); position: absolute; left: 3px; top: 3px }
+.study-board button[data-file]::after { content: attr(data-file); position: absolute; right: 3px; bottom: 3px }
+.study-board button.target { background-image: radial-gradient(circle,#9c260b 0 15%,transparent 17%) }
+.study-board button.target:has(svg) { box-shadow: inset 0 0 0 3px #ab2c11; border-radius: 50%; background-image: none }
+.study-board svg { position: absolute; width: 100%; height: 100%; padding: 8%; z-index: 1; pointer-events: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 2.25; stroke: #201b14 }
+.study-board svg.white { fill: #fffaf0; --detail: #201b14 }
+.study-board svg.black { fill: #201b14; --detail: #f9f2da }
+.study-info h3 { margin-top: 22px; font-size: clamp(25px,2.4vw,36px) }
+.study-info p { margin: 12px 0; min-height: 4.5em }
+.study-tabs, .study-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap }
+.study-tabs button, .study-controls button { border: 1px solid var(--rule); border-radius: 30px; min-height: 39px; min-width: 39px; font-size: 14px; font-weight: 500 }
+.study-tabs [aria-pressed=true] { color: var(--paper); background: var(--ink); border-color: var(--ink) }
+.study-controls button { padding: 4px 13px }
+.study-controls button:first-of-type { color: var(--ember) }
+.study-info button:hover { border-color: var(--ember) }
+.study-caption { display: block; margin-top: 16px; max-width: 63ch }
+@media (max-width: 600px) {
+  .study { display: flex; flex-direction: column; align-items: stretch; margin-top: 16px; gap: 16px }
+  .study-board { max-width: 356px; align-self: center }
+  .study-info { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px }
+  .study-info h3 { grid-area: 1 / 1; font-size: 24px; margin: 0 }
+  .study-info p, .study-controls { grid-column: 1 / -1; min-height: 0; margin: 0; font-size: 15px }
+  .study-tabs { grid-area: 1 / 2; gap: 3px }
+  .study-tabs button { font-size: 13px; min-height: 34px; min-width: 34px }
+  .study-board button { font-size: 8px }
+}
+
 @media (hover:hover) {
   .btn:hover { transform: translateY(-2px) }
   .primary:hover { background: #ff552e; color: #131312 }
@@ -365,7 +425,7 @@ button:disabled { opacity: .45; pointer-events: none }
   .menu span { width: 21px; height: 1.7px; background: currentColor; transition: transform .2s }
   .menu[aria-expanded=true] span:first-child { transform: translateY(3.85px) rotate(45deg) }
   .menu[aria-expanded=true] span:last-child { transform: translateY(-3.85px) rotate(-45deg) }
-  nav { grid-column:1 / -1; gap: 6vw; padding-block: 6px; justify-content: center }
+  nav { grid-column:1 / -1; gap: 3.8vw; padding-block: 6px; justify-content: center }
   .topbar:has(nav) { height: auto; min-height: var(--bar) }
   .ready nav {
     display: none; position: absolute; top: 100%; width: 100%; left: 0; padding: 12px calc((100% - var(--page))/2) 26px;
@@ -461,6 +521,60 @@ button:disabled { opacity: .45; pointer-events: none }
   .demo-actions .btn { padding-inline: 10px; font-size: 13px }
   .demo-actions { gap: 6px }
 }
+/* A working sketch from the digital logic bench */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.worktop { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 6%; align-items: center }
+.bench-notes { align-self: end; min-width: 0 }
+.bench-notes .eyebrow { margin-bottom: 16px }
+.bench-notes p { color: var(--soft); margin-top: 21px; max-width: 46ch; font-size: clamp(17px,1.3vw,20px) }
+.bench-notes p + p { margin-top: 10px }
+.motor { grid-column: 2; grid-row: 1 / span 2; justify-self: center; width: min(96%,510px) }
+.motor svg { width: 100%; overflow: visible }
+.coil { color: var(--faint); stroke: currentColor }
+.coil.on { color: var(--red) }
+#rotor { transform-origin: 222px 207px; transition: transform .46s var(--out), opacity .3s }
+.motor figcaption { justify-content: center; padding-bottom: 0; gap: 14px; align-items: center }
+.motor figcaption span { color: var(--ember); min-width: 4em; font-weight: 650 }
+.driver { flex-direction: column; align-self: start; gap: 25px }
+.switches, .drive-actions { display: flex; align-items: center; gap: clamp(22px,3vw,40px) }
+.bank { display: grid; grid-auto-columns: 56px; gap: 9px; grid-auto-flow: column }
+.bank .meta { grid-row: 1; grid-column: 1 / span 2; display: flex; gap: 7px; color: var(--faint); justify-content: space-between; white-space: nowrap; letter-spacing: .03em }
+.bank:last-child .meta { grid-column: 1 / span 3 }
+.bank strong { color: var(--ink); font-weight: 650 }
+.bank button {
+  position: relative; grid-row: 2; height: 68px; border: 1px solid var(--rule); border-radius: 9px;
+  background: var(--wash); color: var(--soft); font-size: 15px; font-weight: 650; padding-bottom: 29px;
+}
+.bank button::after {
+  content: ''; position: absolute; left: 5px; right: 5px; top: 5px; height: 29px; border-radius: 5px;
+  background: linear-gradient(transparent 46%,var(--paper) 46% 52%,transparent 52%) center/50% 100% no-repeat,var(--ink);
+  transform: translateY(27px); transition: transform .22s var(--out);
+}
+.bank [aria-pressed=true] { padding-block: 29px 0; color: var(--ember) }
+.bank [aria-pressed=true]::after { transform: none; background-color: var(--red) }
+.bank button:hover { border-color: var(--ember) }
+.drive-actions { gap: 12px }
+.drive-actions .btn { font-size: 15px; height: 46px; padding: 0 22px; min-width: 96px }
+.drive-actions .ico { transform: rotate(45deg) }
+@media (min-width:741px) and (max-width:950px) {
+  nav { gap: 22px }
+  .worktop { column-gap: 4% }
+  .switches { gap: 20px }
+  .bank { grid-auto-columns: 49px; gap: 6px }
+  .bank .meta { font-size: 11px }
+}
+@media (max-width:740px) {
+  .worktop { grid-template-columns: 1fr; gap: 21px }
+  .worktop .motor { grid-column: 1; grid-row: auto; width: min(96%,335px) }
+  .motor figcaption.meta { font-size: 11px; padding-top: 8px }
+  .bank { gap: 5px; grid-auto-columns: clamp(44px,13vw,56px) }
+  .bank .meta { font-size: 10px; letter-spacing: 0; gap: 4px }
+  .switches { gap: 19px }
+  .driver { align-items: center; gap: 19px }
+  .drive-actions .btn { min-width: 88px; padding: 0 17px }
+  .bench-notes p { font-size: 16px; margin-top: 16px }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }

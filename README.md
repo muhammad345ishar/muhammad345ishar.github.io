@@ -1,6 +1,6 @@
 # Muhammad Ishar — Portfolio
 
-An illustrated, single-page portfolio for an electrical engineering student at PIEAS. The site pairs two ink portraits of Islamabad with project notes, three interactive examples and a small serial transmitter.
+An illustrated, single-page portfolio for an electrical engineering student at PIEAS. The site pairs two ink portraits of Islamabad with project notes, a five-switch stepper motor model, three interactive examples and a small serial transmitter.
 
 ## Run locally
 
@@ -27,7 +27,7 @@ The development and preview servers use http://127.0.0.1:4173 by default. Run on
 
 Ishar Qalam is the display face for the name, headings and project titles. Its roman alphabet, numerals, punctuation, fi and fl ligatures, and signature are drawn from pen contours in `scripts/qalam.py`. The web font is `assets/fonts/ishar-qalam.woff2`.
 
-To set the signature, type `Ishar` with the original casing in Ishar Qalam and enable discretionary ligatures (OpenType `dlig`). In the browser this is `font-variant-ligatures: discretionary-ligatures`. Elsewhere the same five letters render normally. The header and favicon pair the capital M with the signature’s initial.
+To set the signature, type `Ishar` with the original casing in Ishar Qalam and enable discretionary ligatures (OpenType `dlig`). In the browser this is `font-variant-ligatures: discretionary-ligatures`. Elsewhere the same five letters render normally. Version 2 revises M, I and the entry and exit strokes of the name ligature. The header and favicon use an independent pen emblem. Its five strokes animate once on entry when motion is enabled.
 
 Ishar Cut Regular, Medium and Bold remain the companion sans for the small interface and body copy. Both typefaces work offline. Rebuilding them is optional. Run from the project root with Python and the following dependencies.
 
@@ -41,9 +41,20 @@ The sources build the WOFF2 files in `assets/fonts/` and TrueType copies in `tmp
 
 ## Interactive examples
 
-**Aether Chess** uses tabulated starting-position perft counts at depths 1 to 6. It counts legal move sequences, including transpositions. The C++ search engine runs separately.
+**Aether Chess** presents three tactics from the engine’s [regression positions](https://github.com/muhammad345ishar/aether-chess/blob/f977077259e1ec7d9b8fdfc995fbba42fd8de9bb/tests/positions.json). All legal white choices for each exercise are included. Black’s responses are calculated in advance by the C++ engine at depth 6. The last exercise applies the engine’s fifty-move draw rule. Opening perft counts at depths 1 through 6 are tabulated separately.
 
-**Signal lab** plots an ideal first-order RC low-pass circuit in periodic steady state. The input amplitude is 1 V peak. The sine response uses the complex gain of the filter. Each half-cycle of the square response follows exponential charging or discharging, with peak magnitude `tanh(1/(4fRC))`. The display spans three cycles. Each slider reports the physical unit corresponding to the logarithmic scale. The lab runs in the browser independently of LTspice.
+To refresh the replies, put a checkout of [Aether Chess](https://github.com/muhammad345ishar/aether-chess) next to this project and run these optional commands from the site root.
+
+```sh
+src=../aether-chess/src
+mkdir -p tmp
+c++ -std=c++17 -O2 -I"$src" scripts/studies.cpp "$src/evaluation.cpp" "$src/notation.cpp" "$src/position.cpp" "$src/search.cpp" -o tmp/studies
+tmp/studies > tmp/positions.js && mv tmp/positions.js assets/aether.js
+```
+
+**On my bench** models a four-phase stepper in the browser. The first two switches select one coil (00), two coils (01), half steps (10) or off (11). The remaining three select a zero-based sequence index. Full-step patterns repeat after four rows. The rotor points along the resultant field in a simplified four-pole drawing. Run advances the virtual inputs every 700 ms and stops when the bench leaves the screen. The sequencer illustrates the truth table without simulating motor dynamics.
+
+**Signal lab** plots ideal first-order RC low-pass and high-pass circuits in periodic steady state. The input amplitude is 1 V peak. The sine response uses the complex gain of the filter. Each half-cycle of the square response follows exponential charging or discharging, with capacitor peak magnitude `tanh(1/(4fRC))`. The output across the resistor is the input minus the capacitor voltage. The display spans three cycles. Each slider reports the physical unit corresponding to the logarithmic scale. The lab runs in the browser independently of LTspice.
 
 **O-Week** demonstrates a single desk in memory. Up to five tokens can wait at once. Closing and reopening the sheet resets the example. This demo is separate from the university registration system.
 

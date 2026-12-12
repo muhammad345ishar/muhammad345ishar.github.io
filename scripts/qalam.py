@@ -55,14 +55,17 @@ def draw():
     def add(c, width, *parts):
         g[c] = (join(*parts), width)
 
-    # M has a taut structural hairline and a low, curved central stroke.
-    add('M', 882, '''M14 0V20 C81 29 99 66 102 178L114 571
-        C116 636 98 659 26 673V693H292 C347 526 419 375 480 217
-        L686 693H862V674 Q799 663 802 585L819 111 Q822 32 880 20V0H587
-        V20 Q674 28 671 104L658 537L425 -5H400L155 575L144 169
-        C141 63 153 29 235 20V0Z''')
-    add('I', 348, '''M18 0V20Q100 27 100 99V594Q100 665 18 673V693H330V673
-        Q248 665 248 594V99Q248 27 330 20V0Z''')
+    # The left ascender starts with an ink swell. A second curved
+    # downstroke returns to the baseline on the right.
+    add('M',882,'''M4 0V20C68 33 91 90 98 197L122 581
+        Q124 628 96 636C60 643 37 595 50 539
+        C61 487 -6 481 -10 536C-16 629 59 703 163 703
+        Q223 703 270 724C312 573 408 359 480 206
+        L676 693Q784 688 851 728L859 710Q790 676 795 586
+        L816 117Q820 35 881 20V0H566V20Q677 32 670 137L649 531
+        L426 -6H401Q271 238 163 552L144 185Q133 33 246 20V0Z''')
+    add('I',348,'''M6 0V20C88 31 109 93 109 193V573Q109 661 16 673V693
+        H336V673Q250 660 250 570V109Q250 31 333 20V0Z''')
 
     # The repeated arches of Muhammad are drawn with rising shoulders.
     arch = curve('''M164 326 C201 443 278 504 369 504 C471 504 512 442 512 333
@@ -345,9 +348,9 @@ def draw():
 def signature():
     # An optional ligature for the complete name. Single contours in the joins
     # keep the pen stroke continuous even at the largest sizes.
-    outline=curve('''M-26 478 C-12 619 195 748 454 717
-        C521 709 552 697 609 714 C560 661 516 645 438 650
-        C389 563 330 341 238 169 C204 105 163 63 90 44
+    outline=curve('''M-40 481 C-23 618 142 757 380 732
+        C461 723 554 694 635 739 C587 671 518 643 445 650
+        C383 554 361 322 252 162 C206 95 167 66 90 44
         C289 -17 395 55 576 398 C613 482 659 516 726 516
         C760 516 779 500 779 481 C779 451 746 434 681 428
         C654 375 750 236 723 132 Q709 75 665 46 Q732 82 815 163
@@ -358,22 +361,22 @@ def signature():
         C1593 549 1705 502 1677 401 L1732 493 H1866L1727 184
         C1592 -110 1847 58 1967 370 C1926 444 1996 531 2055 512
         C2096 499 2080 439 2052 412 C2136 401 2212 446 2264 480L2285 455
-        C2214 336 2093 125 2156 85 C2207 52 2291 148 2422 233
-        C2204 -34 2059 -42 2015 42 C1986 97 2024 222 2184 390 Q2103 353 2009 364
+        C2209 342 2084 114 2163 62 C2261 -3 2521 157 2700 307
+        C2504 84 2192 -126 2046 1 C1973 65 2011 209 2184 390 Q2103 353 2009 364
         C1839 -25 1512 -146 1592 176 C1483 -26 1354 -62 1311 45 Q1301 70 1302 99
         C1115 -98 963 -29 1070 189 L1135 316 C1214 470 1126 449 1037 321
         C971 224 913 53 892 0H760L796 110 C657 -9 567 -24 490 -12
         C433 -4 398 15 385 53 C292 -23 200 -33 71 -8
         C-18 10 -60 -6 -105 -47 C-96 17 -44 67 24 59
-        Q98 63 146 201L273 538Q306 614 393 656
-        C213 660 97 555 113 467 C127 387 -35 359 -26 478Z''')
+        Q107 67 154 236L264 541Q291 623 393 656
+        C159 677 29 554 83 495 C159 413 -59 359 -40 481Z''')
     for counter in ('''M430 98 Q459 99 478 61 C518 -11 586 26 593 122
             C598 185 573 237 592 372 Q511 191 430 98Z''',
             'M1028 419 C1076 570 1143 714 1172 714 C1216 714 1122 536 1028 419Z',
             '''M1665 367 C1656 325 1566 120 1485 78 C1367 16 1494 301 1576 393
             C1641 466 1682 445 1665 367Z'''):
         outline=subtract(outline,counter)
-    return at(outline,120), 2562
+    return at(outline,120), 2835
 
 def glyph_name(c):
     return UV2AGL.get(ord(c), 'uni%04X' % ord(c))
@@ -414,8 +417,8 @@ def compile_font():
     builder.setupHorizontalHeader(ascent=953,descent=-267,lineGap=0)
     builder.setupNameTable({
         'familyName':'Ishar Qalam', 'styleName':'Regular', 'fullName':'Ishar Qalam',
-        'psName':'IsharQalam-Regular', 'version':'Version 1.000',
-        'uniqueFontIdentifier':'1.000;ISHR;IsharQalam-Regular',
+        'psName':'IsharQalam-Regular', 'version':'Version 2.000',
+        'uniqueFontIdentifier':'2.000;ISHR;IsharQalam-Regular',
         'description':'A pen-drawn display serif for Muhammad Ishar. Use discretionary ligatures for the Ishar signature.'})
     builder.setupOS2(sTypoAscender=953,sTypoDescender=-267,sTypoLineGap=0,usWinAscent=953,
                      usWinDescent=267,sxHeight=493,sCapHeight=693,achVendID='ISHR',
@@ -424,6 +427,7 @@ def compile_font():
     builder.setupMaxp()
     font=builder.font
     font.recalcTimestamp=False
+    font['head'].fontRevision=2.0
     font['head'].created=font['head'].modified=3879964800
 
     kern={'AV':-105,'AW':-84,'AY':-88,'AT':-69,'Au':-20,'Av':-47,'Aw':-34,
