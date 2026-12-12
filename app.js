@@ -680,8 +680,70 @@ function initMessage() {
   });
 }
 
+// This experiment is an enhancement. Keep the bio and CV usable without JS.
+function initTypeTester() {
+  const cv = $('.bio-text .source');
+  const actions = document.createElement('div');
+  actions.className = 'bio-actions';
+  cv.before(actions);
+  actions.innerHTML = `<button id="try-ink" class="source js-only" type="button" aria-haspopup="dialog" aria-controls="type-sheet">Try Ishar Ink <svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></button>`;
+  actions.append(cv);
+  document.body.insertAdjacentHTML('beforeend', `
+  <dialog id="type-sheet" aria-labelledby="type-heading">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="meta">Typeface specimen</div>
+        <button type="button" class="icon-button dismiss" aria-label="Close type tester"><svg class="ico"><use href="#close"/></svg></button>
+      </div>
+      <h2 id="type-heading">Ishar Ink</h2>
+      <p>The letters on this site follow the pressure of my marker. Type your name and move the sliders to see how the strokes change.</p>
+      <label class="meta" for="ink-text">Sample text</label>
+      <input id="ink-text" type="text" autocomplete="off" maxlength="64" value="Muhammad Ishar" placeholder="Type your name" dir="auto">
+      <div id="ink-proof" aria-hidden="true" dir="auto">Muhammad Ishar</div>
+      <div class="ink-sliders">
+        <label for="ink-weight">Pressure <output id="ink-weight-value" for="ink-weight">400</output>
+          <input type="range" min="400" max="700" value="400" id="ink-weight">
+        </label>
+        <label for="ink-cut">Optical size <output id="ink-cut-value" for="ink-cut">84 pt</output>
+          <input type="range" min="14" max="84" value="84" id="ink-cut">
+        </label>
+      </div>
+      <div class="ink-choices">
+        <label><input type="checkbox" id="ink-ligature"> Join “Ishar”</label>
+        <button id="ink-reset" type="button" class="source">Reset</button>
+      </div>
+    </div>
+  </dialog>`);
+  const dialog = $('#type-sheet');
+  const sample = $('#ink-text');
+  const proof = $('#ink-proof');
+  const weight = $('#ink-weight');
+  const cut = $('#ink-cut');
+  const ligature = $('#ink-ligature');
+  function preview() {
+    proof.textContent = sample.value.trim() || sample.placeholder;
+    proof.style.fontWeight = weight.value;
+    proof.style.fontVariationSettings = '"opsz" ' + cut.value;
+    proof.style.fontVariantLigatures = ligature.checked ? 'discretionary-ligatures' : 'normal';
+    $('#ink-weight-value').value = weight.value;
+    $('#ink-cut-value').value = cut.value + ' pt';
+  }
+  $('#try-ink').addEventListener('click', () => {
+    preview();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+  dialog.addEventListener('input', preview);
+  $('#ink-reset').addEventListener('click', () => {
+    for (const control of [sample, weight, cut]) control.value = control.defaultValue;
+    ligature.checked = false;
+    preview();
+  });
+}
+
 initTheme();
 initNav();
+initTypeTester();
 initClock();
 initProjects();
 initLab();

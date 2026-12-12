@@ -25,9 +25,11 @@ The development and preview servers use http://127.0.0.1:4173 by default. Run on
 
 ## Portfolio lettering
 
-Ishar Qalam is the display face for the name, headings and project titles. Its roman alphabet, numerals, punctuation, fi and fl ligatures, and signature are drawn from pen contours in `scripts/qalam.py`. The web font is `assets/fonts/ishar-qalam.woff2`.
+Ishar Ink is an original Latin variable font built for this portfolio. Text sizes keep the connections broad and the letters open. At display sizes the strokes gain contrast, and the curved exits echo the marker strokes in the illustrations. The site loads a single local WOFF2 file.
 
-To set the signature, type `Ishar` with the original casing in Ishar Qalam and enable discretionary ligatures (OpenType `dlig`). In the browser this is `font-variant-ligatures: discretionary-ligatures`. Elsewhere the same five letters render normally. Version 3 adds a stylistic set (`ss01`) with hand-drawn M, S, A, J and L capitals and a joined pair of m letters. The name and chapter headings use these alternates. The lettering remains searchable and selectable.
+The weight axis (`wght`, 400–700) controls pressure. Optical size (`opsz`, 14–84) controls the contrast and spacing. The About section includes a live specimen. Standard ligatures join fi and fl. The clock and lab readings use tabular digits (`tnum`).
+
+To set the red wordmark, type `Ishar` with that capitalization and enable discretionary ligatures (`dlig`). The original Latin wordmark drawing comes from `scripts/qalam.py`. The name stays searchable and selectable.
 
 ## Five strokes
 
@@ -35,15 +37,16 @@ The design takes its horizontal lines and tapered curves from Ishar’s marker l
 
 The artwork is inline SVG. The curve joining the name to the portrait follows the actual bounds of the text after the font loads and on resize. On narrow screens the portrait carries its own set of lines. With reduced motion enabled the drawing appears immediately. The emblem is a separate drawing for the website.
 
-Ishar Cut Regular, Medium and Bold remain the companion sans for the small interface and body copy. Both typefaces work offline. Rebuilding them is optional. Run from the project root with Python and the following dependencies.
+### Rebuilding the typeface
+
+The compiled font is checked in. To regenerate the four masters and build the family, run these commands from the project root.
 
 ```sh
 python3 -m pip install "fonttools[woff]" skia-pathops
-python3 scripts/qalam.py
-python3 scripts/typeface.py
+python3 scripts/ink.py
 ```
 
-The sources build the WOFF2 files in `assets/fonts/` and TrueType copies in `tmp/` without importing other fonts.
+The build writes the web font to `assets/fonts/ishar-ink.woff2` and the variable and static TrueType files to `tmp/ink/`.
 
 ## Interactive examples
 
