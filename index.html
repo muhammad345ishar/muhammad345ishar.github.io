@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Muhammad Ishar — Electrical Engineering &amp; Software</title>
   <meta name="description" content="I’m Muhammad Ishar, an Electrical Engineering student at PIEAS in Islamabad. Explore my chess engine, LTspice tools, campus projects and interactive signal lab.">
-  <meta name="theme-color" content="#f8f6ef">
+  <meta name="theme-color" content="#f8f4e9">
   <meta property="og:title" content="Muhammad Ishar — Electrical Engineering &amp; Software">
   <meta property="og:description" content="A chess engine, a circuit toolkit and a registration system that runs on one laptop. Projects from my desk at PIEAS.">
   <meta property="og:image" content="https://muhammad345ishar.github.io/assets/ink/ishar.webp">
@@ -24,6 +24,19 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <clipPath id="ink-edge" clipPathUnits="objectBoundingBox">
+      <path d="M0 .39Q.17 -.05 .47 .42T1 .02V1H0Z"/>
+    </clipPath>
+    <clipPath id="folio-window" clipPathUnits="objectBoundingBox">
+      <path d="M0 .063Q.34 .003 .662 .036Q.845 .054 .932 0C1.005 .283 .967 .88 .758 .939Q.51 .992 .27 .961Q.094 .933 0 1Z"/>
+    </clipPath>
+    <clipPath id="landscape-window" clipPathUnits="objectBoundingBox">
+      <path d="M.022 .092C.312 -.036 .649 .137 .956 0C1.021 .371 .922 .848 .752 .937C.428 1.03 .301 .851 .018 .994C.091 .65 .071 .341 .022 .092Z M.966 .062C1.01 .328 .972 .759 .785 .933C.985 .8 1.031 .353 .966 .062Z"/>
+    </clipPath>
+    <g id="ruling"><path d="M2 32Q92 43 168 19Q115 42 2 32ZM16 40Q85 48 161 30Q103 50 16 40ZM0 46Q79 58 169 36Q86 61 0 46ZM14 55Q95 63 159 46Q89 66 14 55ZM30 62Q91 70 165 53Q85 74 30 62Z"/></g>
+    <symbol id="barb" viewBox="0 0 60 90">
+      <path d="M4 89C32 72 41 43 22 10L31 0Q39 8 56 11L37 11C55 54 37 81 4 89Z"/>
+    </symbol>
     <symbol id="piece-k" viewBox="0 0 48 48">
       <path d="M24 3v10M19 7h10" stroke-width="3"/>
       <path d="M13 34C11 25 3 22 6 16C8 11 15 11 20 17Q18 12 24 11Q30 12 28 17C33 11 40 11 42 16C45 22 37 25 35 34Z"/>
@@ -66,32 +79,35 @@
   </svg>
   <header class="masthead">
     <div class="wrap topbar">
+      <svg class="nib-rule" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15Q54 4 227 8Q514 14 600 3Q543 15 227 10Q54 6 0 15Z"/></svg>
       <a class="logo" href="#top" aria-label="Muhammad Ishar, home">
-        <svg id="mi" viewBox="0 0 118 66" aria-hidden="true">
+        <svg id="mi" viewBox="0 0 150 84" aria-hidden="true">
           <defs>
-            <mask id="pen-0" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="13" pathLength="1" d="M111 23C80 32 45 38 11 27" style="--delay:0.000s"/></mask>
-            <mask id="pen-1" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="13" pathLength="1" d="M116 32Q28 60 3 38" style="--delay:0.245s"/></mask>
-            <mask id="pen-2" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="23" pathLength="1" d="M36 0C53 34 32 55 5 56" style="--delay:0.490s"/></mask>
-            <mask id="pen-3" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="23" pathLength="1" d="M60 -2C77 32 56 53 29 54" style="--delay:0.735s"/></mask>
-            <mask id="pen-4" maskUnits="userSpaceOnUse" x="0" y="0" width="118" height="66"><path fill="none" stroke="white" stroke-width="23" pathLength="1" d="M86 -3C97 36 82 59 53 63" style="--delay:0.980s"/></mask>
+            <mask id="pen-0" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="84"><path fill="none" stroke="white" stroke-width="48" stroke-linecap="round" pathLength="1" d="M151 32Q64 55 0 31" style="--delay:0.00s"/></mask>
+            <mask id="pen-1" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="84"><path fill="none" stroke="white" stroke-width="34" stroke-linecap="round" pathLength="1" d="M33 12Q42 66 3 69" style="--delay:0.17s"/></mask>
+            <mask id="pen-2" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="84"><path fill="none" stroke="white" stroke-width="34" stroke-linecap="round" pathLength="1" d="M64 7Q78 64 28 74" style="--delay:0.34s"/></mask>
+            <mask id="pen-3" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="84"><path fill="none" stroke="white" stroke-width="34" stroke-linecap="round" pathLength="1" d="M81 6Q94 63 46 78" style="--delay:0.51s"/></mask>
+            <mask id="pen-4" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="84"><path fill="none" stroke="white" stroke-width="34" stroke-linecap="round" pathLength="1" d="M100 4Q112 67 64 80" style="--delay:0.68s"/></mask>
+            <mask id="pen-5" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="84"><path fill="none" stroke="white" stroke-width="34" stroke-linecap="round" pathLength="1" d="M123 9Q132 66 85 83" style="--delay:0.85s"/></mask>
           </defs>
-          <path mask="url(#pen-0)" fill="currentColor" d="M15 27C43 35 82 29 104 22L103 26C86 33 33 40 15 27Z"/>
-          <path mask="url(#pen-1)" fill="currentColor" d="M5 38C15 53 73 43 112 31L113 35C75 48 13 57 5 38Z"/>
-          <path mask="url(#pen-2)" fill="currentColor" d="M9 55C28 54 41 35 31 10L45 4C55 29 36 57 9 55Z"/>
-          <path mask="url(#pen-3)" fill="currentColor" d="M33 53C52 52 65 33 55 8L69 2C79 27 60 55 33 53Z"/>
-          <path mask="url(#pen-4)" fill="var(--red)" d="M58 62C86 54 89 36 80 7L94 1C102 39 88 60 58 62Z"/>
+          <path mask="url(#pen-0)" fill="currentColor" d="M4 22C36 33 99 29 146 19C123 30 36 36 4 22ZM17 32C58 40 113 34 149 26C124 37 51 43 17 32ZM2 37C30 46 96 45 143 36C112 48 25 49 2 37ZM18 45C74 54 116 44 148 42C119 50 48 56 18 45ZM32 52C60 58 109 55 144 49C119 59 51 61 32 52Z"/>
+          <path class="initial" mask="url(#pen-1)" fill="currentColor" d="M5 68C23 65 25 43 19 15L25 9Q30 15 38 17L30 17C35 44 31 66 5 68Z"/>
+          <path class="initial" mask="url(#pen-2)" fill="currentColor" d="M32 72C62 64 68 41 57 13L64 7Q69 12 77 13L69 14C79 45 69 69 32 72Z"/>
+          <path class="initial" mask="url(#pen-3)" fill="currentColor" d="M47 76C80 68 88 41 75 10L82 4Q87 8 95 10L87 11C99 44 83 73 47 76Z"/>
+          <path class="initial" mask="url(#pen-4)" fill="currentColor" d="M65 78C99 70 107 43 94 8L102 1Q107 6 116 8L107 9C118 46 105 74 65 78Z"/>
+          <path class="initial" mask="url(#pen-5)" fill="var(--red)" d="M87 81C119 73 127 45 115 15L123 8Q128 13 138 15L128 16C139 48 123 78 87 81Z"/>
         </svg>
       </a>
       <nav id="navigation" aria-label="Main">
-        <a href="#top" aria-current="location">Home</a>
-        <a href="#work">Work</a>
-        <a href="#bench">Bench</a>
-        <a href="#about">About</a>
-        <a href="#journey">Journey</a>
+        <a href="#top" aria-current="location">Home<svg class="scratch" aria-hidden="true" viewBox="0 0 160 10" preserveAspectRatio="none"><path d="M1 8C39 4 104 -1 159 4C133 -1 32 0 1 8ZM37 9Q93 5 149 7Q98 3 37 9Z"/></svg></a>
+        <a href="#work">Work<svg class="scratch" aria-hidden="true" viewBox="0 0 160 10" preserveAspectRatio="none"><path d="M1 8C39 4 104 -1 159 4C133 -1 32 0 1 8ZM37 9Q93 5 149 7Q98 3 37 9Z"/></svg></a>
+        <a href="#bench">Bench<svg class="scratch" aria-hidden="true" viewBox="0 0 160 10" preserveAspectRatio="none"><path d="M1 8C39 4 104 -1 159 4C133 -1 32 0 1 8ZM37 9Q93 5 149 7Q98 3 37 9Z"/></svg></a>
+        <a href="#about">About<svg class="scratch" aria-hidden="true" viewBox="0 0 160 10" preserveAspectRatio="none"><path d="M1 8C39 4 104 -1 159 4C133 -1 32 0 1 8ZM37 9Q93 5 149 7Q98 3 37 9Z"/></svg></a>
+        <a href="#journey">Journey<svg class="scratch" aria-hidden="true" viewBox="0 0 160 10" preserveAspectRatio="none"><path d="M1 8C39 4 104 -1 159 4C133 -1 32 0 1 8ZM37 9Q93 5 149 7Q98 3 37 9Z"/></svg></a>
       </nav>
       <div class="quick">
         <button class="icon-button theme js-only" type="button" aria-label="Switch to dark theme"><svg class="ico day-icon"><use href="#moon"/></svg><svg class="ico night-icon"><use href="#sun"/></svg></button>
-        <a class="btn primary talk" href="#contact">Let’s talk <svg class="ico"><use href="#up-right"/></svg></a>
+        <a class="btn primary talk" href="#contact"><svg class="scratch" aria-hidden="true" viewBox="0 0 160 10" preserveAspectRatio="none"><path d="M1 8C39 4 104 -1 159 4C133 -1 32 0 1 8ZM37 9Q93 5 149 7Q98 3 37 9Z"/></svg>Let’s talk <svg class="ico"><use href="#up-right"/></svg></a>
         <button class="icon-button menu js-only" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span></button>
       </div>
     </div>
@@ -104,25 +120,69 @@
           <h1 id="name"><span>Muhammad</span> <span class="signature">Ishar</span></h1>
           <p class="dek">I study <strong>Electrical Engineering</strong> at <strong>PIEAS</strong>. I build chess engines, automate circuit design and keep campus queues moving.</p>
           <div class="actions">
-            <a class="btn primary" href="#work">View my work <svg class="ico"><use href="#down"/></svg></a>
-            <a class="btn outline" href="assets/Muhammad-Ishar-CV.pdf" download>Download CV <svg class="ico"><use href="#download"/></svg></a>
+            <a class="btn primary" href="#work"><svg aria-hidden="true" class="ink-fill" viewBox="0 0 196 54" preserveAspectRatio="none"><path d="M0 6Q53 1 105 3Q157 5 203 0Q192 13 193 26Q194 39 187 50C154 46 132 49 92 51Q40 53 -6 54C1 44 -1 16 0 6Z"/><path d="M-6 1Q31 -1 91 1Q45 -1 -6 4ZM94 54Q180 46 199 53Q169 48 94 54Z"/></svg>View my work <svg class="ico"><use href="#down"/></svg></a>
+            <a class="btn outline" href="assets/Muhammad-Ishar-CV.pdf" download><svg class="scratch" aria-hidden="true" viewBox="0 0 160 10" preserveAspectRatio="none"><path d="M1 8C39 4 104 -1 159 4C133 -1 32 0 1 8ZM37 9Q93 5 149 7Q98 3 37 9Z"/></svg>Download CV <svg class="ico"><use href="#download"/></svg></a>
           </div>
         </div>
         <figure class="art">
+          <svg class="pen-frame" viewBox="0 0 630 630" role="group" aria-label="Jump to a section using the five pen strokes">
+            <defs>
+              <mask id="sweep-0" maskUnits="userSpaceOnUse" x="-125" y="-14" width="860" height="690"><path fill="none" pathLength="1" stroke="white" stroke-width="62" stroke-linejoin="round" stroke-linecap="round" style="--i:0" d="M66 157L19 135C77 305 6 450 -115 459"/></mask>
+              <mask id="sweep-1" maskUnits="userSpaceOnUse" x="-125" y="-14" width="860" height="690"><path fill="none" pathLength="1" stroke="white" stroke-width="62" stroke-linejoin="round" stroke-linecap="round" style="--i:1" d="M502 103L457 90C535 239 538 428 380 511"/></mask>
+              <mask id="sweep-2" maskUnits="userSpaceOnUse" x="-125" y="-14" width="860" height="690"><path fill="none" pathLength="1" stroke="white" stroke-width="62" stroke-linejoin="round" stroke-linecap="round" style="--i:2" d="M555 70L502 55C611 239 601 474 374 564"/></mask>
+              <mask id="sweep-3" maskUnits="userSpaceOnUse" x="-125" y="-14" width="860" height="690"><path fill="none" pathLength="1" stroke="white" stroke-width="62" stroke-linejoin="round" stroke-linecap="round" style="--i:3" d="M618 40L554 26C666 290 622 553 330 603"/></mask>
+              <mask id="sweep-4" maskUnits="userSpaceOnUse" x="-125" y="-14" width="860" height="690"><path fill="none" pathLength="1" stroke="white" stroke-width="62" stroke-linejoin="round" stroke-linecap="round" style="--i:4" d="M668 77L608 64C728 347 642 575 381 632"/></mask>
+            </defs>
+            <g class="inlines" aria-hidden="true">
+              <path fill="var(--red)" d="M-269 299C-197 264 -64 259 39 263S136 271 173 279C127 273 112 269 39 266S-168 263 -269 299Z"/>
+              <path d="M-264 316C-180 280 -66 277 49 284S124 293 165 303C135 295 119 291 49 286S-177 279 -264 316Z"/>
+              <path d="M-245 326C-144 294 -41 296 72 309L166 323L72 311C-61 298 -148 297 -245 326Z"/>
+              <path d="M-213 338C-126 313 -18 318 68 329L167 344L68 331C-31 319 -143 320 -213 338Z"/>
+              <path d="M-158 348C-87 334 -32 333 82 348L144 359L82 350C-28 337 -86 337 -158 348Z"/>
+            </g>
+            <g class="outlines" aria-hidden="true">
+              <path fill="var(--red)" d="M416 265C474 266 577 254 690 213C614 246 513 269 416 265Z"/>
+              <path d="M402 285C470 287 592 271 708 227C618 267 497 290 402 285Z"/>
+              <path d="M404 305C482 306 614 281 684 255C626 281 516 307 404 305Z"/>
+              <path d="M393 325C512 326 638 285 704 266C649 285 508 330 393 325Z"/>
+              <path d="M402 344C494 343 631 312 695 288C646 308 511 348 402 344Z"/>
+            </g>
+            <a href="#work" class="arc-link" tabindex="0" aria-label="Work" data-page="work">
+              <path class="arc" mask="url(#sweep-0)" d="M-108 456C1 438 64 292 7 147L19 127Q36 144 62 154Q44 152 25 147C80 294 13 446 -108 456Z"/>
+              <path class="touch" d="M66 157L19 135C77 305 6 450 -115 459"/>
+            </a>
+            <a href="#bench" class="arc-link" tabindex="0" aria-label="Bench" data-page="bench">
+              <path class="arc" mask="url(#sweep-1)" d="M385 505C509 425 539 265 449 107L461 84Q475 95 496 99Q478 99 465 102C544 261 534 426 385 505Z"/>
+              <path class="touch" d="M502 103L457 90C535 239 538 428 380 511"/>
+            </a>
+            <a href="#about" class="arc-link" tabindex="0" aria-label="About" data-page="about">
+              <path class="arc" mask="url(#sweep-2)" d="M382 558C595 465 595 231 496 75L510 50Q524 62 551 68Q530 67 514 71C612 242 609 476 382 558Z"/>
+              <path class="touch" d="M555 70L502 55C611 239 601 474 374 564"/>
+            </a>
+            <a href="#journey" class="arc-link" tabindex="0" aria-label="Journey" data-page="journey">
+              <path class="arc" mask="url(#sweep-3)" d="M334 600C599 541 662 297 544 47L563 20Q584 32 616 37Q588 36 569 41C676 285 630 551 334 600Z"/>
+              <path class="touch" d="M618 40L554 26C666 290 622 553 330 603"/>
+            </a>
+            <a href="#contact" class="arc-link" tabindex="0" aria-label="Let’s talk" data-page="contact">
+              <path class="arc" mask="url(#sweep-4)" d="M386 630C644 555 713 341 599 85L616 60Q637 76 663 77L620 81C733 349 643 574 386 630Z"/>
+              <path class="touch" d="M668 77L608 64C728 347 642 575 381 632"/>
+            </a>
+          </svg>
+          <span class="arc-caption" aria-hidden="true"></span>
           <div class="ink">
             <img id="portrait" src="assets/ink/ishar.webp" srcset="assets/ink/ishar-small.webp 680w, assets/ink/ishar.webp 1254w" sizes="(max-width: 740px) 86vw, (min-width: 1500px) 670px, 46vw" width="1254" height="1254" fetchpriority="high" alt="An ink portrait of Muhammad Ishar in his glasses and shawl, with Faisal Mosque and the Margalla Hills behind him.">
           </div>
-          <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </figure>
       </div>
       <div class="margin">
+        <svg class="nib-rule" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 15Q54 4 227 8Q514 14 600 3Q543 15 227 10Q54 6 0 15Z"/></svg>
         <div class="social">
           <a href="https://github.com/muhammad345ishar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ico"><use href="#github"/></svg></a>
           <a href="https://www.linkedin.com/in/muhammad-ishar-5649323a4/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ico"><use href="#linkedin"/></svg></a>
           <a href="mailto:m_ishar@icloud.com" aria-label="Email Muhammad"><svg class="ico"><use href="#mail"/></svg></a>
         </div>
         <button class="lab-key js-only" type="button" data-lab aria-haspopup="dialog" aria-label="Open interactive signal lab">
-          <svg class="trace" viewBox="0 0 166 40" aria-hidden="true"><path/><path/><path/></svg>
+          <svg class="trace" viewBox="0 0 166 40" aria-hidden="true"><path/><path/><path/><path/><path/></svg>
           <span>Signal lab <svg class="ico"><use href="#up-right"/></svg></span>
         </button>
         <div class="local">Islamabad, PK <time id="pkt"></time></div>
@@ -130,7 +190,12 @@
     </section>
     <section class="chapter wrap" id="work" aria-labelledby="selected">
       <div class="section-title">
-        <h2 id="selected">Selected work</h2>
+        <div class="heading"><h2 id="selected">Selected work</h2>
+            <svg class="chapter-mark" viewBox="0 0 170 84" aria-hidden="true">
+              <use class="ruling" href="#ruling"/>
+              <use class="downstroke" href="#barb" x="105" y="6" width="45" height="66" style="--i:0"/>
+            </svg>
+          </div>
         <div class="layout js-only" role="group" aria-label="Project view">
           <button type="button" data-mode="grid" aria-pressed="true" aria-label="Grid view"><svg class="ico"><use href="#grid"/></svg><span>Grid</span></button>
           <button type="button" data-mode="list" aria-pressed="false" aria-label="List view"><svg class="ico"><use href="#list"/></svg><span>List</span></button>
@@ -138,7 +203,10 @@
       </div>
       <div class="features">
         <article class="project" id="aether">
-          <img src="assets/ink/chess.webp" width="764" height="508" alt="A black knight on a chessboard against a vermilion sky" loading="lazy">
+          <div class="plate">
+            <img src="assets/ink/chess.webp" width="764" height="508" alt="A black knight on a chessboard against a vermilion sky" loading="lazy">
+            <svg class="plate-cut" aria-hidden="true" viewBox="0 0 400 266"><path d="M295 258C369 236 402 144 387 9Q400 15 400 48C406 162 373 248 295 258Z"/></svg>
+          </div>
           <div class="project-text">
             <div class="meta"><span>01</span> C++17 &nbsp;/&nbsp; UCI</div>
             <h3>Aether Chess</h3>
@@ -152,7 +220,10 @@
           </div>
         </article>
         <article class="project" id="spice">
-          <img src="assets/ink/scope.webp" width="764" height="508" alt="An analog oscilloscope tracing a sine wave" loading="lazy">
+          <div class="plate">
+            <img src="assets/ink/scope.webp" width="764" height="508" alt="An analog oscilloscope tracing a sine wave" loading="lazy">
+            <svg class="plate-cut" aria-hidden="true" viewBox="0 0 400 266"><path d="M295 258C369 236 402 144 387 9Q400 15 400 48C406 162 373 248 295 258Z"/></svg>
+          </div>
           <div class="project-text">
             <div class="meta"><span>02</span> Python &nbsp;/&nbsp; Electronics</div>
             <h3>LTspice Automation</h3>
@@ -166,7 +237,10 @@
           </div>
         </article>
         <article class="project" id="oweek">
-          <img src="assets/ink/tickets.webp" width="764" height="508" alt="A red ticket machine printing tokens on campus" loading="lazy">
+          <div class="plate">
+            <img src="assets/ink/tickets.webp" width="764" height="508" alt="A red ticket machine printing tokens on campus" loading="lazy">
+            <svg class="plate-cut" aria-hidden="true" viewBox="0 0 400 266"><path d="M295 258C369 236 402 144 387 9Q400 15 400 48C406 162 373 248 295 258Z"/></svg>
+          </div>
           <div class="project-text">
             <div class="meta"><span>03</span> React &nbsp;/&nbsp; Node.js</div>
             <h3>O-Week Token Board</h3>
@@ -203,7 +277,12 @@
     <section class="chapter wrap worktop" id="bench" aria-labelledby="bench-title">
       <div class="bench-notes">
         <div class="eyebrow">On my bench</div>
-        <h2 id="bench-title">Stepper motor</h2>
+        <div class="heading"><h2 id="bench-title">Stepper motor</h2>
+            <svg class="chapter-mark" viewBox="0 0 170 84" aria-hidden="true">
+              <use class="ruling" href="#ruling"/>
+              <use class="downstroke" href="#barb" x="88" y="8" width="45" height="66" style="--i:0"/><use class="downstroke" href="#barb" x="105" y="6" width="45" height="66" style="--i:1"/>
+            </svg>
+          </div>
         <p>My digital logic project at PIEAS has a catch. I get five switches and four LEDs to model a stepper motor, and I can’t use a program counter.</p>
         <p class="js-only">The first two switches set the drive mode. The other three select a step. Each LED stands for a coil.</p>
       </div>
@@ -285,10 +364,16 @@
           <figcaption>The workbench <span>Islamabad, Pakistan</span></figcaption>
         </figure>
         <div class="bio-text">
-          <h2 id="about-title">About me</h2>
+          <div class="heading"><h2 id="about-title">About me</h2>
+            <svg class="chapter-mark" viewBox="0 0 170 84" aria-hidden="true">
+              <use class="ruling" href="#ruling"/>
+              <use class="downstroke" href="#barb" x="71" y="10" width="45" height="66" style="--i:0"/><use class="downstroke" href="#barb" x="88" y="8" width="45" height="66" style="--i:1"/><use class="downstroke" href="#barb" x="105" y="6" width="45" height="66" style="--i:2"/>
+            </svg>
+          </div>
           <p>I’m Muhammad Ishar, a second-year Electrical Engineering student at PIEAS and a PEEF Scholar.</p>
           <p>I like figuring out what’s going on underneath. In chess, that means writing the engine. In the lab, it means following a signal from a line of code all the way to the oscilloscope.</p>
           <p>I also co-head the IEEE Computer Society chapter at PIEAS. Away from the bench, you’ll find me playing cricket, tending to my plants or trying to beat my own chess engine.</p>
+          <p>The curves on this page come from my signature. I used a regular marker and changed how hard I pressed to get the thick and thin strokes.</p>
           <a class="source" href="assets/Muhammad-Ishar-CV.pdf" target="_blank" rel="noopener">Read my CV <svg class="ico"><use href="#up-right"/></svg></a>
         </div>
       </div>
@@ -310,7 +395,12 @@
       </div>
     </section>
     <section class="chapter wrap" id="journey" aria-labelledby="journey-title">
-      <h2 id="journey-title">Journey</h2>
+      <div class="heading"><h2 id="journey-title">Journey</h2>
+            <svg class="chapter-mark" viewBox="0 0 170 84" aria-hidden="true">
+              <use class="ruling" href="#ruling"/>
+              <use class="downstroke" href="#barb" x="54" y="12" width="45" height="66" style="--i:0"/><use class="downstroke" href="#barb" x="71" y="10" width="45" height="66" style="--i:1"/><use class="downstroke" href="#barb" x="88" y="8" width="45" height="66" style="--i:2"/><use class="downstroke" href="#barb" x="105" y="6" width="45" height="66" style="--i:3"/>
+            </svg>
+          </div>
       <div class="history">
         <div>
           <h3 class="subhead">Education</h3>
@@ -337,7 +427,12 @@
       <div class="wrap">
         <div class="end">
           <div>
-            <h2 id="say-hi">Let’s talk</h2>
+            <div class="heading"><h2 id="say-hi">Let’s talk</h2>
+            <svg class="chapter-mark" viewBox="0 0 170 84" aria-hidden="true">
+              <use class="ruling" href="#ruling"/>
+              <use class="downstroke" href="#barb" x="37" y="14" width="45" height="66" style="--i:0"/><use class="downstroke" href="#barb" x="54" y="12" width="45" height="66" style="--i:1"/><use class="downstroke" href="#barb" x="71" y="10" width="45" height="66" style="--i:2"/><use class="downstroke" href="#barb" x="88" y="8" width="45" height="66" style="--i:3"/><use class="downstroke" href="#barb" x="105" y="6" width="45" height="66" style="--i:4"/>
+            </svg>
+          </div>
             <p>Got a project in mind or a chess opening I should try?</p>
             <div class="address"><a href="mailto:m_ishar@icloud.com">m_ishar@icloud.com</a><button class="icon-button js-only" id="copy-btn" aria-label="Copy email address"><svg class="ico"><use href="#copy"/></svg></button><span role="status" id="copied"></span></div>
             <a href="tel:+923239375361">+92 323 9375361</a>

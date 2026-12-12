@@ -361,8 +361,8 @@ def signature():
         C1593 549 1705 502 1677 401 L1732 493 H1866L1727 184
         C1592 -110 1847 58 1967 370 C1926 444 1996 531 2055 512
         C2096 499 2080 439 2052 412 C2136 401 2212 446 2264 480L2285 455
-        C2209 342 2084 114 2163 62 C2261 -3 2521 157 2700 307
-        C2504 84 2192 -126 2046 1 C1973 65 2011 209 2184 390 Q2103 353 2009 364
+        C2209 342 2084 114 2163 62 C2267 -3 2471 185 2700 282
+        C2490 142 2192 -126 2046 1 C1973 65 2011 209 2184 390 Q2103 353 2009 364
         C1839 -25 1512 -146 1592 176 C1483 -26 1354 -62 1311 45 Q1301 70 1302 99
         C1115 -98 963 -29 1070 189 L1135 316 C1214 470 1126 449 1037 321
         C971 224 913 53 892 0H760L796 110 C657 -9 567 -24 490 -12
@@ -396,6 +396,43 @@ def compile_font():
     shapes={'.notdef':(subtract(curve('M52 0V693H468V0Z'),'M108 56V637H412V56Z'),520)}
     shapes.update({glyph_name(c):data for c,data in drawings.items()})
     shapes['I_s_h_a_r']=signature()
+    # The display alternates use a broader pen and a curved return.
+    # Their advances match the text capitals so line lengths remain stable.
+    shapes['M.ink']=(curve("""M-14 -17C55 0 75 81 88 216L123 584
+        C140 732 42 609 4 515L-15 521Q11 672 162 708
+        Q217 721 245 753C303 598 389 405 479 225L665 671
+        Q760 686 832 746L848 734Q788 681 800 532
+        C825 218 842 49 707 -44Q762 56 654 528L423 -4H400
+        Q232 326 159 557L139 231Q119 15 236 13V0L-14 -31Z"""),882)
+    # One lifted exit per pair of m's. The intervening stems carry the weight.
+    shoulder=curve("""M162 306C205 434 286 506 363 506
+        C455 506 491 443 491 323V119C491 55 494 38 541 15V0H329V14
+        Q368 28 368 92V312Q368 435 301 435Q222 435 178 252Z""")
+    exit_arch=curve("""M160 305C205 431 274 506 359 506
+        C447 506 479 446 490 326 C505 143 505 4 314 -40
+        C376 6 385 67 367 314Q358 435 301 435Q222 435 178 252Z""")
+    mstart=join(foot(65,125,48,40),quill(65,507,125))
+    pair=join(mstart,shoulder,at(exit_arch,281),at(mstart,846),
+              at(shoulder,846),at(exit_arch,1127))
+    shapes['m_m.ink']=(pair,1689)
+    shapes['S.ink']=(curve("""M17 175C11 240 70 267 110 237C154 203 92 168 99 126
+        C108 56 210 18 291 18C396 18 444 74 444 137C444 216 344 249 229 293
+        C116 337 38 391 38 497C38 626 161 709 301 709Q435 709 502 655
+        Q547 629 583 629L477 513Q456 685 298 679C194 677 141 624 141 567
+        C141 499 210 475 351 414C507 347 558 299 558 195
+        C558 60 444 -14 289 -14C144 -14 22 64 17 175Z"""),590)
+    shapes['J.ink']=(curve("""M-60 -32C157 -50 240 124 178 477
+        Q160 619 110 646L211 739Q264 680 410 643Q327 645 310 634
+        C416 151 242 -118 -62 -49Z"""),421)
+    shapes['A.ink']=(subtract(curve("""M-26 -10C59 33 64 65 127 207Q30 200 -19 159
+        Q10 247 143 252L300 642Q352 673 386 729
+        L614 144Q652 32 705 15V0H398V16Q490 33 465 106L413 242
+        Q317 210 172 211Q87 26 208 16V0H52L-23 -26Z"""),
+        """M191 251L294 538L398 276Q302 253 191 251Z"""),706)
+    shapes['L.ink']=(curve("""M-6 -39C153 22 118 254 75 628L162 735
+        Q214 677 336 659Q262 654 222 662C269 314 250 106 129 33
+        Q258 132 443 89Q568 55 620 130Q594 -24 449 -14
+        Q132 44 -4 -56Z"""),620)
     # Join the f hook with the dot of the following i.
     fi=join(curve('''M9 456V488L78 495V510 C78 659 191 750 346 750
         C483 750 553 715 553 651 C553 613 526 585 486 585
@@ -417,8 +454,8 @@ def compile_font():
     builder.setupHorizontalHeader(ascent=953,descent=-267,lineGap=0)
     builder.setupNameTable({
         'familyName':'Ishar Qalam', 'styleName':'Regular', 'fullName':'Ishar Qalam',
-        'psName':'IsharQalam-Regular', 'version':'Version 2.000',
-        'uniqueFontIdentifier':'2.000;ISHR;IsharQalam-Regular',
+        'psName':'IsharQalam-Regular', 'version':'Version 3.000',
+        'uniqueFontIdentifier':'3.000;ISHR;IsharQalam-Regular',
         'description':'A pen-drawn display serif for Muhammad Ishar. Use discretionary ligatures for the Ishar signature.'})
     builder.setupOS2(sTypoAscender=953,sTypoDescender=-267,sTypoLineGap=0,usWinAscent=953,
                      usWinDescent=267,sxHeight=493,sCapHeight=693,achVendID='ISHR',
@@ -427,7 +464,7 @@ def compile_font():
     builder.setupMaxp()
     font=builder.font
     font.recalcTimestamp=False
-    font['head'].fontRevision=2.0
+    font['head'].fontRevision=3.0
     font['head'].created=font['head'].modified=3879964800
 
     kern={'AV':-105,'AW':-84,'AY':-88,'AT':-69,'Au':-20,'Av':-47,'Aw':-34,
@@ -449,6 +486,7 @@ def compile_font():
           'fi':60,'Qe':-5,'b.':-15,'O.':-22,'1.':8}
     code='languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n'
     code+='feature dlig { sub I s h a r by I_s_h_a_r; } dlig;\n'
+    code+='feature ss01 { sub M by M.ink; sub m m by m_m.ink; sub S by S.ink; sub J by J.ink; sub A by A.ink; sub L by L.ink; } ss01;\n'
     code+='feature liga { sub f i by f_i; sub f l by f_l; } liga;\n'
     code+='feature kern {\n'+''.join(f'  pos {glyph_name(a)} {glyph_name(b)} {k};\n'
                                     for (a,b),k in kern.items() if k)+'} kern;'

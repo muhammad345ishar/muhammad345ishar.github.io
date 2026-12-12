@@ -16,7 +16,7 @@ function initTheme() {
     const path = 'assets/ink/' + (night ? 'night' : 'ishar');
     portrait.srcset = path + '-small.webp 680w, ' + path + '.webp 1254w';
     portrait.src = path + '.webp';
-    color.content = night ? '#141413' : '#f8f6ef';
+    color.content = night ? '#151311' : '#f8f4e9';
     const label = 'Switch to ' + (night ? 'light' : 'dark') + ' theme';
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
@@ -31,8 +31,6 @@ function initTheme() {
     };
     if (motion.matches || !document.startViewTransition) return change();
     pending = true;
-    const bounds = themeButton.getBoundingClientRect();
-    root.style.setProperty('--origin', (bounds.x + bounds.width / 2) + 'px ' + (bounds.y + bounds.height / 2) + 'px');
     const transition = document.startViewTransition(async () => {
       change();
       await Promise.race([portrait.decode().catch(() => {}), new Promise(done => setTimeout(done, 350))]);
@@ -47,6 +45,7 @@ function initNav() {
   const nav = $('#navigation');
   const links = $$('a', nav);
   const sections = [...links.map(link => $(link.hash)), $('#contact')];
+  const strokes = $$('#mi .initial');
   function open(value) {
     toggle.setAttribute('aria-expanded', value);
     toggle.setAttribute('aria-label', value ? 'Close navigation' : 'Open navigation');
@@ -75,6 +74,10 @@ function initNav() {
       if (section.getBoundingClientRect().top < ref) index = i;
     });
     if (innerHeight + scrollY >= root.scrollHeight - 3) index = links.length;
+    strokes.forEach((stroke, i) => {
+      stroke.classList.toggle('tracking', index > 0);
+      stroke.classList.toggle('selected', i + 1 === index);
+    });
     links.forEach((link, i) => {
       if (i === index) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -104,6 +107,86 @@ function initClock() {
   $('#year').textContent = new Date().getFullYear();
 }
 
+// Keep the fine ruling attached to the end of the name at different type
+// sizes. Project the word's last stroke into the portrait's SVG coordinates.
+function initPen() {
+  const frame = $('.pen-frame');
+  const name = $('.signature');
+  const leads = $$('.inlines path', frame);
+  const original = leads.map(p => p.getAttribute('d'));
+  const caption = $('.arc-caption');
+  const links = $$('.arc-link', frame);
+  const small = matchMedia('(max-width: 740px)');
+
+  function connect() {
+    const area = frame.getBoundingClientRect();
+    if (!area.width || small.matches) {
+      leads.forEach((p, i) => p.setAttribute('d', original[i]));
+      return;
+    }
+    const word = name.getBoundingClientRect();
+    const em = parseFloat(getComputedStyle(name).fontSize);
+    const factor = 630 / area.width;
+    const x = (word.right - .116 * em - area.left) * factor;
+    const y = (word.top + .577 * em - area.top) * factor;
+    const limit = ($('.dek').getBoundingClientRect().top - area.top) * factor - 12;
+    const offsets = [0, 7, 27, 52, 109];
+    const ends = [[173,279], [165,303], [166,323], [167,344], [144,359]];
+    const heights = [0, 17, 29, 41, 51];
+    leads.forEach((path, i) => {
+      const [ex, ey] = ends[i];
+      const sx = x + offsets[i];
+      const sy = Math.min(y + heights[i], limit);
+      const dist = ex - sx;
+      const lift = [39, 39, 31, 24, 16][i];
+      const c1 = sx + dist * .255;
+      const c2 = sx + dist * .628;
+      const cy = sy - lift;
+      const cy2 = ey - 19;
+      const width = i ? 3 : 4;
+      path.setAttribute('d', 'M' + sx + ' ' + sy + 'C' + c1 + ' ' + cy + ' ' + c2 + ' ' + cy2 + ' ' + ex + ' ' + ey +
+        'C' + c2 + ' ' + (cy2 + width) + ' ' + c1 + ' ' + (cy + width * .68) + ' ' + sx + ' ' + sy + 'Z');
+    });
+  }
+  connect();
+  document.fonts?.ready.then(connect);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(connect);
+    [name, frame, $('.intro')].forEach(el => observer.observe(el));
+  } else addEventListener('resize', connect);
+  small.addEventListener('change', connect);
+
+  for (const link of links) {
+    const target = $('.topbar a[href="#' + link.dataset.page + '"]');
+    function show() {
+      target?.classList.add('pointed');
+      caption.textContent = link.getAttribute('aria-label');
+      caption.classList.add('shown');
+    }
+    function hide() {
+      target?.classList.remove('pointed');
+      caption.classList.remove('shown');
+    }
+    link.addEventListener('pointerenter', show);
+    link.addEventListener('pointerleave', hide);
+    link.addEventListener('focus', show);
+    link.addEventListener('blur', hide);
+    link.addEventListener('click', hide);
+  }
+
+  // Reveal the next downstroke when a chapter first enters the page.
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('written');
+        observer.unobserve(entry.target);
+      }
+    }, {threshold: .35});
+    $$('.heading').forEach(heading => observer.observe(heading));
+  }
+}
+
 // A short oscilloscope trace leads into the interactive filter model.
 function initTrace() {
   const key = $('.lab-key');
@@ -114,9 +197,9 @@ function initTrace() {
       const points = [];
       for (let x = 0; x <= 166; x += 2) {
         const t = x / 166;
-        const envelope = Math.sin(Math.PI * t) ** 3;
-        const phase = (hover ? 6 : 4) * tau * t - ms / 820 + i * .83;
-        const y = 20 + envelope * (10 + 3 * i) * Math.sin(phase);
+        const envelope = Math.sin(Math.PI * t) ** 2;
+        const phase = (hover ? 4 : 1.2) * tau * t - ms / (hover ? 760 : 1750) + i * .31;
+        const y = 20 + (i - 2) * (hover ? 2.8 : 4.6) + envelope * (hover ? 12 : 7) * Math.sin(phase);
         points.push(x + ',' + y.toFixed(2));
       }
       path.setAttribute('d', 'M' + points.join('L'));
@@ -605,4 +688,5 @@ initLab();
 initMotor();
 initMessage();
 root.classList.add('ready');
+initPen();
 initTrace();

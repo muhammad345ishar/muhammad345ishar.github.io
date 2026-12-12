@@ -27,7 +27,13 @@ The development and preview servers use http://127.0.0.1:4173 by default. Run on
 
 Ishar Qalam is the display face for the name, headings and project titles. Its roman alphabet, numerals, punctuation, fi and fl ligatures, and signature are drawn from pen contours in `scripts/qalam.py`. The web font is `assets/fonts/ishar-qalam.woff2`.
 
-To set the signature, type `Ishar` with the original casing in Ishar Qalam and enable discretionary ligatures (OpenType `dlig`). In the browser this is `font-variant-ligatures: discretionary-ligatures`. Elsewhere the same five letters render normally. Version 2 revises M, I and the entry and exit strokes of the name ligature. The header and favicon use an independent pen emblem. Its five strokes animate once on entry when motion is enabled.
+To set the signature, type `Ishar` with the original casing in Ishar Qalam and enable discretionary ligatures (OpenType `dlig`). In the browser this is `font-variant-ligatures: discretionary-ligatures`. Elsewhere the same five letters render normally. Version 3 adds a stylistic set (`ss01`) with hand-drawn M, S, A, J and L capitals and a joined pair of m letters. The name and chapter headings use these alternates. The lettering remains searchable and selectable.
+
+## Five strokes
+
+The design takes its horizontal lines and tapered curves from Ishar’s marker lettering. The portrait has five links in drawing order, leading to Work, Bench, About, Journey and Contact. Each link highlights on hover or keyboard focus. The navigation stays available separately, including on phones. As the page scrolls, the header emblem marks the current section in red. Each chapter adds another downstroke. The horizontal strokes become the waveform that opens the signal lab.
+
+The artwork is inline SVG. The curve joining the name to the portrait follows the actual bounds of the text after the font loads and on resize. On narrow screens the portrait carries its own set of lines. With reduced motion enabled the drawing appears immediately. The emblem is a separate drawing for the website.
 
 Ishar Cut Regular, Medium and Bold remain the companion sans for the small interface and body copy. Both typefaces work offline. Rebuilding them is optional. Run from the project root with Python and the following dependencies.
 
