@@ -1,4 +1,4 @@
-# Muhammad Ishar · Portfolio
+# Muhammad Ishar — Portfolio
 
 An illustrated, single-page portfolio for an electrical engineering student at PIEAS. The site pairs two ink portraits of Islamabad with project notes, three interactive examples and a small serial transmitter.
 
@@ -19,9 +19,22 @@ The development and preview servers use http://127.0.0.1:4173 by default. Run on
 
 - Edit the introduction, work, education and links in `index.html`. Each featured article has a matching demo template, for example `#aether` and `#aether-demo`.
 - Adjust the two colour palettes and breakpoints in `styles.css`. The default is warm paper. Night mode switches to a separate illustration and stores the selection in the visitor’s browser.
-- The illustrations in `assets/ink/` are AI-generated editorial artwork. The two versions of the cover use the original portfolio portrait as their reference. Project illustrations are conceptual. The original CV remains in `assets/Muhammad-Ishar-CV.pdf`. The fonts and their licenses live in `assets/fonts/`.
+- The illustrations in `assets/ink/` are AI-generated editorial artwork. The two versions of the cover use the original portfolio portrait as their reference. Project illustrations are conceptual. The original CV remains in `assets/Muhammad-Ishar-CV.pdf`. The new web fonts live in `assets/fonts/`.
 - `app.js` handles navigation, project sheets, theme, demos and contact. The only stored preference is the colour theme. With scripts off, project notes, contact links, CV, and coursework remain in the page.
 - The separate `sketchbook/` site is independent of this homepage.
+
+## Ishar Cut
+
+The portfolio uses four original, locally served WOFF2 fonts. Regular and Medium cover paragraphs, navigation and labels. Bold and Black are for headings and display lettering. The name alone leans seven degrees to match the MI mark. Digits have a constant advance within each weight. The character set includes printable ASCII, typographic punctuation, arrows, and symbols for electrical units.
+
+`scripts/typeface.py` contains the original outlines, widths and kerning. It takes no font files as input. Rebuilding the typeface is optional. The website runs from the supplied web fonts.
+
+```sh
+python3 -m pip install "fonttools[woff]" skia-pathops
+python3 scripts/typeface.py
+```
+
+The script writes the four web fonts to `assets/fonts/` and installable TrueType copies to `tmp/`.
 
 ## Interactive examples
 

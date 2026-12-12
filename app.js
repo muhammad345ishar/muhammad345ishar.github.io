@@ -304,7 +304,7 @@ function initMessage() {
     });
     $('.uart path').setAttribute('d', path + 'V8H560');
     $('#hex').textContent = (bytes.length > 5 ? '… ' : '') + shown.map(byte => byte.toString(16).toUpperCase().padStart(2, '0')).join(' ');
-    $('#timing').textContent = example ? 'ISHAR · example' : bytes.length + ' B · ' + (1000 * 10 * bytes.length / 9600).toFixed(2) + ' ms';
+    $('#timing').textContent = example ? 'ISHAR / example' : bytes.length + ' B / ' + (1000 * 10 * bytes.length / 9600).toFixed(2) + ' ms';
     msg.setCustomValidity('');
   }
   encode();
@@ -332,7 +332,7 @@ function initMessage() {
       const selection = getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      $('#copied').textContent = 'Email selected · copy manually';
+      $('#copied').textContent = 'Email selected, copy manually';
     }
     restore = setTimeout(() => {
       $('#copied').textContent = '';
