@@ -11,33 +11,92 @@ function initTheme() {
   const themeButton = $('.theme');
   const portrait = $('#portrait');
   const color = $('meta[name="theme-color"]');
-  function apply(night) {
+  const paletteButton = document.createElement('button');
+  paletteButton.type = 'button';
+  paletteButton.className = 'icon-button palette';
+  paletteButton.innerHTML = `<svg viewBox="0 0 36 32" aria-hidden="true">
+    <path fill="#d84224" d="M2 26Q7 11 12 5L18 3Q11 14 7 25L1 29Z"/>
+    <path class="blue-ink" d="M11 28Q13 19 23 3L29 2Q20 14 17 26L9 30Z"/>
+    <path fill="#d99a2c" d="M21 28Q26 14 30 9L35 8Q29 18 27 27L20 30Z"/>
+  </svg>`;
+  themeButton.before(paletteButton);
+
+  // Remap the two inks of the existing prints. The day plate uses a gold
+  // wash over navy. On the night plate, the brighter pigment becomes blue.
+  $('.symbols').insertAdjacentHTML('beforeend', `
+    <filter id="lapis-sun" color-interpolation-filters="sRGB">
+      <feColorMatrix values=".99 -.05 .04 0 .02
+                             .61 .12 .21 0 .06
+                            -.1  .62 .34 0 .14
+                             0   0   0   1 0"/>
+    </filter>
+    <filter id="lapis-moon" color-interpolation-filters="sRGB">
+      <feColorMatrix values=".05 .84 .105 0 -.03
+                             .32 .48 .22  0 -.025
+                            1.06 -.12 .2  0 -.012
+                             0   0   0    1 0"/>
+    </filter>`);
+
+  const chess = $('#aether img');
+  const tickets = $('#oweek img');
+  const originalSky = chess.alt;
+  const originalTickets = tickets.alt;
+  const choice = new URLSearchParams(location.search).get('palette');
+  let saved;
+  try { saved = localStorage.getItem('ishar:palette'); } catch {}
+  const palette = [choice, saved, root.dataset.palette].find(p => p === 'vermilion' || p === 'lapis');
+
+  let previousNight;
+  function apply(night, lapis) {
     root.dataset.theme = night ? 'night' : 'day';
-    const path = 'assets/ink/' + (night ? 'night' : 'ishar');
-    portrait.srcset = path + '-small.webp 680w, ' + path + '.webp 1254w';
-    portrait.src = path + '.webp';
-    color.content = night ? '#151311' : '#f8f4e9';
+    root.dataset.palette = lapis ? 'lapis' : 'vermilion';
+    if (night !== previousNight) {
+      const path = 'assets/ink/' + (night ? 'night' : 'ishar');
+      portrait.srcset = path + '-small.webp 680w, ' + path + '.webp 1254w';
+      portrait.src = path + '.webp';
+      previousNight = night;
+    }
+    color.content = getComputedStyle(root).getPropertyValue('--paper').trim();
+    chess.alt = lapis ? 'An ink illustration of a chess knight against a ' + (night ? 'blue' : 'gold') + ' sky' : originalSky;
+    tickets.alt = lapis ? 'A ticket machine printing tokens on campus' : originalTickets;
     const label = 'Switch to ' + (night ? 'light' : 'dark') + ' theme';
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
+    const ink = lapis ? 'Vermilion' : 'Lapis';
+    paletteButton.setAttribute('aria-label', 'Switch to ' + ink + ' palette');
+    paletteButton.dataset.tip = 'Use ' + ink;
   }
+
   let pending = false;
-  themeButton.addEventListener('click', () => {
+  function switchColor(changePalette) {
     if (pending) return;
-    const night = root.dataset.theme !== 'night';
+    const night = changePalette ? root.dataset.theme === 'night' : root.dataset.theme !== 'night';
+    const lapis = changePalette ? root.dataset.palette !== 'lapis' : root.dataset.palette === 'lapis';
     const change = () => {
-      apply(night);
-      try { localStorage.setItem('ishar:theme', root.dataset.theme); } catch {}
+      apply(night, lapis);
+      try {
+        if (changePalette) localStorage.setItem('ishar:palette', root.dataset.palette);
+        else localStorage.setItem('ishar:theme', root.dataset.theme);
+      } catch {}
+      if (changePalette && choice && location.protocol.startsWith('http')) {
+        const url = new URL(location.href);
+        url.searchParams.set('palette', root.dataset.palette);
+        history.replaceState(history.state, '', url);
+      }
     };
     if (motion.matches || !document.startViewTransition) return change();
     pending = true;
     const transition = document.startViewTransition(async () => {
       change();
-      await Promise.race([portrait.decode().catch(() => {}), new Promise(done => setTimeout(done, 350))]);
+      if (!changePalette) {
+        await Promise.race([portrait.decode().catch(() => {}), new Promise(done => setTimeout(done, 350))]);
+      }
     });
     transition.finished.finally(() => { pending = false; });
-  });
-  apply(root.dataset.theme === 'night');
+  }
+  themeButton.addEventListener('click', () => switchColor(false));
+  paletteButton.addEventListener('click', () => switchColor(true));
+  apply(root.dataset.theme === 'night', palette === 'lapis');
 }
 
 function initNav() {

@@ -18,9 +18,9 @@ The development and preview servers use http://127.0.0.1:4173 by default. Run on
 ## Update the site
 
 - Edit the introduction, work, education and links in `index.html`. Each featured article has a matching demo template, for example `#aether` and `#aether-demo`.
-- Adjust the two colour palettes and breakpoints in `styles.css`. The default is warm paper. Night mode switches to a separate illustration and stores the selection in the visitor’s browser.
+- The brush strokes beside the moon toggle Vermilion and Lapis. Each has a day and a night setting. A first visit uses warm paper and Vermilion. Append `?palette=lapis` or `?palette=vermilion` to preview a specific palette. The Lapis illustration filters in `app.js` map the same artwork to gold and blue washes. Palette colours and breakpoints live in `styles.css`.
 - The illustrations in `assets/ink/` are AI-generated editorial artwork. The two versions of the cover use the original portfolio portrait as their reference. Project illustrations are conceptual. The original CV remains in `assets/Muhammad-Ishar-CV.pdf`. The new web fonts live in `assets/fonts/`.
-- `app.js` handles navigation, project sheets, theme, demos and contact. The only stored preference is the colour theme. With scripts off, project notes, contact links, CV, and coursework remain in the page.
+- `app.js` handles navigation, project sheets, theme, demos and contact. The browser remembers the ink palette and day or night setting separately. With scripts off, project notes, contact links, CV, and coursework remain in the page.
 - The separate `sketchbook/` site is independent of this homepage.
 
 ## Portfolio lettering

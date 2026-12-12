@@ -166,8 +166,8 @@ nav :is([aria-current],a:hover,a:focus-visible,.pointed) .scratch { transform: s
 h1, h2, .intro .eyebrow { font-variation-settings: "opsz" 84 }
 .project .meta span, .sheet-head .meta span, .index { font-variation-settings: "opsz" 48 }
 .readings, .tuning output, .queue, .packet, .motor output { font-variant-numeric: tabular-nums }
-.art { width: 100%; aspect-ratio: 1; justify-self: end; position: relative; isolation: isolate }
-.ink { position: absolute; top: 4.286%; left: -.952%; width: 90.476%; mix-blend-mode: var(--blend); pointer-events: none }
+.art { background: var(--paper); width: 100%; aspect-ratio: 1; justify-self: end; position: relative; isolation: isolate }
+.ink { position: absolute; top: 4.286%; left: 0; width: 90.476%; mix-blend-mode: var(--blend); pointer-events: none }
 .ink img { width: 100%; aspect-ratio: 1; height: auto; object-fit: contain; transition: opacity .25s }
 .pen-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ink); pointer-events: none }
 .pen-frame .arc-link { color: var(--ink); cursor: pointer; pointer-events: auto }
@@ -706,12 +706,112 @@ button:disabled { opacity: .45; pointer-events: none }
   html { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+/* One palette, two paper settings. --red is the accent used by the inline
+   pen drawings in both editions. Only the illustrated plates use a filter. */
+:root[data-palette=lapis] {
+  --paper: #f2f5fa;
+  --ink: #0b2044;
+  --soft: #344b68;
+  --faint: #506480;
+  --rule: #b4c5da;
+  --wash: #e3ebf6;
+  --red: #184cce;
+  --ember: #103eaf;
+  --gilt: #b57314;
+  --plate-filter: url("#lapis-sun");
+  --navy: #091c3b;
+  --sky: #b9cee9;
+  --gold: #ffd078;
+  --chalk: #eff5ff;
+}
+:root[data-palette=lapis][data-theme=night] {
+  --paper: #07132c;
+  --ink: #edf3ff;
+  --soft: #c3d2ee;
+  --faint: #9cb2d8;
+  --rule: #324a70;
+  --wash: #112647;
+  --red: #ffca6d;
+  --ember: #ffda91;
+  --gilt: #84abff;
+  --plate-filter: url("#lapis-moon");
+}
+[data-palette=lapis] :is(.ink, .plate, .bench) img { filter: var(--plate-filter) }
+[data-palette=lapis] ::selection { background: var(--gold); color: var(--navy) }
+[data-palette=lapis] .chapter-mark .ruling { fill: var(--gilt) }
+[data-palette=lapis] :is(.talk, nav a) .scratch { color: var(--gilt) }
+[data-palette=lapis] .contact {
+  background: var(--navy);
+  color: var(--chalk);
+  --red: var(--gold);
+  --rule: #39547c;
+  --gilt: #82aafa;
+}
+[data-palette=lapis] :is(.end p, .tx-heading .meta, .packet, .sender small, footer) { color: var(--sky) }
+[data-palette=lapis] .sender { background: #10284d }
+[data-palette=lapis] :is(.address button,.compose) { border-color: #7791ba }
+[data-palette=lapis] .compose input::placeholder { color: #afc4e1 }
+[data-palette=lapis] #copied { color: var(--gold) }
+[data-palette=lapis] dialog::backdrop { background: #03112dd4 }
+[data-palette=lapis] .scope { background: var(--navy); color: var(--chalk) }
+[data-palette=lapis] .scope-top span:nth-child(2) { color: var(--gold) }
+[data-palette=lapis] #input-trace { stroke: var(--chalk) }
+[data-palette=lapis] #output-trace { stroke: var(--gold) }
+[data-palette=lapis] .study-board { background: #dae5f7; border-color: #142c5733; color: #263c5c }
+[data-palette=lapis] .study-board button.dark { background: #92acd3; color: #0c2144 }
+[data-palette=lapis] .study-board button.last { background: #ffe4ad }
+[data-palette=lapis] .study-board button.last.dark { background: #edbe75 }
+[data-palette=lapis] .study-board button[aria-pressed=true] { background: #ffca60 }
+[data-palette=lapis] .study-board button:has(.white):hover { box-shadow: inset 0 0 0 2px #143a9a }
+[data-palette=lapis] .study-board button:focus-visible { outline-color: #143a9a }
+[data-palette=lapis] .study-board button.target:not(:has(svg)) { background-image: radial-gradient(circle,#0b358d 0 15%,transparent 17%) }
+[data-palette=lapis] .study-board button.target:has(svg) { box-shadow: inset 0 0 0 3px #143a9a }
+[data-palette=lapis] .study-board svg { stroke: #081a3b }
+[data-palette=lapis] .study-board svg.white { fill: #fffef6; --detail: #081a3b }
+[data-palette=lapis] .study-board svg.black { fill: #081a3b; --detail: #f7faff }
+@media (hover:hover) {
+  [data-palette=lapis] .contact :is(a,button):hover { color: var(--gold) }
+  [data-palette=lapis] :is(.demo-actions,.drive-actions) .primary:hover { background: var(--red); color: var(--paper) }
+}
+
+/* Three small brush strokes toggle the ink, independent of the moon. */
+.palette { position: relative; margin-right: -12px; --swatch: #2154d1 }
+[data-theme=night] .palette { --swatch: #80aaff }
+.palette svg { width: 27px; height: 24px; overflow: visible }
+.palette .blue-ink { fill: var(--swatch) }
+.palette::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%); pointer-events: none; visibility: hidden;
+  border-radius: 5px; background: var(--ink); color: var(--paper); padding: 6px 12px;
+  font-size: 14px; white-space: nowrap; font-weight: 500;
+}
+.palette:focus-visible::after { visibility: visible }
+@media (hover:hover) {
+  .palette:hover { background: var(--wash) }
+  .palette:hover::after { visibility: visible }
+}
+@media (min-width:741px) {
+  .topbar:has(.palette) { column-gap: 20px }
+}
+@media (max-width:1000px) {
+  .quick:has(.palette) { gap: 6px }
+  .palette { margin-right: 0 }
+}
+@media (max-width:740px) {
+  .palette svg { width: 24px }
+}
+@media (max-width:365px) {
+  .quick:has(.palette) { gap: 1px }
+  .quick:has(.palette) .talk { gap: 5px }
+}
+
 @media print {
-  :root, :root[data-theme=night] { --ink:#111; --paper:white; --soft:#222; --page:100%; --blend:multiply }
+  :root, :root[data-theme=night], :root[data-palette=lapis][data-theme] { --ink:#111; --paper:white; --soft:#222; --page:100%; --blend:multiply }
   .masthead,body::after,.margin,.actions,.ready .js-only,footer,.open-project { display:none !important }
   .cover,.hero { min-height:auto }
   .chapter,.end { padding-block:24px }
-  .contact { background:white; color:black }
+  .contact, [data-palette=lapis] .contact { background:white; color:black }
+  [data-palette=lapis] :is(.end p, .tx-heading .meta, .packet, .sender small) { color:#222 }
   .features { grid-template-columns: 1fr }
   .project { break-inside: avoid; margin-bottom:20px }
   .plate { float:right; width:26%; margin-left:20px }
