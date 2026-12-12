@@ -147,9 +147,40 @@ h1 > span { display: block; width: fit-content; white-space: nowrap }
 .actions { gap: 15px; margin-top: clamp(26px,2.4vw,40px) }
 /* The arc links and the end of the name share a 630 unit drawing plane. */
 #main { overflow: clip }
-.topbar, .margin { position: relative }
-.nib-rule { position: absolute; inset: auto 0 -7px; width: 100%; height: 14px; color: var(--faint); fill: currentColor; opacity: .5; pointer-events: none }
-.margin > .nib-rule { top: -7px; bottom: auto; transform: rotate(180deg) }
+/* The nib comes down through the middle of the curve, then lifts away.
+   The short rules use a shallower arc so they clear the text in tight rows. */
+:root {
+  --sweep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 32' preserveAspectRatio='none'%3E%3Cpath d='M0 21C126 -9 298 1 507 16S861 37 1000 5C862 40 718 34 507 18S126 -5 0 21Z'/%3E%3C/svg%3E");
+  --bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 14' preserveAspectRatio='none'%3E%3Cpath d='M0 3C172 13 366 17 600 1C376 19 161 14 0 3Z'/%3E%3C/svg%3E");
+}
+.topbar, .margin, .chapter + .chapter, .rows, summary, .toolbox,
+.history .subhead, footer, .ink-sliders, .readings, .lab-key { position: relative }
+.nib-rule {
+  position: absolute; left: 0; top: 100%; transform: translateY(-50%);
+  width: 100%; height: clamp(15px, 1.55vw, 23px); fill: var(--faint);
+  opacity: .55; pointer-events: none;
+}
+.nib-rule path { d: path("M0 12 C101 -8 198 3 311 10 S515 24 600 3 C516 26 426 20 311 11.65 S98 -4 0 12 Z") }
+.margin > .nib-rule { top: 0; transform: translateY(-50%) scaleY(-1) }
+:where(.chapter + .chapter, footer, .list .project, .toolbox, summary, .ink-sliders, .readings, .lab-key)::before,
+:where(.margin, .rows, .toolbox, .history .subhead)::after {
+  content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 13px;
+  transform: translateY(-50%); pointer-events: none;
+  background: var(--rule);
+  -webkit-mask: var(--divider, var(--bow)) center / 100% 100% no-repeat;
+  mask: var(--divider, var(--bow)) center / 100% 100% no-repeat;
+}
+:where(.margin, .rows, .toolbox, .history .subhead)::after { top: 100% }
+.margin::after, .chapter + .chapter::before, footer::before {
+  --divider: var(--sweep);
+  height: clamp(21px, 2.3vw, 34px);
+  background: color-mix(in srgb, var(--rule) 72%, var(--faint));
+}
+.margin::after { top: calc(100% - 9px) }
+#about::before, .toolbox::after, .list .project:nth-child(even)::before, .history > div:nth-child(even) .subhead::after {
+  transform: translateY(-50%) scaleY(-1);
+}
+@media (min-width: 741px) { .lab-key::before { content: none } }
 .scratch, .ink-fill { pointer-events: none; position: absolute; fill: currentColor; overflow: visible; transition: transform .35s var(--out) }
 .scratch { width: 78%; left: 11%; bottom: 0; height: 8px; transform-origin: left }
 nav .scratch { color: var(--red); width: 120%; left: -10%; height: 7px; transform: scaleX(0); bottom: 1px }
@@ -191,7 +222,7 @@ h1, h2, .intro .eyebrow { font-variation-settings: "opsz" 84 }
   @keyframes retrace { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
   @keyframes pull-ink { from { clip-path: inset(0 100% 0 0) fill-box } to { clip-path: inset(0) fill-box } }
 }
-.margin { height: clamp(78px,6.6vw,98px); border-bottom: 1px solid var(--rule) }
+.margin { height: clamp(78px,6.6vw,98px) }
 .social { gap: 13px; margin-left: -8px }
 .social a { width: 40px; height: 44px; display: grid; place-items: center }
 .social .ico { width: 23px; height: 23px }
@@ -207,7 +238,6 @@ h1, h2, .intro .eyebrow { font-variation-settings: "opsz" 84 }
 .local time:not(:empty)::before { content: ''; height: 12px; width: 1px; background: var(--rule) }
 /* Selected work */
 .chapter { padding-block: clamp(72px, 7.5vw, 120px) }
-.chapter + .chapter { border-top: 1px solid var(--rule) }
 h2 { font-size: clamp(52px, 5.65vw, 88px); margin-left: -.025em; line-height: 1 }
 .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(32px,3.2vw,58px) }
 .layout, .instrument [role=group] { gap: 3px; border: 1px solid var(--rule); padding: 4px; border-radius: 36px }
@@ -230,15 +260,13 @@ h2 { font-size: clamp(52px, 5.65vw, 88px); margin-left: -.025em; line-height: 1 
 .enhanced .project:focus-within { outline: 2px solid var(--red); outline-offset: 8px }
 .open-project:focus-visible { outline: none }
 .list .features { grid-template-columns: 1fr; gap: 0 }
-.list .project { display: grid; grid-template-columns: clamp(130px,16vw,220px) 1fr; align-items: center; gap: 3vw; border-top: 1px solid var(--rule); padding-block: 22px }
+.list .project { display: grid; grid-template-columns: clamp(130px,16vw,220px) 1fr; align-items: center; gap: 3vw; padding-block: 22px }
 .list .project-text { padding: 0 42px 0 0 }
 .list .open-project { top: 50%; margin-top: -15px }
 .list .project h3 { margin: 8px 0 }
 .list .project p { max-width: 64ch }
 .subhead { color: var(--faint); font-size: 13px; margin: 62px 0 20px }
 .rows, details, .toolbox { --gutter: clamp(50px,7vw,114px) }
-details { border-top: 1px solid var(--rule) }
-.rows details:last-child { border-bottom: 1px solid var(--rule) }
 summary { display: grid; list-style: none; align-items: center; grid-template-columns: var(--gutter) 1fr auto auto; gap: 0; font-size: clamp(22px,2.2vw,34px); padding-block: 24px; line-height: 1.2; transition: color .2s }
 summary::-webkit-details-marker { display: none }
 summary small { color: var(--faint); margin-right: 3vw; text-align: right }
@@ -260,7 +288,7 @@ details[open] summary .ico { transform: rotate(45deg); color: var(--red) }
   font-optical-sizing: none; font-variation-settings: "opsz" 84;
   color: var(--ember); text-align: center;
 }
-.ink-sliders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 30px; padding-top: 16px; border-top: 1px solid var(--rule) }
+.ink-sliders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 30px; padding-top: 16px }
 .ink-sliders label { display: grid; grid-template-columns: auto auto; align-items: center; font-size: 16px }
 .ink-sliders output { justify-self: end; font-variant-numeric: tabular-nums; color: var(--soft) }
 .ink-sliders input { grid-column: 1/-1; width: 100%; height: 32px; margin: 0; accent-color: var(--ember) }
@@ -269,11 +297,11 @@ details[open] summary .ico { transform: rotate(45deg); color: var(--red) }
 .ink-choices input { width: 17px; height: 17px; margin: 0; accent-color: var(--ember) }
 @media (max-width: 450px) { .ink-sliders { grid-template-columns: 1fr } }
 figcaption { padding: 15px 4px; display: flex; justify-content: space-between; color: var(--faint); font-size: 11px }
-.toolbox { margin-top: 68px; border-block: 1px solid var(--rule); display: grid; grid-template-columns: 25% 1fr; align-items: start; padding-block: 32px }
+.toolbox { margin-top: 68px; display: grid; grid-template-columns: 25% 1fr; align-items: start; padding-block: 32px }
 .toolbox h3 { font-size: 28px }
 .toolbox p { word-spacing: .12em; line-height: 1.8; font-weight: 500 }
 .history { display: grid; grid-template-columns: 1fr 1fr; gap: 10% }
-.history .subhead { margin-top: 42px; padding-bottom: 18px; border-bottom: 1px solid var(--rule) }
+.history .subhead { margin-top: 42px; padding-bottom: 18px }
 .timeline { list-style: none; padding: 0 }
 .timeline li, .roles > div { padding: 12px 0 26px; position: relative }
 .timeline li { padding-left: 30px }
@@ -308,7 +336,7 @@ h4 { font-size: clamp(24px,2vw,32px); margin: 6px 0 8px; line-height: 1.15 }
 .compose:focus-within { border-color: var(--red) }
 .compose button { gap: 8px; font-weight: 650; font-size: 15px; flex-shrink: 0; padding: 6px }
 .sender small { font-size: 13px }
-footer { padding: 28px 0 36px; border-top: 1px solid var(--rule); font-size: 14px; color: #d5d1ca; gap: 20px }
+footer { padding: 28px 0 36px; font-size: 14px; color: #d5d1ca; gap: 20px }
 footer div { gap: 28px }
 footer a { gap: 9px; padding: 8px 0 }
 footer a .ico { transform: rotate(180deg); width: 16px }
@@ -373,7 +401,7 @@ button:disabled { opacity: .45; pointer-events: none }
 #reset { padding: 8px 0 8px 16px; text-decoration: underline; text-underline-offset: 3px }
 .tuning { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-items: center }
 .tuning output { font: 13px var(--type); color: var(--ink) }
-.readings { border-top: 1px solid var(--rule); padding-top: 14px; margin: 18px 0 10px }
+.readings { padding-top: 14px; margin: 18px 0 10px }
 /* Engine studies */
 #project-sheet:has(.study) { width: min(748px,94vw) }
 .study { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(160px,1fr); align-items: center; gap: clamp(18px,3vw,34px) }
@@ -436,8 +464,6 @@ button:disabled { opacity: .45; pointer-events: none }
 .section-title .heading { flex: 1 }
 .bench-notes .chapter-mark { width: min(21%,128px) }
 .bench-notes h2 { font-size: clamp(40px,4.75vw,75px) }
-.chapter + .chapter { border: 0; position: relative }
-.chapter + .chapter::before { position: absolute; top: 0; height: 2px; content: ''; width: 100%; background: var(--rule); border-radius: 100% 0 85% 10%; transform: skewY(-.19deg) }
 .layout { border: 0; padding: 0; gap: 9px }
 .layout button { border-radius: 0; padding-inline: 8px; color: var(--faint); position: relative }
 .layout button[aria-pressed=true] { background: transparent; color: var(--ink) }
@@ -541,7 +567,7 @@ button:disabled { opacity: .45; pointer-events: none }
   .social a:last-child .ico { width: 22px }
   .local { font-size: 10px; letter-spacing: .01em; gap: 5px }
   .local time { padding-left: 2px; gap: 7px }
-  .lab-key { grid-row: 2; grid-column: 1/-1; border-top: 1px solid var(--rule); justify-content: center; margin-top: 4px; gap: 18px }
+  .lab-key { grid-row: 2; grid-column: 1/-1; justify-content: center; margin-top: 4px; gap: 18px }
   .lab-key .trace { width: 124px }
   .chapter { padding-block: 58px }
   h2 { font-size: clamp(37px,9.5vw,56px) }
@@ -682,7 +708,6 @@ button:disabled { opacity: .45; pointer-events: none }
   .arc-link:first-of-type { transform: translateX(18px) scaleX(.88) }
   .arc-caption { font-size: 16px; top: 4%; left: -3% }
   .quick .talk { padding-inline: 5px }
-  .margin > .nib-rule { top: -7px }
   .heading { gap: 4vw }
   .chapter-mark { width: 23% }
   .section-title .chapter-mark { display: none }
