@@ -23,18 +23,21 @@ The development and preview servers use http://127.0.0.1:4173 by default. Run on
 - `app.js` handles navigation, project sheets, theme, demos and contact. The only stored preference is the colour theme. With scripts off, project notes, contact links, CV, and coursework remain in the page.
 - The separate `sketchbook/` site is independent of this homepage.
 
-## Ishar Cut
+## Portfolio lettering
 
-The portfolio uses four original, locally served WOFF2 fonts. Regular and Medium cover paragraphs, navigation and labels. Bold and Black are for headings and display lettering. The name alone leans seven degrees to match the MI mark. Digits have a constant advance within each weight. The character set includes printable ASCII, typographic punctuation, arrows, and symbols for electrical units.
+Ishar Qalam is the display face for the name, headings and project titles. Its roman alphabet, numerals, punctuation, fi and fl ligatures, and signature are drawn from pen contours in `scripts/qalam.py`. The web font is `assets/fonts/ishar-qalam.woff2`.
 
-`scripts/typeface.py` contains the original outlines, widths and kerning. It takes no font files as input. Rebuilding the typeface is optional. The website runs from the supplied web fonts.
+To set the signature, type `Ishar` with the original casing in Ishar Qalam and enable discretionary ligatures (OpenType `dlig`). In the browser this is `font-variant-ligatures: discretionary-ligatures`. Elsewhere the same five letters render normally. The header and favicon pair the capital M with the signature’s initial.
+
+Ishar Cut Regular, Medium and Bold remain the companion sans for the small interface and body copy. Both typefaces work offline. Rebuilding them is optional. Run from the project root with Python and the following dependencies.
 
 ```sh
 python3 -m pip install "fonttools[woff]" skia-pathops
+python3 scripts/qalam.py
 python3 scripts/typeface.py
 ```
 
-The script writes the four web fonts to `assets/fonts/` and installable TrueType copies to `tmp/`.
+The sources build the WOFF2 files in `assets/fonts/` and TrueType copies in `tmp/` without importing other fonts.
 
 ## Interactive examples
 

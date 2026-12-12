@@ -14,7 +14,7 @@
   <script>
     try { if (localStorage.getItem('ishar:theme') === 'night') document.documentElement.dataset.theme = 'night' } catch {}
   </script>
-  <link rel="preload" as="font" href="assets/fonts/ishar-cut-black.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/ishar-qalam.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/ishar-cut-regular.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="styles.css">
@@ -23,9 +23,8 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="mi" viewBox="0 0 72 40">
-      <path d="M0 39 9 5 14 1H22L27 22 43 1H56L46 39H36L41.5 18 25 39H20L15 18 10 39Z" fill="currentColor"/>
-      <path d="M51 39 61 1H72L62 39Z" fill="var(--red)"/>
+    <symbol id="mi" viewBox="0 0 1500 800">
+      <g transform="translate(0 740) scale(1 -1)"><path d="M14 0V20C81 29 99 66 102 178L114 571C116 636 98 659 26 673V693H292C347 526 419 375 480 217L686 693H862V674Q799 663 802 585L819 111Q822 32 880 20V0H587V20Q674 28 671 104L658 537L425 -5H400L155 575L144 169C141 63 153 29 235 20V0H14Z" fill="currentColor"/><path transform="translate(883 0)" d="M-26 478C-12 619 195 748 454 717C521 709 552 697 609 714C560 661 516 645 438 650C389 563 330 341 238 169C204 105 163 63 90 44C198 9 292 43 372 117C355 11 198 -48 71 -8C-18 10 -60 -6 -105 -47C-96 17 -44 67 24 59Q98 63 146 201L273 538Q306 614 393 656C213 660 97 555 113 467C127 387 -35 359 -26 478Z" fill="var(--red)"/></g>
     </symbol>
     <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4.5 13.5l7.5 7.5 7.5-7.5"/></symbol>
@@ -64,7 +63,7 @@
       <div class="hero">
         <div class="intro">
           <div class="eyebrow">Hello, I’m</div>
-          <h1 id="name"><span>Muhammad</span> <span>Ishar<svg class="flourish" aria-hidden="true" viewBox="0 0 300 30" preserveAspectRatio="none"><path fill="currentColor" d="M3 23Q117-7 289 6c11 1 12 6 2 6Q136 6 12 29C4 31-3 26 3 23Z"/><path fill="currentColor" d="M71 28Q140 11 299 17Q179 16 71 30Z"/></svg></span></h1>
+          <h1 id="name"><span>Muhammad</span> <span class="signature">Ishar</span></h1>
           <p class="dek">I study <strong>Electrical Engineering</strong> at <strong>PIEAS</strong>. I build chess engines, automate circuit design and keep campus queues moving.</p>
           <div class="actions">
             <a class="btn primary" href="#work">View my work <svg class="ico"><use href="#down"/></svg></a>

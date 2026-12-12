@@ -1,4 +1,11 @@
 @font-face {
+  font-family: 'Ishar Qalam';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/ishar-qalam.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Ishar Cut';
   font-style: normal;
   font-weight: 400;
@@ -18,11 +25,4 @@
   font-weight: 650;
   font-display: swap;
   src: url('fonts/ishar-cut-bold.woff2') format('woff2');
-}
-@font-face {
-  font-family: 'Ishar Cut';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url('fonts/ishar-cut-black.woff2') format('woff2');
 }

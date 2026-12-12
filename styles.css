@@ -11,6 +11,7 @@
   --blend: multiply;
   --page: min(87.6vw, 1360px);
   --bar: clamp(76px, 6.65vw, 100px);
+  --display: 'Ishar Qalam', Georgia, serif;
   --type: 'Ishar Cut', 'Helvetica Neue', Arial, sans-serif;
   --out: cubic-bezier(.2,.74,.26,1);
   color-scheme: light;
@@ -82,7 +83,7 @@ img { max-width: 100%; height: auto }
 .topbar, .margin { display: grid; align-items: center; grid-template-columns: 1fr auto 1fr }
 .topbar { height: var(--bar); border-bottom: 1px solid var(--rule) }
 .logo { width: fit-content; display: block; padding-block: 8px }
-.logo svg { width: clamp(52px,4vw,65px); height: auto; aspect-ratio: 72/40 }
+.logo svg { width: clamp(54px,4.24vw,69px); height: auto; aspect-ratio: 15/8 }
 nav, .quick, .social, .actions, .local, .lab-key, .eyebrow { display: flex; align-items: center }
 nav { gap: clamp(28px,3.1vw,54px) }
 nav a { padding-block: 10px; position: relative; font-size: 15.5px; font-weight: 500; line-height: 1.35 }
@@ -111,17 +112,29 @@ nav a[aria-current]::after, nav a:hover::after { transform: scaleX(1) }
 }
 .intro { position: relative; z-index: 1; padding-block: 8px 15px }
 .eyebrow { color: var(--ember); font-size: clamp(14px,1.1vw,17px); letter-spacing: .13em; margin-bottom: clamp(20px,1.7vw,28px); font-weight: 650 }
-h1, h2, h3, h4 { line-height: 1.04; font-weight: 650; text-wrap: balance }
+h1, h2, h3:not(.subhead), h4, summary {
+  font-family: var(--display);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.04;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
 h1 {
-  margin-left: -.029em; font-size: calc(var(--page) * .093);
-  font-weight: 800; line-height: .9; letter-spacing: -.012em;
+  margin-left: -.015em;
+  font-size: calc(var(--page) * .092);
+  line-height: .91;
 }
-h1 > span {
-  display: block; position: relative; width: fit-content;
-  transform-origin: left 88%; transform: skewX(-7deg);
+h1 > span { display: block; width: fit-content; white-space: nowrap }
+/* The discretionary ligature is a pen drawing for this word only.
+   The name stays selectable in both its roman and signature forms. */
+.signature {
+  font-size: 1.17em;
+  line-height: .92;
+  font-variant-ligatures: discretionary-ligatures;
+  color: var(--red);
 }
-.flourish { position: absolute; color: var(--red); width: 104%; height: .18em; bottom: -.17em; left: 1.5%; transform: skewX(7deg) rotate(-1deg) }
-.dek { margin-top: clamp(38px,3.2vw,55px); max-width: min(24.4em,93%); color: var(--soft); font-size: clamp(18px,1.44vw,22px); line-height: 1.54; letter-spacing: -.002em }
+.dek { margin-top: clamp(22px,2.05vw,34px); max-width: min(24.4em,93%); color: var(--soft); font-size: clamp(18px,1.44vw,22px); line-height: 1.54; letter-spacing: -.002em }
 .dek strong { font-weight: 650; color: var(--ink) }
 .actions { gap: 15px; margin-top: clamp(26px,2.4vw,40px) }
 .art {
@@ -155,7 +168,7 @@ h1 > span {
 /* Selected work */
 .chapter { padding-block: clamp(72px, 7.5vw, 120px) }
 .chapter + .chapter { border-top: 1px solid var(--rule) }
-h2 { font-size: clamp(52px, 5.65vw, 88px); font-weight: 800; letter-spacing: -.002em; margin-left: -.019em; line-height: 1 }
+h2 { font-size: clamp(52px, 5.65vw, 88px); margin-left: -.025em; line-height: 1 }
 .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(32px,3.2vw,58px) }
 .layout, .instrument [role=group] { gap: 3px; border: 1px solid var(--rule); padding: 4px; border-radius: 36px }
 .layout button, .instrument [data-wave] { display: flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 30px; height: 35px; font-size: 14px; font-weight: 500 }
@@ -167,7 +180,7 @@ h2 { font-size: clamp(52px, 5.65vw, 88px); font-weight: 800; letter-spacing: -.0
 .project .meta, .sheet-head .meta { display: flex; align-items: center; gap: 12px; color: var(--faint) }
 .project .meta span, .sheet-head .meta span, .index { color: var(--ember) }
 .project .meta span::after, .sheet-head .meta span::after { content: '/'; margin-left: 12px; color: var(--faint) }
-.project h3 { font-size: clamp(22px,2.06vw,34px); letter-spacing: -.016em; margin: 14px 0 12px; padding-right: 28px; line-height: 1.13 }
+.project h3 { font-size: clamp(22px,2.28vw,36px); margin: 14px 0 12px; padding-right: 28px; line-height: 1.13 }
 .project p, .rows p, .history p, .sheet p, .toolbox p, .bio p { color: var(--soft) }
 .project p { font-size: clamp(16px,1.17vw,18px); max-width: 42ch; line-height: 1.55 }
 .open-project { position: absolute; right: 0; top: 52px; padding: 4px 0 4px 4px }
@@ -187,7 +200,7 @@ h2 { font-size: clamp(52px, 5.65vw, 88px); font-weight: 800; letter-spacing: -.0
 .rows, details, .toolbox { --gutter: clamp(50px,7vw,114px) }
 details { border-top: 1px solid var(--rule) }
 .rows details:last-child { border-bottom: 1px solid var(--rule) }
-summary { display: grid; list-style: none; align-items: center; grid-template-columns: var(--gutter) 1fr auto auto; gap: 0; font-weight: 650; font-size: clamp(21px,2.1vw,32px); letter-spacing: -.016em; padding-block: 24px; line-height: 1.2; transition: color .2s }
+summary { display: grid; list-style: none; align-items: center; grid-template-columns: var(--gutter) 1fr auto auto; gap: 0; font-size: clamp(22px,2.2vw,34px); padding-block: 24px; line-height: 1.2; transition: color .2s }
 summary::-webkit-details-marker { display: none }
 summary small { color: var(--faint); margin-right: 3vw; text-align: right }
 summary .ico { width: 24px; height: 24px; stroke-width: 1.5; transition: transform .25s }
@@ -204,7 +217,7 @@ details[open] summary .ico { transform: rotate(45deg); color: var(--red) }
 .bench::before { content: ''; position: absolute; height: 30px; top: -15px; left: 35%; width: 30%; background: #d7c59685; transform: rotate(-4deg) }
 figcaption { padding: 15px 4px; display: flex; justify-content: space-between; color: var(--faint); font-size: 11px }
 .toolbox { margin-top: 68px; border-block: 1px solid var(--rule); display: grid; grid-template-columns: 25% 1fr; align-items: start; padding-block: 32px }
-.toolbox h3 { font-size: 26px; letter-spacing: -.016em }
+.toolbox h3 { font-size: 28px }
 .toolbox p { word-spacing: .12em; line-height: 1.8; font-weight: 500 }
 .history { display: grid; grid-template-columns: 1fr 1fr; gap: 10% }
 .history .subhead { margin-top: 42px; padding-bottom: 18px; border-bottom: 1px solid var(--rule) }
@@ -215,7 +228,7 @@ figcaption { padding: 15px 4px; display: flex; justify-content: space-between; c
 .timeline li:first-child::before { background: var(--red) }
 .timeline li:not(:last-child)::after { content: ''; width: 1px; background: var(--rule); position: absolute; left: 6px; top: 37px; bottom: -16px }
 .history .meta { color: var(--ember) }
-h4 { font-size: clamp(23px,2vw,30px); letter-spacing: -.016em; margin: 6px 0 8px; line-height: 1.15 }
+h4 { font-size: clamp(24px,2vw,32px); margin: 6px 0 8px; line-height: 1.15 }
 .courses { margin-top: 12px }
 .courses summary { grid-template-columns: 1fr auto; font-size: 21px }
 .courses p { margin-bottom: 8px }
@@ -261,12 +274,12 @@ dialog[open] { animation: enter .32s var(--out) both }
 .sheet-head { margin-bottom: 22px }
 .sheet-head > .meta .ico { color: var(--red); width: 28px; height: 24px }
 .dismiss { border: 1px solid var(--rule) }
-.sheet h2 { font-size: clamp(35px,4.2vw,52px); letter-spacing: 0; font-weight: 650 }
+.sheet h2 { font-size: clamp(35px,4.2vw,52px) }
 .sheet p { font-size: 16px; line-height: 1.5; margin: 15px 0 }
 .sheet-bottom { justify-content: flex-end; margin-top: 18px }
 .sheet-bottom .ico { transform: rotate(45deg) }
 .demo { background: var(--wash); padding: clamp(16px,2vw,24px); border-radius: 9px; margin-top: 25px }
-.demo h3 { font-size: 23px; font-weight: 650; letter-spacing: -.016em }
+.demo h3 { font-size: 25px }
 .demo-title .meta, .demo-title .ico { color: var(--ember) }
 .demo p { margin-bottom: 9px }
 .count-line output { font-size: clamp(25px,4vw,36px); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.016em }
@@ -311,7 +324,7 @@ button:disabled { opacity: .45; pointer-events: none }
   .hero { padding-block: 25px }
   .art { width: min(100%, max(36vw, 100svh - 210px)); justify-self: center }
   .margin { height: 76px }
-  .dek { margin-top: 35px }
+  .dek { margin-top: 25px }
   .actions { margin-top: 24px }
 }
 @media (max-width: 1000px) {
@@ -319,10 +332,10 @@ button:disabled { opacity: .45; pointer-events: none }
   .hero { grid-template-columns: 52% 48% }
   .art { width: 100% }
   .margin { height: 78px }
-  h1 { font-size: calc(var(--page) * .096) }
+  h1 { font-size: calc(var(--page) * .095) }
   .actions { gap: 10px }
   .actions .btn { font-size: 15px; gap: 10px; height: 49px; padding: 0 18px }
-  .dek { font-size: 17px; margin-top: 32px; max-width: 95% }
+  .dek { font-size: 17px; margin-top: 24px; max-width: 95% }
   .lab-key .trace { width: 90px }
   .local, .lab-key span { font-size: 11px }
   .bio { gap: 6%; grid-template-columns: 44% 1fr }
@@ -344,7 +357,7 @@ button:disabled { opacity: .45; pointer-events: none }
   body { font-size: 16px }
   .topbar { grid-template-columns: auto 1fr }
   .quick { grid-area: 1 / 2; gap: 7px; margin-right: -8px }
-  .logo svg { width: 46px }
+  .logo svg { width: 50px }
   .theme .ico { width: 20px; height: 20px }
   .talk { height: 39px; padding: 0 15px; font-size: 14px; gap: 10px }
   .quick .icon-button { width: 40px }
@@ -359,13 +372,13 @@ button:disabled { opacity: .45; pointer-events: none }
     background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 22px 30px #0000000c;
   }
   .ready nav.expanded { display: flex; flex-direction: column; align-items: flex-start; gap: 2px }
-  .ready nav a { font-size: 23px; font-weight: 650; padding: 10px 0 }
+  .ready nav a { font: 400 29px/1.15 var(--display); padding: 10px 0 }
   .cover { min-height: auto }
   .hero { grid-template-columns: 1fr; padding-block: 0 }
   .intro { padding: clamp(34px,5vh,54px) 0 0 }
   .eyebrow { font-size: 13px; margin-bottom: 15px }
   h1 { font-size: calc(var(--page) * .185); line-height: .93 }
-  .dek { margin-top: 26px; font-size: clamp(16px,4.15vw,18px); line-height: 1.48; max-width: 26em }
+  .dek { margin-top: 20px; font-size: clamp(16px,4.15vw,18px); line-height: 1.48; max-width: 26em }
   .actions { margin-top: 21px }
   .actions .btn { padding-inline: clamp(12px,3.85vw,16px); height: 46px; font-size: clamp(14px,3.6vw,16px); gap: 11px }
   .art { width: min(95%,400px); margin: 32px auto 24px }
@@ -381,14 +394,14 @@ button:disabled { opacity: .45; pointer-events: none }
   .chapter { padding-block: 58px }
   h2 { font-size: clamp(37px,9.5vw,56px) }
   .section-title { gap: 8px; margin-bottom: 26px }
-  .section-title h2 { font-size: clamp(28px, 9.15vw, 56px) }
+  .section-title h2 { font-size: clamp(28px, 9.5vw, 56px) }
   .layout { flex-shrink: 0; padding: 3px; gap: 1px }
   .layout button { justify-content: center; width: 35px; padding: 0 }
   .layout button span { display: none }
   .features { grid-template-columns: 1fr; gap: 40px }
   .project-text { padding-top: 18px }
   .project .meta { font-size: 11px }
-  .project h3 { font-size: 26px; margin: 9px 0 }
+  .project h3 { font-size: clamp(24px,7.18vw,32px); margin: 9px 0 }
   .project .open-project { top: 38px }
   .project .open-project .ico { width: 22px; height: 22px }
   .list .project { grid-template-columns: 22% 1fr; gap: 16px }
