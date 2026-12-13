@@ -745,7 +745,7 @@ function initTypeTester() {
   const actions = document.createElement('div');
   actions.className = 'bio-actions';
   cv.before(actions);
-  actions.innerHTML = `<button id="try-ink" class="source js-only" type="button" aria-haspopup="dialog" aria-controls="type-sheet">Try Ishar Ink <svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></button>`;
+  actions.innerHTML = `<button id="try-ink" class="source js-only" type="button" aria-haspopup="dialog" aria-controls="type-sheet">Try Ishar Ink Studio <svg class="ico" aria-hidden="true"><use href="#up-right"/></svg></button>`;
   actions.append(cv);
   document.body.insertAdjacentHTML('beforeend', `
   <dialog id="type-sheet" aria-labelledby="type-heading">
@@ -754,7 +754,7 @@ function initTypeTester() {
         <div class="meta">Typeface specimen</div>
         <button type="button" class="icon-button dismiss" aria-label="Close type tester"><svg class="ico"><use href="#close"/></svg></button>
       </div>
-      <h2 id="type-heading">Ishar Ink</h2>
+      <h2 id="type-heading">Ishar Ink Studio</h2>
       <p>The letters on this site follow the pressure of my marker. Type your name and move the sliders to see how the strokes change.</p>
       <label class="meta" for="ink-text">Sample text</label>
       <input id="ink-text" type="text" autocomplete="off" maxlength="64" value="Muhammad Ishar" placeholder="Type your name" dir="auto">

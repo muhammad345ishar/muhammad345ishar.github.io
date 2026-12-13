@@ -11,7 +11,7 @@
   --blend: multiply;
   --page: min(87.6vw, 1360px);
   --bar: clamp(76px, 6.65vw, 100px);
-  --display: 'Ishar Ink', Georgia, serif;
+  --display: 'Ishar Ink Studio', Georgia, serif;
   --type: var(--display);
   --out: cubic-bezier(.2,.74,.26,1);
   color-scheme: light;

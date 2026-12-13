@@ -25,7 +25,7 @@ The development and preview servers use http://127.0.0.1:4173 by default. Run on
 
 ## Portfolio lettering
 
-Ishar Ink is an original Latin variable font built for this portfolio. Text sizes keep the connections broad and the letters open. At display sizes the strokes gain contrast, and the curved exits echo the marker strokes in the illustrations. The site loads a single local WOFF2 file.
+Ishar Ink Studio is the redesigned Latin variable font for this portfolio. Text sizes keep the connections broad and the letters open. At display sizes the strokes gain contrast, and the curved exits echo the marker strokes in the illustrations. Both `index.html` and `assets/fonts.css` point to the same local web font, `assets/fonts/ishar-ink-studio.woff2`.
 
 The weight axis (`wght`, 400–700) controls pressure. Optical size (`opsz`, 14–84) controls the contrast and spacing. The About section includes a live specimen. Standard ligatures join fi and fl. The clock and lab readings use tabular digits (`tnum`).
 
@@ -37,9 +37,11 @@ The design takes its horizontal lines and tapered curves from Ishar’s marker l
 
 The artwork is inline SVG. The curve joining the name to the portrait follows the actual bounds of the text after the font loads and on resize. On narrow screens the portrait carries its own set of lines. With reduced motion enabled the drawing appears immediately. The emblem is a separate drawing for the website.
 
-### Rebuilding the typeface
+### Updating the typeface
 
-The compiled font is checked in. To regenerate the four masters and build the family, run these commands from the project root.
+The Studio web font is checked in. For a new Studio export, update the WOFF2 file and keep the preload in sync with the font URL in the stylesheet.
+
+The original Ishar Ink generator predates the Studio letterforms. To rebuild that earlier family, run these commands from the project root.
 
 ```sh
 python3 -m pip install "fonttools[woff]" skia-pathops
