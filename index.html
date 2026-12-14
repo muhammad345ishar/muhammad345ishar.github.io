@@ -16,14 +16,31 @@
   </script>
   <link rel="preload" as="font" href="assets/fonts/ishar-ink-studio.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css?v=ink-studio">
-  <link rel="stylesheet" href="styles.css?v=curved-header">
+  <link rel="stylesheet" href="styles.css?v=animated-signal">
   <script defer src="assets/aether.js"></script>
-  <script defer src="app.js?v=ink-studio"></script>
+  <script defer src="app.js?v=ink-studio-2"></script>
   <script defer src="assets/ink/scene.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Pen movement over the actual I_s_h_a_r ligature in scripts/qalam.py.
+         Its 2835 unit advance, 120 unit inset and upright y axis map into
+         the signature's .92em line box. The font supplies the ink edges. -->
+    <mask id="signature-pen" maskContentUnits="objectBoundingBox">
+      <g transform="matrix(.000352734 0 0 -.001086957 .042328 .868)" stroke="white" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path pathLength="1" stroke-width="168" style="--start:0ms;--time:125ms" d="M36 442C-8 617 204 705 379 693Q574 668 635 739"/>
+        <path pathLength="1" stroke-width="187" style="--start:100ms;--time:140ms" d="M409 665C270 619 299 166 82 42L-95 -41"/>
+        <path pathLength="1" stroke-width="82" style="--start:222ms;--time:105ms" d="M-80 -12Q-18 57 84 18C283 -19 404 41 590 397"/>
+        <path pathLength="1" stroke-width="154" style="--start:305ms;--time:121ms" d="M746 476C522 473 778 68 573 25Q468 -2 427 69"/>
+        <path pathLength="1" stroke-width="85" style="--start:405ms;--time:80ms" d="M517 21Q722 -3 851 164L1012 372"/>
+        <path pathLength="1" stroke-width="172" style="--start:472ms;--time:151ms" d="M1010 383C1092 460 1274 756 1152 736C1078 713 970 429 825 7"/>
+        <path pathLength="1" stroke-width="182" style="--start:606ms;--time:119ms" d="M863 68C1019 481 1384 661 1145 209C1020 -22 1183 -11 1307 131"/>
+        <path pathLength="1" stroke-width="175" style="--start:710ms;--time:116ms" d="M1661 366C1611 623 1267 64 1402 34Q1504 9 1659 311"/>
+        <path pathLength="1" stroke-width="178" style="--start:804ms;--time:94ms" d="M1797 482C1730 337 1592 96 1649 38C1707 -25 1915 141 1978 352"/>
+        <path pathLength="1" stroke-width="164" style="--start:884ms;--time:144ms" d="M2029 475Q1922 328 2262 450C2110 249 1960 16 2152 16Q2275 -15 2711 287"/>
+      </g>
+    </mask>
     <clipPath id="ink-edge" clipPathUnits="objectBoundingBox">
       <path d="M0 .39Q.17 -.05 .47 .42T1 .02V1H0Z"/>
     </clipPath>
@@ -211,7 +228,7 @@
           <a href="https://www.linkedin.com/in/muhammad-ishar-5649323a4/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ico"><use href="#linkedin"/></svg></a>
           <a href="mailto:m_ishar@icloud.com" aria-label="Email Muhammad"><svg class="ico"><use href="#mail"/></svg></a>
         </div>
-        <button class="lab-key js-only" type="button" data-lab aria-haspopup="dialog" aria-label="Open interactive signal lab">
+        <button class="lab-key js-only" type="button" data-lab aria-haspopup="dialog" aria-label="Open Signal Lab to draw and filter a wave" title="Draw a wave and try an RC filter">
           <svg class="trace" viewBox="0 0 166 40" aria-hidden="true"><path/><path/><path/><path/><path/></svg>
           <span>Signal lab <svg class="ico"><use href="#up-right"/></svg></span>
         </button>
@@ -527,7 +544,7 @@
   <template id="spice-demo">
     <div class="demo">
       <div class="demo-title"><h3>Try an RC filter</h3><svg class="ico"><use href="#wave"/></svg></div>
-      <p>Swap the resistor and capacitor. Watch the same square wave turn into a series of sharp pulses.</p>
+      <p>Swap the resistor and capacitor to turn a square wave into sharp pulses. Or draw your own input and see what comes out.</p>
       <button class="source" data-lab type="button" aria-haspopup="dialog">Open signal lab <svg class="ico"><use href="#up-right"/></svg></button>
     </div>
   </template>
@@ -573,16 +590,33 @@
       </svg>
       <div class="scope">
         <div class="scope-top"><span>Input</span><span>Output</span><span id="scale"></span></div>
-        <svg viewBox="0 0 600 220" role="img" aria-label="Input and output voltage over three cycles" preserveAspectRatio="none"><path id="input-trace"/><path id="output-trace"/></svg>
+        <svg id="scope-plot" viewBox="0 0 600 220" role="img" aria-label="Input and output voltage over three cycles" preserveAspectRatio="none">
+          <path id="input-trace"/><path id="output-trace"/>
+          <path id="pen-point" aria-hidden="true"/>
+        </svg>
+        <div class="readings">
+          <div>Cutoff <strong id="cutoff"></strong></div>
+          <div>Output (peak to peak) <strong id="vpp"></strong></div>
+        </div>
       </div>
-      <div class="instrument"><div role="group" aria-label="Waveform"><button data-wave="sine" aria-pressed="false">Sine</button><button data-wave="square" aria-pressed="true">Square</button></div><button id="reset" type="button">Reset</button></div>
+      <div class="instrument">
+        <div role="group" aria-label="Waveform">
+          <button type="button" data-wave="sine" aria-pressed="false">Sine</button>
+          <button type="button" data-wave="square" aria-pressed="true">Square</button>
+          <button type="button" data-wave="draw" aria-pressed="false" aria-controls="scope-plot">Draw</button>
+        </div>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <div id="pen-notes" hidden>
+        <small id="pen-guide">Draw one cycle. Your wave will appear on the cover.<span> Use ← → to move and ↑ ↓ to change the voltage.</span></small>
+        <button id="undo-stroke" type="button" disabled>Undo</button>
+      </div>
       <div class="tuning">
         <label for="hz">Frequency<output id="freq" for="hz"></output></label><input id="hz" type="range" min="1" max="5" step=".01" value="3">
         <label for="ohms">Resistance<output id="res" for="ohms"></output></label><input id="ohms" type="range" min="2" max="5" step=".01" value="3">
         <label for="farads">Capacitance<output id="cap" for="farads"></output></label><input id="farads" type="range" min="-9" max="-5" step=".01" value="-7">
       </div>
-      <div class="readings"><div>Cutoff frequency<strong id="cutoff"></strong></div><div>Output (peak to peak)<strong id="vpp"></strong></div></div>
-      <small>Ideal circuit model / ±1 V input / Steady state</small>
+      <small>Ideal circuit model / <span id="voltage-limit">±1 V input</span> / Steady state</small>
     </div>
   </dialog>
 </body>

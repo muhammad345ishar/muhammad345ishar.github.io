@@ -74,7 +74,15 @@ img { max-width: 100%; height: auto }
 .primary { background: var(--ink); color: var(--paper) }
 .outline { border-color: color-mix(in srgb, var(--ink) 65%, var(--paper)) }
 .icon-button { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0 }
-.source { font-size: 16px; line-height: 1.6; gap: 9px; padding-block: 4px; border-bottom: 1px solid }
+.source { position: relative; font-size: 16px; line-height: 1.6; gap: 9px; padding-block: 7px }
+.source::after, #work:not(.list) .open-project span::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 10px;
+  pointer-events: none; background: currentColor;
+  -webkit-mask: var(--bow) center / 100% 100% no-repeat;
+  mask: var(--bow) center / 100% 100% no-repeat;
+  transform-origin: left; transition: transform .35s var(--out);
+}
+.source:is(:hover,:focus-visible)::after { transform: scaleX(1.05) skewY(-2deg) }
 .source .ico { width: 1em; height: 1em }
 .btn:active, button:active { transform: scale(.97) }
 .masthead {
@@ -163,7 +171,7 @@ h1 > span { display: block; width: fit-content; white-space: nowrap }
   --bow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 14' preserveAspectRatio='none'%3E%3Cpath d='M0 3C172 13 366 17 600 1C376 19 161 14 0 3Z'/%3E%3C/svg%3E");
 }
 .topbar, .margin, .chapter + .chapter, .rows, summary, .toolbox,
-.history .subhead, footer, .ink-sliders, .readings, .lab-key { position: relative }
+.history .subhead, footer, .ink-sliders, .lab-key { position: relative }
 .nib-rule {
   position: absolute; left: 0; top: 100%; transform: translateY(-50%);
   width: 100%; height: clamp(15px, 1.55vw, 23px); fill: var(--faint);
@@ -171,7 +179,7 @@ h1 > span { display: block; width: fit-content; white-space: nowrap }
 }
 .nib-rule path { d: path("M0 12 C101 -8 198 3 311 10 S515 24 600 3 C516 26 426 20 311 11.65 S98 -4 0 12 Z") }
 .margin > .nib-rule { top: 0; transform: translateY(-50%) scaleY(-1) }
-:where(.chapter + .chapter, footer, .list .project, .toolbox, summary, .ink-sliders, .readings, .lab-key)::before,
+:where(.chapter + .chapter, footer, .list .project, .toolbox, summary, .ink-sliders, .lab-key)::before,
 :where(.margin, .rows, .toolbox, .history .subhead)::after {
   content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 13px;
   transform: translateY(-50%); pointer-events: none;
@@ -277,6 +285,8 @@ h1, h2, .intro .eyebrow { font-variation-settings: "opsz" 84 }
 .arc-link:focus-visible { outline: none }
 .arc-link:is(:focus-visible,:hover) .arc { fill: var(--red) }
 .arc-link:last-child:is(:focus-visible,:hover) .arc { fill: var(--ink) }
+.pen-frame:has(.pointed) .arc-link .arc { fill: var(--ink) }
+.pen-frame:has(.pointed) .arc-link.pointed .arc { fill: var(--red) }
 .arc-caption {
   position: absolute; top: 5.5%; left: 0; opacity: 0; transform: translateY(5px); pointer-events: none;
   font: 400 clamp(20px,1.8vw,28px)/1.2 var(--display); transition: opacity .18s, transform .24s var(--out);
@@ -284,9 +294,18 @@ h1, h2, .intro .eyebrow { font-variation-settings: "opsz" 84 }
 .arc-caption.shown { opacity: 1; transform: none }
 .arc-caption::after { content: ''; display: block; height: 2px; background: var(--red); transform: skewY(-3deg); margin-top: 3px; border-radius: 90% 0 }
 @media (prefers-reduced-motion:no-preference) {
-  .pen-frame mask path { animation: pen-stroke .67s calc(.25s + var(--i) * .12s) cubic-bezier(.33,.18,.44,1) backwards; stroke-dasharray: 1 1 }
-  .pen-frame .inlines, .pen-frame .outlines { animation: pull-ink .75s .12s var(--out) backwards }
-  .pen-frame .outlines { animation-delay: .59s }
+  /* Only mask during the pen pass. The final name is ordinary selectable text. */
+  @keyframes sign { from, to { mask-image: url("#signature-pen") } }
+  @keyframes write-ink {
+    from { opacity: 0; stroke-dashoffset: 1 }
+    1% { opacity: 1 }
+    to { stroke-dashoffset: 0 }
+  }
+  .signature { animation: sign 1.04s }
+  #signature-pen path { animation: write-ink var(--time) var(--start) linear backwards; stroke-dasharray: 1 1 }
+  .pen-frame mask path { animation: pen-stroke .66s calc(.59s + var(--i) * .11s) cubic-bezier(.33,.18,.44,1) backwards; stroke-dasharray: 1 1 }
+  .pen-frame .inlines, .pen-frame .outlines { animation: pull-ink .58s 1s var(--out) backwards }
+  .pen-frame .outlines { animation-delay: 1.28s }
   .logo:hover #mi mask path { animation-name: retrace }
   @keyframes retrace { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
   @keyframes pull-ink { from { clip-path: inset(0 100% 0 0) fill-box } to { clip-path: inset(0) fill-box } }
@@ -309,9 +328,10 @@ h1, h2, .intro .eyebrow { font-variation-settings: "opsz" 84 }
 .chapter { padding-block: clamp(72px, 7.5vw, 120px) }
 h2 { font-size: clamp(52px, 5.65vw, 88px); margin-left: -.025em; line-height: 1 }
 .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(32px,3.2vw,58px) }
-.layout, .instrument [role=group] { gap: 3px; border: 1px solid var(--rule); padding: 4px; border-radius: 36px }
-.layout button, .instrument [data-wave], .instrument [data-filter] { display: flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 30px; height: 35px; font-size: 14px; font-weight: 500 }
-.layout button[aria-pressed=true], .instrument button[aria-pressed=true] { background: var(--ink); color: var(--paper) }
+.layout, .instrument [role=group] { gap: 9px }
+.layout button, .instrument [data-wave], .instrument [data-filter] { display: flex; align-items: center; gap: 7px; padding-inline: 8px; height: 44px; font-size: 14px; font-weight: 500; color: var(--faint); position: relative }
+.layout button { height: 35px }
+.layout button[aria-pressed=true], .instrument button[aria-pressed=true] { color: var(--ink) }
 .features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2vw }
 .project { position: relative; min-width: 0 }
 .project-text { position: relative; padding-top: 23px }
@@ -419,6 +439,9 @@ footer a .ico { transform: rotate(180deg); width: 16px }
   font-size: 15px; color: var(--ember); font-weight: 650;
 }
 #work:not(.list) .open-project .ico { width: 17px; height: 17px }
+#work:not(.list) .open-project span { position: relative }
+#work:not(.list) .open-project span::after { transform: scaleX(0); bottom: -5px }
+#work:not(.list) .project:is(:hover,:focus-within) .open-project span::after { transform: scaleX(1) }
 .list .open-project span { display: none }
 
 /* Project sheets and signal lab */
@@ -446,11 +469,33 @@ dialog[open] { animation: enter .32s var(--out) both }
 .demo p { margin-bottom: 9px }
 .count-line output { font-size: clamp(25px,4vw,36px); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.016em }
 .count-line label { font: 14px var(--type) }
-.sheet small, .tuning, .readings { font-size: 13px; color: var(--soft) }
+.sheet small, .tuning { font-size: 13px; color: var(--soft) }
 input[type=range] { display: block; margin: 0; width: 100%; accent-color: var(--ember); height: 32px }
+/* Same tapered mark as the education timeline. Keep the actual range
+   inputs for keyboard, touch and high contrast settings. */
+@media (forced-colors: none) {
+  .sheet input[type=range] {
+    appearance: none; -webkit-appearance: none; background: transparent;
+    --track: linear-gradient(to right, var(--ember) var(--level), var(--rule) var(--level));
+  }
+  .sheet input[type=range]::-webkit-slider-runnable-track {
+    height: 3px; border-radius: 30% 70% 32% 65%; background: var(--track);
+  }
+  .sheet input[type=range]::-moz-range-track {
+    height: 3px; border-radius: 30% 70% 32% 65%; background: var(--track);
+  }
+  .sheet input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; margin-top: -6px; width: 19px; height: 15px;
+    background: var(--ember); border-radius: 0 100%; transform: rotate(-56deg);
+  }
+  .sheet input[type=range]::-moz-range-thumb {
+    width: 19px; height: 15px; border: 0; background: var(--ember);
+    border-radius: 0 100%; transform: rotate(-56deg);
+  }
+}
 .queue { gap: 14px; align-items: flex-start; margin-block: 18px }
 .queue div { flex: 1 }
-.queue strong, .readings strong { display: block; color: var(--ink); font: 400 18px var(--type); margin-top: 5px }
+.queue strong { display: block; color: var(--ink); font: 400 18px var(--type); margin-top: 5px }
 .queue div:first-child strong { color: var(--ember) }
 .demo-actions { justify-content: flex-start; gap: 10px; flex-wrap: wrap }
 .demo-actions .btn { height: 42px; padding-inline: 16px; font-size: 14px }
@@ -463,14 +508,54 @@ button:disabled { opacity: .45; pointer-events: none }
 .scope path { stroke-width: 2; vector-effect: non-scaling-stroke }
 #input-trace { stroke: #fff6e5; stroke-width: 1.45 }
 #output-trace { stroke: #ff603a }
-.instrument { margin: 16px 0; font-size: 14px }
-.instrument [data-wave], .instrument [data-filter] { height: 30px }
-.filter-kind.instrument { justify-content: flex-start; margin: 14px 0 4px }
+#lab .sheet { padding-block: 12px 24px }
+#lab .sheet-head { margin-bottom: 6px }
+#lab .scope svg { height: clamp(130px,22dvh,220px) }
+.instrument { margin: 8px 0 12px; font-size: 14px }
+.filter-kind.instrument { justify-content: flex-start; margin-bottom: 4px }
 .circuit { width: min(100%, 412px); margin: 0 auto 15px; font: 500 16px var(--type) }
-#reset { padding: 8px 0 8px 16px; text-decoration: underline; text-underline-offset: 3px }
+#reset, #undo-stroke { min-height: 44px; padding-left: 10px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ember) }
+#pen-notes:not([hidden]) { display: flex; align-items: center; justify-content: space-between; margin: -8px 0 8px; gap: 12px }
+#pen-guide { text-wrap: pretty }
+#pen-guide span, #pen-point { display: none }
+#lab:has(#scope-plot:focus-visible) #pen-guide span { display: inline }
+#scope-plot[role=slider] { cursor: crosshair; touch-action: pinch-zoom; user-select: none }
+#scope-plot[role=slider]:focus:not(:focus-visible) { outline: none }
+#scope-plot[role=slider]:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+#scope-plot[role=slider]:is(:focus-visible,:active) #pen-point {
+  display: block; stroke: currentColor; stroke-width: 9; stroke-linecap: round; pointer-events: none;
+}
+@media (min-width: 650px) {
+  #lab { width: min(704px,94vw) }
+  .filter-kind.instrument { float: left; margin: 28px 0 0 }
+  .circuit { width: 63%; margin: 6px 0 10px auto }
+  .scope { clear: both }
+}
 .tuning { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-items: center }
 .tuning output { font: 13px var(--type); color: var(--ink) }
-.readings { padding-top: 14px; margin: 18px 0 10px }
+.readings { font-size: 13px; line-height: 1.3; margin-top: 11px; gap: 12px }
+.readings strong { margin-left: 3px; font-size: 1.18em; font-weight: 650; white-space: nowrap }
+.readings div:last-child { color: var(--gold, #ff805f); text-align: right }
+@media (min-width: 650px) {
+  #lab .tuning { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px 26px; padding: 5px 0 8px }
+  #lab .tuning label { grid-row: 1 }
+  #lab .tuning input { grid-row: 2 }
+}
+@media (max-width: 649px) {
+  #lab .sheet { padding-inline: clamp(14px,4.6vw,20px) }
+  #lab-title { font-size: clamp(25px,8vw,40px) }
+  #lab .scope { padding: 12px 10px }
+  #lab .scope svg { height: clamp(116px,18dvh,190px) }
+  #lab .tuning { grid-template-columns: 1fr 1fr; gap: 3px 14px; margin-bottom: 9px }
+  #lab .tuning label { gap: 6px }
+  #lab .tuning output { white-space: nowrap }
+  #lab .tuning input { height: 38px; margin: 0 }
+}
+@media (max-height: 840px) and (min-width: 650px) {
+  #lab .scope svg { height: clamp(130px,19dvh,160px) }
+  #lab .sheet { padding-block: 8px 14px }
+  #lab .circuit { width: 55% }
+}
 /* Engine studies */
 #project-sheet:has(.study) { width: min(748px,94vw) }
 .study { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(160px,1fr); align-items: center; gap: clamp(18px,3vw,34px) }
@@ -533,11 +618,10 @@ button:disabled { opacity: .45; pointer-events: none }
 .section-title .heading { flex: 1 }
 .bench-notes .chapter-mark { width: min(21%,128px) }
 .bench-notes h2 { font-size: clamp(40px,4.75vw,75px) }
-.layout { border: 0; padding: 0; gap: 9px }
-.layout button { border-radius: 0; padding-inline: 8px; color: var(--faint); position: relative }
-.layout button[aria-pressed=true] { background: transparent; color: var(--ink) }
-.layout button::after { content: ''; position: absolute; bottom: -3px; left: 1%; width: 100%; height: 3px; background: var(--red); transform: scaleX(0) skewY(-.8deg); border-radius: 100% 0; transition: transform .28s var(--out) }
-.layout button[aria-pressed=true]::after { transform: scaleX(1) skewY(-1.4deg) }
+:is(.layout,.instrument) button[aria-pressed]::after { content: ''; position: absolute; bottom: 3px; left: 1%; width: 100%; height: 3px; background: var(--red); transform: scaleX(0) skewY(-.8deg); border-radius: 100% 0; transition: transform .28s var(--out) }
+.layout button[aria-pressed]::after { bottom: -3px }
+:is(.layout,.instrument) button[aria-pressed=true]::after { transform: scaleX(1) skewY(-1.4deg) }
+.instrument button:is(:hover,:focus-visible) { color: var(--ember) }
 .plate { aspect-ratio: 764 / 508; width: 100%; position: relative }
 .plate img { width: 100%; height: 100%; object-fit: cover; clip-path: url(#folio-window) }
 .plate-cut { position: absolute; height: 100%; width: 100%; inset: 0; overflow: visible; pointer-events: none; fill: var(--ink); transition: transform .48s var(--out), fill .35s }
@@ -686,10 +770,10 @@ button:disabled { opacity: .45; pointer-events: none }
   .sheet-head { margin-bottom: 15px }
   .tuning { grid-template-columns: 1fr; gap: 2px }
   .tuning input { height: 30px; margin-bottom: 4px }
-  .instrument { margin: 10px 0 }
-  .readings { margin-top: 10px }
-  .readings div { font-size: 11px }
-  .readings strong { font-size: 16px }
+  .instrument { margin: 5px 0 9px }
+  .instrument [role=group] { gap: 3px }
+  .instrument [data-wave] { padding-inline: 7px }
+  .readings { font-size: 11px; gap: 6px }
   .demo-actions .btn { padding-inline: 12px; gap: 6px }
   .scope-top { font-size: 10px; gap: 8px }
 }
@@ -698,7 +782,8 @@ button:disabled { opacity: .45; pointer-events: none }
   .actions .btn { padding-inline: 10px; gap: 7px; font-size: 13px }
   .social a { width: 34px }
   .local { font-size: 9px }
-  .readings { gap: 10px }
+  .readings strong { display: block; margin: 3px 0 0 }
+  .instrument [data-wave] { padding-inline: 4px }
   .layout button { width: 32px; height: 32px }
   .tx-heading label { font-size: 18px }
   .tx-heading .meta { font-size: 9px }
