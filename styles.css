@@ -197,7 +197,10 @@ nav :is([aria-current],a:hover,a:focus-visible,.pointed) .scratch { transform: s
 h1, h2, .intro .eyebrow { font-variation-settings: "opsz" 84 }
 .project .meta span, .sheet-head .meta span, .index { font-variation-settings: "opsz" 48 }
 .readings, .tuning output, .queue, .packet, .motor output { font-variant-numeric: tabular-nums }
-.art { background: var(--paper); width: 100%; aspect-ratio: 1; justify-self: end; position: relative; isolation: isolate }
+.art { width: 100%; aspect-ratio: 1; justify-self: end; position: relative; isolation: isolate }
+/* The canvases can travel left of the frame. Keep paper underneath them
+   inside the isolated blend group, including the full cloud drift. */
+.art::before { content: ""; position: absolute; inset: 0 0 0 -6%; background: var(--paper); pointer-events: none; z-index: -1 }
 .ink { position: absolute; top: 4.286%; left: 0; width: 90.476%; mix-blend-mode: var(--blend); pointer-events: none }
 .ink img { width: 100%; aspect-ratio: 1; height: auto; object-fit: contain; transition: opacity .25s }
 /* Keep the original print in the layout, including its accessible description.
