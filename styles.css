@@ -78,10 +78,19 @@ img { max-width: 100%; height: auto }
 .source .ico { width: 1em; height: 1em }
 .btn:active, button:active { transform: scale(.97) }
 .masthead {
+  --edge-height: clamp(15px, 1.55vw, 23px);
   position: sticky; top: 0; z-index: 8; color: var(--ink);
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  background: linear-gradient(var(--paper), var(--paper)) top / 100% calc(100% - var(--edge-height) / 2 + 1px) no-repeat;
 }
+/* The paper and the stroke share a curved bottom edge. The two ends
+   meet the solid side margins halfway down the SVG. Overlap by one
+   pixel so fractional viewport widths cannot leave a visible seam. */
+.header-edge {
+  position: absolute; top: 100%; left: 0; transform: translateY(-50%); pointer-events: none;
+  display: flex; width: 100%; height: var(--edge-height);
+}
+.header-edge svg { width: var(--page); height: 100%; margin-inline: -1px }
+.header-edge::before, .header-edge::after { content: ""; flex: 1; height: 50%; background: var(--paper) }
 .topbar, .margin { display: grid; align-items: center; grid-template-columns: 1fr auto 1fr }
 .topbar { height: var(--bar) }
 .logo { width: fit-content; display: block; padding-block: 8px }
