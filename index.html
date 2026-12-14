@@ -16,9 +16,10 @@
   </script>
   <link rel="preload" as="font" href="assets/fonts/ishar-ink-studio.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts.css?v=ink-studio">
-  <link rel="stylesheet" href="styles.css?v=ink-studio">
+  <link rel="stylesheet" href="styles.css?v=ink-scene">
   <script defer src="assets/aether.js"></script>
   <script defer src="app.js?v=ink-studio"></script>
+  <script defer src="assets/ink/scene.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -170,7 +171,32 @@
           <span class="arc-caption" aria-hidden="true"></span>
           <div class="ink">
             <img id="portrait" src="assets/ink/ishar.webp" srcset="assets/ink/ishar-small.webp 680w, assets/ink/ishar.webp 1254w" sizes="(max-width: 740px) 86vw, (min-width: 1500px) 670px, 46vw" width="1254" height="1254" fetchpriority="high" alt="An ink portrait of Muhammad Ishar in his glasses and shawl, with Faisal Mosque and the Margalla Hills behind him.">
+            <div class="ink-scene" aria-hidden="true" hidden>
+              <svg class="stars" viewBox="0 0 1254 1254">
+                <path d="M121 219h6m-3-3v6M222 186h6m-3-3v6M333 83h5m-2.5-2.5v5M869 72h7m-3.5-3.5v7M972 114h7m-3.5-3.5v7M1090 348h6m-3-3v6M58 375h5m-2.5-2.5v5"/>
+                <path d="M212 79h1M153 188h1M145 319h1M194 281h1M115 412h2M288 103h2M377 56h1M1104 182h2M1054 259h1M1025 294h1M1042 140h1M1128 231h2M1154 332h2M1097 417h2"/>
+              </svg>
+              <div class="sky-window"><canvas class="scene-sun"></canvas></div>
+              <canvas class="scene-clouds"></canvas>
+              <svg class="flock" viewBox="0 0 1254 1254">
+                <defs>
+                  <g id="swift">
+                    <path class="wing" d="M1 0Q-8-10-20-6Q-10-6-3 3L2 2Z"/>
+                    <path class="wing" d="M-2 1Q5-10 18-12Q8-7 3 2L-1 3Z"/>
+                    <path d="M-5 2Q-4-1 1 0L8 4L2 3Q-3 5-5 2Z"/>
+                  </g>
+                </defs>
+                <g class="flight">
+                  <use href="#swift" x="0" y="0"/>
+                  <use href="#swift" transform="translate(44 -34) scale(.83) rotate(-8)" style="--beat: 1.31s"/>
+                  <use href="#swift" transform="translate(90 -66) scale(1.05) rotate(-13)" style="--beat: 1.12s"/>
+                </g>
+              </svg>
+              <canvas class="scene-landscape"></canvas>
+              <canvas class="scene-portrait"></canvas>
+            </div>
           </div>
+          <button type="button" class="replay-sky" aria-label="Replay the sky animation" title="Replay the sky animation" hidden></button>
         </figure>
       </div>
       <div class="margin">

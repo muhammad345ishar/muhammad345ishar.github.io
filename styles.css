@@ -200,6 +200,63 @@ h1, h2, .intro .eyebrow { font-variation-settings: "opsz" 84 }
 .art { background: var(--paper); width: 100%; aspect-ratio: 1; justify-self: end; position: relative; isolation: isolate }
 .ink { position: absolute; top: 4.286%; left: 0; width: 90.476%; mix-blend-mode: var(--blend); pointer-events: none }
 .ink img { width: 100%; aspect-ratio: 1; height: auto; object-fit: contain; transition: opacity .25s }
+/* Keep the original print in the layout, including its accessible description.
+   Each animated surface uses the same coordinates as the 1254-unit artwork. */
+.ink-scene, .ink-scene svg, .sky-window { position: absolute; inset: 0; width: 100%; height: 100% }
+.ink-scene { filter: var(--plate-filter, none) }
+.ink-scene canvas { position: absolute; left: 0; width: 100%; height: auto }
+.sky-window { clip-path: inset(-12% 0 32%) }
+.ink-scene .scene-sun { left: 14.91%; top: 4.07%; width: 66.51% }
+.scene-clouds { top: 37.48% }
+.scene-landscape { top: 48.8% }
+.scene-portrait { top: 0; transform-origin: 50% 85% }
+.flock { fill: #14100f }
+.stars { display: none; stroke: #fff5d9; stroke-width: 2.6; stroke-linecap: round }
+[data-theme=night] .stars { display: block }
+[data-theme=night] .flock { fill: #fff6dd }
+/* The centre replays the drawing. Leave the five navigation strokes free. */
+.replay-sky {
+  position: absolute; left: 10%; top: 10%; width: 59%; height: 69%;
+  border-radius: 50%; cursor: pointer;
+}
+.replay-sky:active { transform: none }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .ink.animated img { opacity: 0; transition: none }
+  .ink-scene canvas { transition: translate .55s cubic-bezier(.18,.68,.27,1) }
+  .scene-sun { animation: sunrise 2.45s cubic-bezier(.16,.68,.22,1) both }
+  .scene-landscape { animation: hills-in 1.38s var(--out) both }
+  .scene-portrait { animation: portrait-in 1.15s var(--out) both }
+  .scene-clouds { animation: cloud-drift 15s ease-in-out infinite alternate }
+  .flight { animation: cross-sky 17s linear -.85s infinite }
+  .wing { animation: wing-beat var(--beat, 1.2s) ease-in-out infinite }
+  .stars path { animation: starlight 3.5s ease-in-out infinite alternate }
+  .stars path + path { animation-delay: -3s }
+  .ink-scene.paused * { animation-play-state: paused }
+  @keyframes sunrise {
+    from { transform: translate(-8%, 76%) }
+    to { transform: translate(0, 0) }
+  }
+  @keyframes hills-in { from { transform: translateY(16%) } }
+  @keyframes portrait-in { from { transform: translateY(3.5%) scale(.975) } }
+  @keyframes cloud-drift { from { transform: translateX(-3%) } to { transform: translateX(4%) } }
+  @keyframes starlight { from { opacity: .32 } to { opacity: 1 } }
+  @keyframes cross-sky {
+    0% { transform: translate(95%, 44%); opacity: 0 }
+    5% { transform: translate(86%, 41%); opacity: 1 }
+    21% { transform: translate(64%, 30%) }
+    42% { transform: translate(34%, 23%) }
+    58% { transform: translate(12%, 27%); opacity: 1 }
+    67%, 100% { transform: translate(0, 22%); opacity: 0 }
+  }
+  @keyframes wing-beat {
+    0%, 54%, 100% { transform: scaleY(.82) }
+    68% { transform: scaleY(1.22) }
+    85% { transform: scaleY(-.55) }
+  }
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .ink-scene, .replay-sky { display: none }
+}
 .pen-frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ink); pointer-events: none }
 .pen-frame .arc-link { color: var(--ink); cursor: pointer; pointer-events: auto }
 .arc-link .arc { fill: currentColor; transition: fill .26s }
