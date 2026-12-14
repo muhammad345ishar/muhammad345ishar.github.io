@@ -110,7 +110,11 @@ function initNav() {
     toggle.setAttribute('aria-label', value ? 'Close navigation' : 'Open navigation');
     nav.classList.toggle('expanded', value);
   }
-  toggle.addEventListener('click', () => open(!nav.classList.contains('expanded')));
+  toggle.addEventListener('click', event => {
+    open(!nav.classList.contains('expanded'));
+    // The links precede their mobile disclosure button in document order.
+    if (event.detail === 0 && nav.classList.contains('expanded')) links[0].focus({preventScroll: true});
+  });
   document.addEventListener('click', event => {
     if (!toggle.contains(event.target)) open(false);
   });
@@ -231,6 +235,15 @@ function initPen() {
     link.addEventListener('focus', show);
     link.addEventListener('blur', hide);
     link.addEventListener('click', hide);
+    // Mirror the portrait shortcuts when visitors explore the main navigation.
+    if (!target) continue;
+    function point() {
+      link.classList.toggle('pointed', target.matches(':hover, :focus-visible'));
+    }
+    target.addEventListener('pointerenter', point);
+    target.addEventListener('pointerleave', point);
+    target.addEventListener('focus', point);
+    target.addEventListener('blur', point);
   }
 
   // Reveal the next downstroke when a chapter first enters the page.
@@ -247,10 +260,22 @@ function initPen() {
 }
 
 // A short oscilloscope trace leads into the interactive filter model.
-function initTrace() {
+function initTrace(getSketch) {
   const key = $('.lab-key');
+  const lab = $('#lab');
   const paths = $$('.trace path');
   let visible = false, frame, last = 0, hover = false;
+  function printSketch(samples) {
+    // Reprint one full period on all five rulings, using the same voltage
+    // convention as the scope. The visitor's drawing stays still.
+    paths.forEach((path, i) => {
+      const points = [...samples, samples[0]].map((volts, j) => {
+        const x = j * 166 / samples.length;
+        return x.toFixed(2) + ',' + (20 + (i - 2) * 4 - volts * 10).toFixed(2);
+      });
+      path.setAttribute('d', 'M' + points.join('L'));
+    });
+  }
   function draw(ms) {
     paths.forEach((path, i) => {
       const points = [];
@@ -265,20 +290,27 @@ function initTrace() {
     });
   }
   function animate(ms) {
+    if (lab.open) return;
     if (ms - last >= 40) { draw(ms); last = ms; }
     frame = requestAnimationFrame(animate);
   }
   function refresh() {
     cancelAnimationFrame(frame);
+    if (lab.open || document.hidden) return;
+    const samples = getSketch();
+    if (samples) return printSketch(samples);
     draw(0);
-    if (visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(animate);
+    if (visible && !motion.matches) frame = requestAnimationFrame(animate);
   }
   key.addEventListener('pointerenter', () => { hover = true; });
   key.addEventListener('pointerleave', () => { hover = false; });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    refresh();
-  }).observe(key);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    }).observe(key);
+  }
+  lab.addEventListener('close', refresh);
   motion.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', refresh);
   refresh();
@@ -477,10 +509,16 @@ function initStudy() {
   start(0);
 }
 
+function inkLevel(slider) {
+  const fraction = (slider.valueAsNumber - slider.min) / (slider.max - slider.min);
+  slider.style.setProperty('--level', (fraction * 100) + '%');
+}
+
 function countMoves() {
   const sequences = [1, 20, 400, 8902, 197281, 4865609, 119060324];
   const slider = $('#depth');
   function change() {
+    inkLevel(slider);
     $('#leaves').textContent = sequences[slider.value].toLocaleString('en-US');
     $('#depth-label').textContent = slider.value + (slider.value === '1' ? ' ply' : ' plies');
   }
@@ -523,10 +561,54 @@ function filterResponse(f, r, c, square, high = false) {
     const resistor = (1 + capPeak) * Math.exp(-elapsed / rc);
     return [sign, sign * (high ? resistor : 1 - resistor)];
   };
-  return {fc: 1 / (tau * rc), peak, sample};
+  return {sample, vpp: 2 * peak};
+}
+
+// One period of the pen trace is a sequence of linear ramps. Over a ramp
+// of length h (in time constants), Vc advances by a fraction of the initial
+// voltage difference plus a term for the ramp itself. Force Vc(end) = Vc(0)
+// so the scope always shows steady state, even when RC spans many periods.
+function sketchResponse(f, r, c, input, high) {
+  const n = input.length;
+  const h = 1 / (f * r * c * n);
+  const a = -Math.expm1(-h);
+  const slopeFactor = 1 - a / h;
+  const delta = input.map((v, i) => input[(i + 1) % n] - v);
+  function advance(v, i) {
+    return v + a * (input[i] - v) + slopeFactor * delta[i];
+  }
+  let end = 0;
+  for (let i = 0; i < n; i++) end = advance(end, i);
+  let cap = end / -Math.expm1(-n * h);
+  const drop = [];
+  const extrema = [];
+  for (let i = 0; i < n; i++) {
+    const start = input[i] - cap;
+    drop.push(start);
+    extrema.push(high ? start : cap);
+    cap = advance(cap, i);
+    // On each ramp the resistor voltage is monotonic. A zero crossing
+    // marks a capacitor extremum, which can fall between screen pixels.
+    const next = input[(i + 1) % n] - cap;
+    if (!high && delta[i] && start * next < 0) {
+      const turn = Math.log1p(-h * start / delta[i]) / h;
+      extrema.push(input[i] + turn * delta[i]);
+    }
+  }
+  function sample(cycle) {
+    const position = cycle % 1 * n;
+    const i = Math.floor(position);
+    const t = position - i;
+    const vin = input[i] + t * delta[i];
+    const resistor = drop[i] * Math.exp(-t * h) - delta[i] * Math.expm1(-t * h) / h;
+    return [vin, high ? resistor : vin - resistor];
+  }
+  const swing = Math.max(...extrema) - Math.min(...extrema);
+  return {sample, vpp: swing < 1e-12 ? 0 : swing};
 }
 
 function withUnit(value, unit) {
+  if (value === 0) return '0 ' + unit;
   const units = [[1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n']];
   const [factor, prefix] = units.find(([n]) => value >= n * .999999) || units.at(-1);
   return Number((value / factor).toPrecision(3)) + ' ' + prefix + unit;
@@ -607,20 +689,138 @@ function initMotor() {
   paint();
 }
 
+// Editing one period keeps the pencil under the pointer at any frequency.
+// The first and last points share storage so the trace wraps continuously.
+function sketchPad(plot, redraw) {
+  const steps = 120;
+  const triangle = Array.from({length: steps}, (_, i) => 1 - 4 * Math.abs(i / steps - .5));
+  let points = triangle.slice();
+  let cursor = 0, scale, pointer, strokeStart, frame;
+  const history = [];
+  const undo = $('#undo-stroke');
+  const guide = $('#pen-notes');
+  const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
+
+  function save() {
+    if (history.length === 32) history.shift();
+    history.push(points.slice());
+    undo.disabled = false;
+  }
+  function update(active, pixels) {
+    scale = pixels;
+    const wasActive = !guide.hidden;
+    if (wasActive !== active) {
+      guide.hidden = !active;
+      plot.setAttribute('role', active ? 'slider' : 'img');
+      plot.setAttribute('aria-label', active ? 'Input voltage' : 'Input and output voltage over three cycles');
+      if (active) {
+        plot.setAttribute('tabindex', '0');
+        plot.setAttribute('aria-describedby', 'pen-guide');
+        plot.setAttribute('aria-orientation', 'vertical');
+        plot.setAttribute('aria-valuemin', '-1');
+        plot.setAttribute('aria-valuemax', '1');
+      } else {
+        for (const key of ['tabindex','aria-describedby','aria-orientation','aria-valuemin','aria-valuemax','aria-valuenow','aria-valuetext']) {
+          plot.removeAttribute(key);
+        }
+      }
+    }
+    if (!active) return;
+    const value = points[cursor % steps].toFixed(2);
+    plot.setAttribute('aria-valuenow', value);
+    plot.setAttribute('aria-valuetext', value + ' volts at ' + Math.round(100 * cursor / steps) + '% of the cycle');
+    $('#pen-point').setAttribute('d', 'M' + cursor * 600 / steps + ',' + (110 - scale * value) + 'v.01');
+  }
+  // Fill gaps between pointer events, in either drawing direction.
+  function connect(from, to, value) {
+    const start = points[from % steps];
+    for (let i = from; i !== to; i += Math.sign(to - from)) {
+      points[i % steps] = start + (value - start) * (i - from) / (to - from);
+    }
+    points[to % steps] = value;
+  }
+  function paint(event, first) {
+    const rect = plot.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const from = cursor;
+    cursor = clamp(Math.round((event.clientX - rect.left) * steps / rect.width), 0, steps);
+    const value = clamp((110 - (event.clientY - rect.top) * 220 / rect.height) / scale, -1, 1);
+    if (first) strokeStart = cursor;
+    connect(first ? cursor : from, cursor, value);
+    if (!frame) frame = requestAnimationFrame(() => { frame = null; redraw(); });
+  }
+  plot.addEventListener('pointerdown', event => {
+    if (guide.hidden || !event.isPrimary || event.button !== 0) return;
+    pointer = event.pointerId;
+    plot.setPointerCapture(pointer);
+    save();
+    paint(event, true);
+  });
+  plot.addEventListener('pointermove', event => {
+    if (event.pointerId === pointer && !guide.hidden) paint(event, false);
+  });
+  plot.addEventListener('lostpointercapture', event => {
+    if (pointer !== event.pointerId) return;
+    pointer = null;
+    // Join a nearly full-width sweep across the seam. Shorter strokes
+    // should only edit the portion under the pen.
+    if (Math.abs(cursor - strokeStart) > .85 * steps) {
+      const left = Math.min(cursor, strokeStart);
+      const right = Math.max(cursor, strokeStart);
+      connect(right, left + steps, points[left]);
+      redraw();
+    }
+  });
+  plot.addEventListener('keydown', event => {
+    if (guide.hidden) return;
+    const {key} = event;
+    if (key === 'ArrowLeft' || key === 'ArrowRight') {
+      cursor = clamp(cursor + (key === 'ArrowRight' ? 1 : -1) * (event.shiftKey ? 10 : 1), 0, steps);
+    } else if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(key)) {
+      const i = cursor % steps;
+      save();
+      const v = points[i] + (key === 'ArrowUp' ? .05 : -.05);
+      points[i] = key === 'Home' ? -1 : key === 'End' ? 1 : clamp(v, -1, 1);
+    } else return;
+    event.preventDefault();
+    redraw();
+  });
+  undo.addEventListener('click', () => {
+    points = history.pop();
+    undo.disabled = !history.length;
+    redraw();
+  });
+  return {
+    update,
+    get points() { return points; },
+    get hasDrawing() { return points.some((value, i) => value !== triangle[i]); },
+    reset() {
+      points = triangle.slice();
+      cursor = history.length = 0;
+      undo.disabled = true;
+    }
+  };
+}
+
 function initLab() {
   const lab = $('#lab');
   const sliders = $$('input', lab);
   const buttons = $$('[data-wave]', lab);
   const filters = $$('[data-filter]', lab);
   let high = false;
-  let square = true;
+  let wave = 'square';
+  let f, r, c;
+  const pen = sketchPad($('#scope-plot'), trace);
   function trace() {
-    const [f, r, c] = sliders.map(slider => 10 ** Number(slider.value));
-    const {fc, peak, sample} = filterResponse(f, r, c, square, high);
+    const square = wave === 'square';
+    const drawing = wave === 'draw';
+    const {sample, vpp} = drawing ? sketchResponse(f, r, c, pen.points, high) : filterResponse(f, r, c, square, high);
     const signals = ['', ''];
-    const scale = square && high ? 44 : 88;
+    const scale = high && wave !== 'sine' ? 44 : 88;
+    const period = drawing ? 600 : 200;
+    pen.update(drawing, scale);
     for (let x = 0; x <= 600; x++) {
-      const voltages = sample(x / 200);
+      const voltages = sample(x / period);
       // A square-wave edge is vertical. The high-pass output jumps by
       // the same voltage, while the voltage across C stays continuous.
       if (square && x && x % 100 === 0) {
@@ -635,10 +835,17 @@ function initLab() {
     }
     $('#input-trace').setAttribute('d', signals[0]);
     $('#output-trace').setAttribute('d', signals[1]);
-    $('#scale').textContent = (scale === 44 ? '1.25' : '0.625') + ' V/div · ' + withUnit(1 / (4 * f), 's') + '/div';
+    $('#vpp').textContent = withUnit(vpp, 'V');
+  }
+  function configure() {
+    [f, r, c] = sliders.map(slider => 10 ** Number(slider.value));
+    const drawing = wave === 'draw';
+    const volts = high && wave !== 'sine' ? '1.25' : '0.625';
+    $('#scale').textContent = volts + ' V/div · ' + withUnit(1 / ((drawing ? 12 : 4) * f), 's') + '/div';
     const labels = [withUnit(f, 'Hz'), withUnit(r, 'Ω'), withUnit(c, 'F')];
     ['#freq', '#res', '#cap'].forEach((selector, i) => {
       $(selector).value = labels[i];
+      inkLevel(sliders[i]);
       sliders[i].setAttribute('aria-valuetext', labels[i]);
     });
     $('#lab-title').textContent = high ? 'RC high-pass filter' : 'RC low-pass filter';
@@ -650,32 +857,36 @@ function initLab() {
     $('#shunt-value').textContent = shunt;
     $('.circuit').setAttribute('aria-label', serial + ' in series, ' + shunt + ' from output to ground');
     filters.forEach(btn => btn.setAttribute('aria-pressed', (btn.dataset.filter === 'high') === high));
-    $('#cutoff').textContent = withUnit(fc, 'Hz');
-    $('#vpp').textContent = withUnit(2 * peak, 'V');
-    buttons.forEach(btn => btn.setAttribute('aria-pressed', (btn.dataset.wave === 'square') === square));
-  }
-  sliders.forEach(slider => slider.addEventListener('input', trace));
-  buttons.forEach(btn => btn.addEventListener('click', () => {
-    square = btn.dataset.wave === 'square';
+    $('#cutoff').textContent = withUnit(1 / (tau * r * c), 'Hz');
+    $('#voltage-limit').textContent = drawing ? 'Input limited to ±1 V' : '±1 V input';
+    buttons.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.wave === wave));
     trace();
+  }
+  sliders.forEach(slider => slider.addEventListener('input', configure));
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    wave = btn.dataset.wave;
+    configure();
+    if (wave === 'draw') $('#scope-plot').focus({preventScroll: true});
   }));
   filters.forEach(btn => btn.addEventListener('click', () => {
     high = btn.dataset.filter === 'high';
-    trace();
+    configure();
   }));
   $('#reset').addEventListener('click', () => {
     high = false;
     sliders.forEach(slider => { slider.value = slider.defaultValue; });
-    square = true;
-    trace();
+    wave = 'square';
+    pen.reset();
+    configure();
   });
   document.addEventListener('click', event => {
     if (event.target.closest('[data-lab]')) {
-      trace();
+      configure();
       lab.showModal();
       lab.scrollTop = 0;
     }
   });
+  return () => pen.hasDrawing ? pen.points : null;
 }
 
 // 8N1, least significant bit first. Timing counts all bytes, the display shows the last five.
@@ -780,6 +991,8 @@ function initTypeTester() {
   const cut = $('#ink-cut');
   const ligature = $('#ink-ligature');
   function preview() {
+    inkLevel(weight);
+    inkLevel(cut);
     proof.textContent = sample.value.trim() || sample.placeholder;
     proof.style.fontWeight = weight.value;
     proof.style.fontVariationSettings = '"opsz" ' + cut.value;
@@ -805,9 +1018,9 @@ initNav();
 initTypeTester();
 initClock();
 initProjects();
-initLab();
+const getSketch = initLab();
 initMotor();
 initMessage();
 root.classList.add('ready');
 initPen();
-initTrace();
+initTrace(getSketch);

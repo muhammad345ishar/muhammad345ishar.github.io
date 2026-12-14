@@ -35,7 +35,7 @@ To set the red wordmark, type `Ishar` with that capitalization and enable discre
 
 The design takes its horizontal lines and tapered curves from Ishar’s marker lettering. The portrait has five links in drawing order, leading to Work, Bench, About, Journey and Contact. Each link highlights on hover or keyboard focus. The navigation stays available separately, including on phones. As the page scrolls, the header emblem marks the current section in red. Each chapter adds another downstroke. The horizontal strokes become the waveform that opens the signal lab.
 
-The artwork is inline SVG. The curve joining the name to the portrait follows the actual bounds of the text after the font loads and on resize. On narrow screens the portrait carries its own set of lines. With reduced motion enabled the drawing appears immediately. The emblem is a separate drawing for the website.
+The signature uses the live text in the heading. An SVG mask follows the pen strokes in `scripts/qalam.py` for the first second, then lifts away. The curve joining the name to the portrait follows the text after the font loads and on resize. On narrow screens the portrait carries its own lines. With reduced motion enabled the drawing appears immediately. Hovering or focusing a navigation link highlights the corresponding stroke on the portrait.
 
 ### Updating the typeface
 
@@ -65,7 +65,11 @@ tmp/studies > tmp/positions.js && mv tmp/positions.js assets/aether.js
 
 **On my bench** models a four-phase stepper in the browser. The first two switches select one coil (00), two coils (01), half steps (10) or off (11). The remaining three select a zero-based sequence index. Full-step patterns repeat after four rows. The rotor points along the resultant field in a simplified four-pole drawing. Run advances the virtual inputs every 700 ms and stops when the bench leaves the screen. The sequencer illustrates the truth table without simulating motor dynamics.
 
-**Signal lab** plots ideal first-order RC low-pass and high-pass circuits in periodic steady state. The input amplitude is 1 V peak. The sine response uses the complex gain of the filter. Each half-cycle of the square response follows exponential charging or discharging, with capacitor peak magnitude `tanh(1/(4fRC))`. The output across the resistor is the input minus the capacitor voltage. The display spans three cycles. Each slider reports the physical unit corresponding to the logarithmic scale. The lab runs in the browser independently of LTspice.
+**Signal lab** plots ideal first-order RC low-pass and high-pass circuits in periodic steady state. Sine and Square show three cycles at 1 V peak. The sine response uses the complex gain of the filter. Each half-cycle of the square response follows exponential charging or discharging, with capacitor peak magnitude `tanh(1/(4fRC))`. The output across the resistor is the input minus the capacitor voltage. The lab runs in the browser independently of LTspice.
+
+**Draw** lets visitors sketch one cycle with a mouse, finger or pen. With the graph focused, Left and Right move between points, Shift moves ten points at a time, and Up and Down change the voltage by 0.05 V. Undo steps back through the last 32 edits. Closing the lab puts the drawing on the five lines beside Signal lab on the cover. Reset restores the original trace. The sketch stays in memory until reset or reload.
+
+The drawing has 120 equally spaced samples limited to ±1 V. The circuit model solves each linear segment and sets the starting capacitor voltage equal to the ending voltage. Peak-to-peak measurements include turning points between samples.
 
 **O-Week** demonstrates a single desk in memory. Up to five tokens can wait at once. Closing and reopening the sheet resets the example. This demo is separate from the university registration system.
 
